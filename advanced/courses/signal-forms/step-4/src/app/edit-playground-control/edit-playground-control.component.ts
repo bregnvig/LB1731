@@ -1,11 +1,8 @@
 import { Component, model, output } from '@angular/core';
 import { form, FormField, FormValueControl, required, schema, validate } from '@angular/forms/signals';
+import { Playground } from '../model';
 
-export interface PlaygroundForm {
-  name: string;
-  description: string;
-  addressDescription: string;
-}
+export type PlaygroundForm = Required<Pick<Playground, 'name' | 'description' | 'addressDescription'>>;
 
 export const playgroundSchema =
   schema<PlaygroundForm>(p => {
@@ -39,5 +36,5 @@ export class EditPlaygroundControlComponent
   value = model.required<PlaygroundForm>();
   touch = output<void>();
 
-  form = form(this.value, playgroundSchema);
+  protected form = form(this.value, playgroundSchema);
 }

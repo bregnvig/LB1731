@@ -11,7 +11,7 @@
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
     <pre><code class="language-typescript">// edit-playground-modal.component.ts
-editControl = form(this.model, p =&gt; {
+protected editControl = form(this.#model, p =&gt; {
   apply(p, playgroundSchema);
   validateAsync(p.name, {
   // …
@@ -26,5 +26,5 @@ editControl = form(this.model, p =&gt; {
   </div>
   <aside class="notes">Step 3 of 4. The control replaces the whole form element in the modal body. Import PlaygroundForm and playgroundSchema from the control, add the control to imports.
 
-The rest of validateAsync and isTaken are unchanged. apply comes from @angular/forms/signals. Trap reproduced: without apply(p, playgroundSchema), an empty name gives the input ng-invalid (the control's inner form knows the rule) while OK stays enabled (the dialog's form doesn't).</aside>
+The rest of validateAsync and #isTaken are unchanged. apply comes from @angular/forms/signals. Trap reproduced: without apply(p, playgroundSchema), an empty name gives the input ng-invalid (the control's inner form knows the rule) while OK stays enabled (the dialog's form doesn't).</aside>
 </section>

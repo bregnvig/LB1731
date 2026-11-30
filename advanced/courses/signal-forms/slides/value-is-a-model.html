@@ -11,7 +11,7 @@
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
     <pre><code class="language-typescript">value = model.required&lt;Address&gt;();
-form = form(this.value, addressSchema);
+protected form = form(this.value, addressSchema);
 &lt;!-- address-control.component.html --&gt;
 &lt;input id="zip" type="text" size="4"
   class="form-control" [formField]="form.zip"

@@ -4,12 +4,12 @@
   </div>
   <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
     <ul>
-<li><code>validate()</code>: return <code>undefined</code> or an error</li>
+<li><code style="color: rgb(255, 140, 0);">validate()</code>: return <code>undefined</code> or an error</li>
 <li>An error is <code>{ kind, message? }</code></li>
 <li>On a parent path it sees every child</li>
 </ul>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:571px;top:220px;width:690px;height:auto;z-index:12">
     <pre><code class="language-typescript">validate(p.zipAndCity, ({ value, stateOf }) =&gt;
   stateOf(p.zipAndCity.zip).valid()
     &amp;&amp; value().zip &amp;&amp; !value().city
@@ -17,7 +17,7 @@
     : undefined);
 </code></pre>
   </div>
-  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:480px;width:1150px;height:auto;z-index:13;text-align:left">
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:479px;width:1150px;height:auto;z-index:13;text-align:left">
     <p>Still a pure function. <span class="accent">Still easy to test.</span></p>
   </div>
   <aside class="notes">Demo: /signal-forms/validators. Name: Ada. Zip: 2100, leave city empty: the zipAndCity error shows { "kind": "required", "message": "city" }. Fill in the city: Status VALID.

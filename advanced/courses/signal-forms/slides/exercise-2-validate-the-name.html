@@ -5,7 +5,7 @@
   <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
     <ol>
 <li>Add <code>validateAsync</code> on <code>p.name</code></li>
-<li><code>rxResource</code> calls <code>isTaken</code></li>
+<li><code>rxResource</code> calls <code>#isTaken</code></li>
 </ol>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
@@ -13,7 +13,7 @@
 validateAsync(p.name, {
   params: ({ value }) =&gt; value(),
   factory: name =&gt; rxResource({ params: name,
-    stream: r =&gt; this.isTaken(r.params) }),
+    stream: r =&gt; this.#isTaken(r.params) }),
   onSuccess: taken =&gt;
     taken ? { kind: 'nonUnique' } : undefined,
   onError: () =&gt; undefined,
@@ -25,5 +25,5 @@ validateAsync(p.name, {
   </div>
   <aside class="notes">Step 6 of 6. Same schema function, after validate().
 
-params is what the check depends on: the name. factory turns it into a resource, here an rxResource around the observable from isTaken. onSuccess maps the answer to an error or undefined. onError is required; undefined means a failed lookup doesn't block the user.</aside>
+params is what the check depends on: the name. factory turns it into a resource, here an rxResource around the observable from #isTaken. onSuccess maps the answer to an error or undefined. onError is required; undefined means a failed lookup doesn't block the user.</aside>
 </section>

@@ -1,55 +1,37 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Playground } from '../model';
 
-interface PlaygroundForm {
-  name: string;
-  description: string;
-  addressDescription: string;
-}
+type PlaygroundForm = Required<Pick<Playground, 'name' | 'description' | 'addressDescription'>>;
 
 @Component({
   selector: 'loop-edit-playground-modal',
   templateUrl: './edit-playground-modal.component.html',
-  styleUrls: ['./edit-playground-modal.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './edit-playground-modal.component.scss',
   imports: [FormField],
 })
-export class EditPlaygroundModalComponent implements OnInit {
+export class EditPlaygroundModalComponent {
 
-  static open(modal: NgbModal, playground: Playground): Promise<Playground> {
+  static open(modal: NgbModal, playground: Playground): Promise<PlaygroundForm> {
     const ref = modal.open(EditPlaygroundModalComponent);
     (ref.componentInstance as EditPlaygroundModalComponent).initialize(playground);
     return ref.result;
   }
 
-  model = signal<PlaygroundForm>({
-    name: '',
-    description: '',
-    addressDescription: ''
-  });
-  form = form(this.model);
+  protected modal = inject(NgbActiveModal);
+  protected title = '';
 
-  playground!: Playground;
+  #model = signal<PlaygroundForm>({ name: '', description: '', addressDescription: '' });
+  protected form = form(this.#model);
 
-  constructor(public modal: NgbActiveModal) { }
-
-  ngOnInit(): void {
-    const { name, description = '',
-      addressDescription = '' } =
-      this.playground;
-    this.model.set(
-      { name, description, addressDescription });
+  initialize({ name, description = '', addressDescription = '' }: Playground) {
+    this.title = name;
+    this.#model.set({ name, description, addressDescription });
   }
 
-  initialize(playground: Playground) {
-    this.playground = playground;
-  }
-
-  save() {
-    this.modal.close(
-      { ...this.playground, ...this.model() });
+  protected save() {
+    this.modal.close(this.#model());
   }
 
 }

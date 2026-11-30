@@ -18,7 +18,8 @@ validate(): ValidationErrors | null
   value = model.required&lt;Address&gt;();
   disabled = input(false);
   touch = output&lt;void&gt;();
-  form = form(this.value, addressSchema);
+  protected form =
+    form(this.value, addressSchema);
 }
 </code></pre>
   </div>

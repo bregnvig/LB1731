@@ -16,7 +16,7 @@ export class EditPlaygroundControlComponent
   value = model.required&lt;PlaygroundForm&gt;();
   touch = output&lt;void&gt;();
 
-  form = form(this.value, playgroundSchema);
+  protected form = form(this.value, playgroundSchema);
 }
 </code></pre>
   </div>

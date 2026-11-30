@@ -1,8 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'humanizeDistance',
-    standalone: true
+  name: 'humanizeDistance'
 })
 export class HumanizeDistancePipe implements PipeTransform {
 

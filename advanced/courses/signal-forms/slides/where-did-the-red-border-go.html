@@ -4,9 +4,8 @@
   </div>
   <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
     <ul>
-<li><span class="accent">Trap:</span> signal forms add no <code>ng-invalid</code> classes</li>
-<li>Your <code>.ng-invalid.ng-touched</code> styles do nothing</li>
-<li>Turn them on once, where the app starts</li>
+<li>Signal forms add no <code>ng-*</code> classes</li>
+<li>Turn them on once in your app bootstrap phase using <span style="color: rgb(255, 140, 0);">provideSignalFormsConfig</span></li>
 </ul>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
@@ -16,7 +15,8 @@ import { NG_STATUS_CLASSES }
   from '@angular/forms/signals/compat';
 // …
 provideSignalFormsConfig(
-  { classes: NG_STATUS_CLASSES }),
+  { classes: NG_STATUS_CLASSES }
+),
 </code></pre>
   </div>
   <aside class="notes">Reproduced in the lab: required name, emptied, tabbed out. The input's class is just "form-control" and the border stays grey. With the config: "form-control ng-dirty ng-invalid ng-touched" and a red left border.

@@ -3,15 +3,17 @@
     <h2>The same form, twice</h2>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:64px;top:180px;width:1150px;height:auto;z-index:11">
-    <pre><code class="language-typescript">fg = this.fb.group({
-  email: this.fb.nonNullable.control('', Validators.required),
+    <pre><code class="language-typescript">// Reactive Forms
+fg = this.fb.group({
+  email: this.fb.nonNullable.control('', [Validators.required, Validators.email]),
   name: this.fb.nonNullable.control('', Validators.required),
 });
 </code></pre>
   </div>
-  <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:64px;top:334px;width:1150px;height:auto;z-index:12">
-    <pre><code class="language-typescript">model = signal&lt;Person&gt;({ name: '', email: '' });
-form = form(this.model, p =&gt; {
+  <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:65px;top:375px;width:1150px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// Signal Forms
+#model = signal&lt;Person&gt;({ name: '', email: '' });
+protected form = form(this.#model, p =&gt; {
   required(p.name);
   required(p.email);
   email(p.email);
@@ -19,13 +21,10 @@ form = form(this.model, p =&gt; {
 });
 </code></pre>
   </div>
-  <div class="block" data-type="text" data-name="caption" style="left:64px;top:598px;width:1150px;height:auto;z-index:13;text-align:left">
-    <p>Top, reactive: the form owns the value. Bottom, signal: <span class="accent">you own it.</span></p>
-  </div>
   <aside class="notes">Top: /reactive-forms/top-5. Bottom: /signal-forms/top-5. Same two fields; the signal one also checks the e-mail format.
 
 You know the top one from the reactive forms module. FormBuilder, a group, a control per field, and the value lives inside the form. You read it back with fg.value or valueChanges.
 Now the bottom one. The value is a plain signal that we own. form() builds the form on top of it, and the rules are three function calls in one place.
-Ask the room: in the top one, where is the current e-mail address? (fg.value.email, or fg.controls.email.value.) In the bottom one? this.model().email. Same as any other signal in the app.
+Ask the room: in the top one, where is the current e-mail address? (fg.value.email, or fg.controls.email.value.) In the bottom one? this.#model().email. Same as any other signal in the app.
 Signal forms are stable since Angular 22. Reactive forms aren't going anywhere; this is the new option, not a forced migration.</aside>
 </section>

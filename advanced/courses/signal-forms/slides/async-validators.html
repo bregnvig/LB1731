@@ -4,23 +4,24 @@
   </div>
   <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
     <ul>
-<li>Run only when the sync rules pass</li>
-<li><code>pending()</code> while they run</li>
-<li><code>validateHttp</code> for a GET, <code>validateAsync</code> for the rest</li>
+<li>Runs only when the sync rules pass</li>
+<li><code style="color: rgb(255, 140, 0);">pending()</code>&nbsp;is true while they run</li>
+<li><span style="color: rgb(255, 140, 0);"><code>validateHttp</code> </span>for a GET, <span style="color: rgb(255, 140, 0);"><code>validateAsync</code> </span>for the rest</li>
 </ul>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:489px;top:225px;width:791px;height:auto;z-index:12">
     <pre><code class="language-typescript">validateHttp(p.zipAndCity.zip, {
-  request: ctx =&gt; ctx.value() ? ZIPS : undefined,
+  request: zipPath =&gt; 
+    zipPath.value() ? ZIPS_URL : undefined,
   debounce: 500,
-  onSuccess: (zips: Zips, ctx) =&gt; zips[ctx.value()]
+  onSuccess: (zips: Zips, zipPath) =&gt; zips[zipPath.value()]
     ? undefined : { kind: 'nonExistingZip' },
   onError: () =&gt; ({ kind: 'zipLookupFailed' }),
 });
 </code></pre>
   </div>
-  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:484px;width:1150px;height:auto;z-index:13;text-align:left">
-    <p><span class="accent">Trap:</span> while pending, <code>valid()</code> and <code>invalid()</code> are both false.</p>
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:65px;top:522px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p><span style="color: rgb(255, 140, 0);">⚠️</span>&nbsp;While pending, <code>valid()</code> and <code>invalid()</code> are both false.</p>
   </div>
   <aside class="notes">Demo: /signal-forms/validators. Zip 2100: Status turns PENDING for half a second, then the lookup answers. Zip 9999: { "kind": "nonExistingZip" }. Zip 123: only "pattern", no request in the Network tab.
 
