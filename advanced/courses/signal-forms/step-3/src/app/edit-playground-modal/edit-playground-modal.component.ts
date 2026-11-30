@@ -1,10 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { form, FormField, required, validate, validateAsync } from '@angular/forms/signals';
+import { form, FormField, required, validate, validateHttp } from '@angular/forms/signals';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { first, map } from 'rxjs/operators';
 import { Playground } from '../model';
-import { PlaygroundService } from '../service';
 
 type PlaygroundForm = Required<Pick<Playground, 'name' | 'description' | 'addressDescription'>>;
 
@@ -23,7 +20,6 @@ export class EditPlaygroundModalComponent {
   }
 
   protected modal = inject(NgbActiveModal);
-  #service = inject(PlaygroundService);
   protected title = '';
 
   #model = signal<PlaygroundForm>({ name: '', description: '', addressDescription: '' });
@@ -33,12 +29,12 @@ export class EditPlaygroundModalComponent {
       || value().addressDescription
       ? undefined
       : { kind: 'requiredOr' });
-    validateAsync(p.name, {
-      params: ({ value }) => value(),
-      factory: name => rxResource({ params: name,
-        stream: r => this.#isTaken(r.params) }),
-      onSuccess: taken =>
-        taken ? { kind: 'nonUnique' } : undefined,
+    validateHttp(p.name, {
+      request: () => 'assets/copenhagen.json',
+      onSuccess: (playgrounds: Playground[], { value }) =>
+        playgrounds.some(({ name }) =>
+          name === value() && name !== this.title)
+          ? { kind: 'nonUnique' } : undefined,
       onError: () => undefined,
     });
   });
@@ -46,15 +42,6 @@ export class EditPlaygroundModalComponent {
   initialize({ name, description = '', addressDescription = '' }: Playground) {
     this.title = name;
     this.#model.set({ name, description, addressDescription });
-  }
-
-  #isTaken(name: string) {
-    return this.#service.playgrounds$.pipe(
-      first(),
-      map(playgrounds => playgrounds.some(p =>
-        p.name === name
-        && p.name !== this.title)),
-    );
   }
 
   protected save() {

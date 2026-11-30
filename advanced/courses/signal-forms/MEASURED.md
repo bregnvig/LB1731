@@ -21,14 +21,15 @@ Re-run: each step with `npm start` (or `npx ng serve --port <port> --no-hmr`) an
 - both descriptions empty | step-3 `/` | empty Description and Address description, focus Name | OK disabled; name, description, addressDescription inputs all `ng-valid` (root error, no input bound to the root)
 - name of another playground | step-3 `/` | Name = "Legepladsen i Ørstedsparken ved Nørre Farimagsgade / Ahlefeldtsgade" (the second row) | OK disabled, name input `ng-invalid`; back to the original name: OK enabled
 - trap: form().invalid without () | trap copy of step-3 | `npx ng build`; open a valid playground | warning NG8109 `invalid is a function and should be invoked: invalid()`; OK disabled on a valid form (step-3: enabled)
-- trap: #isTaken without the title check | trap copy of step-3, `&& p.name !== this.title` removed | open the first playground | OK disabled and name `ng-untouched ng-pristine ng-invalid` before typing
+- trap: validateHttp without the title check | trap copy of step-3, `&& name !== this.title` removed | open the first playground | OK disabled and name `ng-untouched ng-pristine ng-invalid` before typing
 - same results with the custom control | step-4 `/` | the clicks above | empty name: `ng-invalid`, OK disabled; descriptions empty: OK disabled; taken name: OK disabled, name input stays `ng-valid` (error on the dialog's form, not the control's)
+- validateHttp GETs | step-3 `/` | count requests to `assets/copenhagen.json`: load, open the first playground, type 5 characters, empty the name, type 1 | 1 after load (the list), 2 after open, still 2 after 5 keystrokes, 3 after empty + type
 
 ## Exercise 3: FormValueControl
 
 - 87 -> 40 lines | `courses/reactive-forms/step-4` vs `courses/signal-forms/step-4` | `wc -l src/app/edit-playground-control/edit-playground-control.component.ts` | 87 vs 40
 - 7 -> 2 things to wire | same two files | count | reactive: writeValue, registerOnChange, registerOnTouched, setDisabledState, validate + NG_VALUE_ACCESSOR, NG_VALIDATORS providers = 7; signal: `value = model.required()`, `touch = output()` = 2
-- dialog, for reference | `courses/reactive-forms/step-3` vs `courses/signal-forms/step-3` | `wc -l src/app/edit-playground-modal/edit-playground-modal.component.ts` | 66 vs 64 (not on a slide)
+- dialog, for reference | `courses/reactive-forms/step-3` vs `courses/signal-forms/step-3` | `wc -l src/app/edit-playground-modal/edit-playground-modal.component.ts` | 66 vs 51 (not on a slide)
 - console log per change | step-4 `/` | open, edit, OK | one `{name, description, addressDescription}` line per change from the effect, then `Saving {id: legeplads.9, …}`
 - trap: input() instead of model() | trap copy of step-4, `value = input.required<PlaygroundForm>()` | `npx ng build` | TS2416 `Property 'value' in type 'EditPlaygroundControlComponent' is not assignable to the same property in base type 'FormValueControl<Required<Pick<Playground, "name" | "description" | "addressDescription">>>'`, TS2345 `InputSignal<…>` not assignable to `WritableSignal<…>`, NG8008
 - trap: no apply() in the dialog | trap copy of step-4, `apply(p, playgroundSchema)` removed | empty Name, focus Description | name input `ng-invalid`, OK enabled (step-4: OK disabled)

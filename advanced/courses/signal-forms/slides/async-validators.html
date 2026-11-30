@@ -26,6 +26,6 @@
   <aside class="notes">Demo: /signal-forms/validators. Zip 2100: Status turns PENDING for half a second, then the lookup answers. Zip 9999: { "kind": "nonExistingZip" }. Zip 123: only "pattern", no request in the Network tab.
 
 In reactive forms we wrote !control.errors &amp;&amp; ... ourselves to skip the lookup for a bad zip. Here async rules wait for the sync rules on the same field. 123 never hits the network.
-validateHttp makes an httpResource for you: return the URL, or undefined for "don't check". validateAsync takes any resource, rxResource included, and that's what the exercise uses.
+validateHttp makes an httpResource for you: return the URL, or undefined for "don't check". validateAsync takes any resource, rxResource included. The exercise uses validateHttp.
 Click the trap. We measured it in the demo during the debounce: pending true, valid false, invalid false. So [disabled]="form().invalid()" lets the user click OK while the check is running. If that matters, disable on !form().valid().</aside>
 </section>
