@@ -1,0 +1,21 @@
+<section data-template="reveal-list">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 2 - Where the errors show</h2>
+  </div>
+  <div class="block" data-type="text" data-name="items" style="left:64px;top:200px;width:1150px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li class="fragment"><code>required(p.name)</code>: on the name input</li>
+<li class="fragment"><code>validate(p, …)</code>: on the form, no input</li>
+<li class="fragment"><code>validateAsync(p.name, …)</code>: on the name input</li>
+</ul>
+  </div>
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:480px;width:1150px;height:auto;z-index:12;text-align:left">
+    <p>The path decides where the error lands. <span class="accent">Pick the field to fix.</span></p>
+  </div>
+  <aside class="notes">Debrief. Ask: who saw a red border on the descriptions? (Nobody should.) Three clicks, then the punchline.
+
+Welcome back. Ask a group for each of the three tries.
+Click by click. required on p.name: the error is on form.name, which is bound to the name input, so it gets ng-invalid and the red border. validate on p, the root: the error is on form, the whole form. OK reads form().invalid(), so OK is disabled, but no input is the root, so nothing turns red. The async check on p.name: back on the name input.
+Click. Where you attach the rule is where the user sees it. If you want the cross-field error on the description input, attach it to p.description and read the other field with valueOf(p.addressDescription), or return the error with a fieldTree to target it.
+Ask: who hit NG8109? It's a warning, not an error, and that's exactly why it slips through.</aside>
+</section>

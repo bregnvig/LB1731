@@ -1,0 +1,53 @@
+<div class="playground">
+  <section class="editor">
+    <form>
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Name" [formField]="form.name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" class="form-control" id="email" placeholder="E-mail" [formField]="form.email">
+      </div>
+    </form>
+
+    <div class="toolbar">
+      <h6>Set from code</h6>
+      <div class="toolbar-inputs">
+        <input class="form-control" placeholder="Name" type="text" #nameControl>
+        <input class="form-control" placeholder="E-mail" type="email" #emailControl>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-primary" (click)="set(nameControl.value, emailControl.value)">model.set</button>
+        <button class="btn btn-outline-primary" (click)="reset(nameControl.value, emailControl.value)">reset</button>
+        <button class="btn btn-outline-primary" (click)="toggleDisabled()">{{ form.email().disabled() ? 'Enable' : 'Disable' }}</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="inspector">
+    <h5>Form state <code>form()</code></h5>
+    <dl class="readout">
+      <dt>value()</dt>
+      <dd>{{ form().value() | json }}</dd>
+      <dt>valid()</dt>
+      <dd><span class="flag good" [class.on]="form().valid()">{{ form().valid() }}</span></dd>
+      <dt>touched()</dt>
+      <dd><span class="flag" [class.on]="form().touched()">{{ form().touched() }}</span></dd>
+      <dt>dirty()</dt>
+      <dd><span class="flag" [class.on]="form().dirty()">{{ form().dirty() }}</span></dd>
+    </dl>
+
+    <h5>E-mail state <code>form.email()</code></h5>
+    <dl class="readout">
+      <dt>value()</dt>
+      <dd>{{ form.email().value() | json }}</dd>
+      <dt>valid()</dt>
+      <dd><span class="flag good" [class.on]="form.email().valid()">{{ form.email().valid() }}</span></dd>
+      <dt>invalid()</dt>
+      <dd><span class="flag bad" [class.on]="form.email().invalid()">{{ form.email().invalid() }}</span></dd>
+      <dt>errors()</dt>
+      <dd>{{ kinds(form.email().errors()) }}</dd>
+    </dl>
+  </aside>
+</div>

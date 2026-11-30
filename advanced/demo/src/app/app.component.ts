@@ -27,6 +27,7 @@ export class AppComponent {
     { path: '/di', label: 'DI', icon: 'syringe', description: 'From hand-wired dependencies to providers, injectors and the levels they live on.' },
     { path: '/components', label: 'Components', icon: 'cubes', description: 'Life cycle hooks, content projection, view queries, dynamic components and change detection.' },
     { path: '/reactive-forms', label: 'Reactive forms', icon: 'pen-to-square', description: 'Form groups and arrays, validators and custom form controls.' },
+    { path: '/signal-forms', label: 'Signal forms', icon: 'pen-ruler', description: 'A form from a signal: field state, arrays, validators and custom controls without ControlValueAccessor.' },
     { path: '/routing', label: 'Routing', icon: 'route', description: 'Matrix and query parameters, resolvers and guards.' },
     { path: '/pipes', label: 'Pipes', icon: 'filter', description: 'Built-in pipes, async, and writing your own pure and impure pipes.' },
     { path: '/signals', label: 'Signals', icon: 'signal', description: 'Equality, untracked reads, signal inputs, model, computed versus effect and linked signals.' },

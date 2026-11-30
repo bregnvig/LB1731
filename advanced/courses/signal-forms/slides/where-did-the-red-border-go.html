@@ -1,0 +1,27 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Where did the red border go?</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li><span class="accent">Trap:</span> signal forms add no <code>ng-invalid</code> classes</li>
+<li>Your <code>.ng-invalid.ng-touched</code> styles do nothing</li>
+<li>Turn them on once, where the app starts</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">import { provideSignalFormsConfig }
+  from '@angular/forms/signals';
+import { NG_STATUS_CLASSES }
+  from '@angular/forms/signals/compat';
+// …
+provideSignalFormsConfig(
+  { classes: NG_STATUS_CLASSES }),
+</code></pre>
+  </div>
+  <aside class="notes">Reproduced in the lab: required name, emptied, tabbed out. The input's class is just "form-control" and the border stays grey. With the config: "form-control ng-dirty ng-invalid ng-touched" and a red left border.
+
+The playground app's styles.scss has input.ng-invalid.ng-touched, red left border. Every app built on reactive forms has a rule like it. Signal forms don't put those classes on anything by default.
+NG_STATUS_CLASSES from the compat entry point puts the familiar set back: ng-valid, ng-invalid, ng-pending, ng-touched, ng-untouched, ng-dirty, ng-pristine. Add it to the providers in main.ts, or app.config.ts in a newer app.
+The classes option takes your own names too, each with a function of the field. That's how you'd add is-invalid for Bootstrap. You'll add this line in the exercise.</aside>
+</section>

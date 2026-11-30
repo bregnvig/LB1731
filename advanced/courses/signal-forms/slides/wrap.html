@@ -1,0 +1,26 @@
+<section data-template="wrap">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Signal forms in one slide</h2>
+  </div>
+  <div class="block" data-type="text" data-name="line-1" style="left:64px;top:200px;width:1150px;height:auto;z-index:11;text-align:left">
+    <p><code>FormValueControl</code>: 87 → 43 lines in the custom control</p>
+  </div>
+  <div class="block" data-type="text" data-name="line-2" style="left:64px;top:270px;width:1150px;height:auto;z-index:12;text-align:left">
+    <p><code>[formField]</code>: a typo is a compile error, not a runtime one</p>
+  </div>
+  <div class="block" data-type="text" data-name="line-3" style="left:64px;top:340px;width:1150px;height:auto;z-index:12;text-align:left">
+    <p><code>form(model, schema)</code>: three rules, one function</p>
+  </div>
+  <div class="block" data-type="text" data-name="monday" style="left:64px;top:520px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p>Start with one form. <span class="accent">Own the value in a signal.</span></p>
+  </div>
+  <div class="block fragment" data-type="text" data-name="question" style="left:64px;top:600px;width:1150px;height:auto;z-index:14;text-align:left">
+    <p>Which form would you move first?</p>
+  </div>
+  <aside class="notes">Read the three lines, the Monday line, click for the question.
+
+87 -&gt; 43 lines: wc -l of the two edit-playground-control files. The typo: formControlName="nmae" builds and throws "Cannot find control with name: 'nmae'" when the dialog opens; form.nmae is TS2339 at build time. Three rules: required, validate and validateAsync in the dialog's schema.
+
+The full Monday sentence: in your own app, you'd take one form, give it a signal model where every field has a value, put its rules in one schema, and turn one ControlValueAccessor into a model(). The first thing you look at is how much of the control's code disappears.
+Ask the room the question and let two or three people answer.</aside>
+</section>

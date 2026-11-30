@@ -1,0 +1,30 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Async validators</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li>Run only when the sync rules pass</li>
+<li><code>pending()</code> while they run</li>
+<li><code>validateHttp</code> for a GET, <code>validateAsync</code> for the rest</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">validateHttp(p.zipAndCity.zip, {
+  request: ctx =&gt; ctx.value() ? ZIPS : undefined,
+  debounce: 500,
+  onSuccess: (zips: Zips, ctx) =&gt; zips[ctx.value()]
+    ? undefined : { kind: 'nonExistingZip' },
+  onError: () =&gt; ({ kind: 'zipLookupFailed' }),
+});
+</code></pre>
+  </div>
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:484px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p><span class="accent">Trap:</span> while pending, <code>valid()</code> and <code>invalid()</code> are both false.</p>
+  </div>
+  <aside class="notes">Demo: /signal-forms/validators. Zip 2100: Status turns PENDING for half a second, then the lookup answers. Zip 9999: { "kind": "nonExistingZip" }. Zip 123: only "pattern", no request in the Network tab.
+
+In reactive forms we wrote !control.errors &amp;&amp; ... ourselves to skip the lookup for a bad zip. Here async rules wait for the sync rules on the same field. 123 never hits the network.
+validateHttp makes an httpResource for you: return the URL, or undefined for "don't check". validateAsync takes any resource, rxResource included, and that's what the exercise uses.
+Click the trap. We measured it in the demo during the debounce: pending true, valid false, invalid false. So [disabled]="form().invalid()" lets the user click OK while the check is running. If that matters, disable on !form().valid().</aside>
+</section>

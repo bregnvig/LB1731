@@ -1,0 +1,23 @@
+<form>
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input type="text" class="form-control" id="name" [formField]="form.name">
+  </div>
+  <div class="form-group group">
+    <label for="zip">Zip & city <code>zipAndCity</code></label>
+    <div class="row g-2">
+      <div class="col-auto">
+        <input type="text" size="4" class="form-control" id="zip" [formField]="form.zipAndCity.zip">
+        <loop-error-message [field]="form.zipAndCity.zip" />
+      </div>
+      <div class="col">
+        <input type="text" class="form-control" id="city" [formField]="form.zipAndCity.city">
+      </div>
+    </div>
+    <loop-error-message [field]="form.zipAndCity" />
+  </div>
+  <div class="status-bar">
+    <span class="status">Status: <code [attr.data-status]="status()">{{ status() }}</code></span>
+    <button type="button" class="btn btn-primary" (click)="log()">Log</button>
+  </div>
+</form>

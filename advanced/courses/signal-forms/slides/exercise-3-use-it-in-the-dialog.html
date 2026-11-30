@@ -1,0 +1,30 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 3 - Use it in the dialog</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>Rename <code>form</code> to <code>editControl</code></li>
+<li><code>apply()</code> the schema, keep the async rule</li>
+<li>Bind the control with <code>[formField]</code></li>
+</ol>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// edit-playground-modal.component.ts
+editControl = form(this.model, p =&gt; {
+  apply(p, playgroundSchema);
+  validateAsync(p.name, {
+  // …
+});
+&lt;!-- edit-playground-modal.component.html --&gt;
+&lt;loop-edit-playground-control
+  [formField]="editControl" /&gt;
+</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="callout" style="left:64px;top:481px;width:540px;height:auto;z-index:13;text-align:left">
+    <p><span class="accent">Trap:</span> without <code>apply()</code> the name turns red, but <strong>OK</strong> stays enabled.</p>
+  </div>
+  <aside class="notes">Step 3 of 4. The control replaces the whole form element in the modal body. Import PlaygroundForm and playgroundSchema from the control, add the control to imports.
+
+The rest of validateAsync and isTaken are unchanged. apply comes from @angular/forms/signals. Trap reproduced: without apply(p, playgroundSchema), an empty name gives the input ng-invalid (the control's inner form knows the rule) while OK stays enabled (the dialog's form doesn't).</aside>
+</section>

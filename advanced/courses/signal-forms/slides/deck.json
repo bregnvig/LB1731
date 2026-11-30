@@ -1,0 +1,140 @@
+{
+  "title": "Signal forms",
+  "slides": [
+    {
+      "file": "signal-forms.html"
+    },
+    {
+      "file": "the-same-form-twice.html"
+    },
+    {
+      "file": "what-changes.html"
+    },
+    {
+      "file": "the-model-is-a-signal.html"
+    },
+    {
+      "file": "a-field-and-its-state.html"
+    },
+    {
+      "file": "field-state-top-5.html"
+    },
+    {
+      "file": "set-the-value-from-code.html"
+    },
+    {
+      "file": "binding-a-field.html"
+    },
+    {
+      "file": "groups-and-arrays.html"
+    },
+    {
+      "file": "every-field-needs-a-value.html"
+    },
+    {
+      "file": "exercise-1-getting-started.html"
+    },
+    {
+      "file": "exercise-1-create-the-form.html"
+    },
+    {
+      "file": "exercise-1-bind-the-inputs.html"
+    },
+    {
+      "file": "exercise-1-fill-the-form.html"
+    },
+    {
+      "file": "exercise-1-save.html"
+    },
+    {
+      "file": "exercise-1-where-the-value-lives.html"
+    },
+    {
+      "file": "validation.html"
+    },
+    {
+      "file": "rules-go-in-a-schema.html"
+    },
+    {
+      "file": "where-did-the-red-border-go.html"
+    },
+    {
+      "file": "custom-validators.html"
+    },
+    {
+      "file": "async-validators.html"
+    },
+    {
+      "file": "exercise-2-getting-started.html"
+    },
+    {
+      "file": "exercise-2-require-a-name.html"
+    },
+    {
+      "file": "exercise-2-disable-ok.html"
+    },
+    {
+      "file": "exercise-2-show-the-error.html"
+    },
+    {
+      "file": "exercise-2-description-or-address.html"
+    },
+    {
+      "file": "exercise-2-is-the-name-taken.html"
+    },
+    {
+      "file": "exercise-2-validate-the-name.html"
+    },
+    {
+      "file": "exercise-2-try-it.html"
+    },
+    {
+      "file": "exercise-2-where-the-errors-show.html"
+    },
+    {
+      "file": "custom-controls.html"
+    },
+    {
+      "file": "two-addresses-one-control.html"
+    },
+    {
+      "file": "controlvalueaccessor-vs-formvaluecontrol.html"
+    },
+    {
+      "file": "value-is-a-model.html"
+    },
+    {
+      "file": "disabled-and-touched.html"
+    },
+    {
+      "file": "who-controls-the-validity.html"
+    },
+    {
+      "file": "exercise-3-getting-started.html"
+    },
+    {
+      "file": "exercise-3-export-the-rules.html"
+    },
+    {
+      "file": "exercise-3-implement-the-control.html"
+    },
+    {
+      "file": "exercise-3-use-it-in-the-dialog.html"
+    },
+    {
+      "file": "exercise-3-log-and-try.html"
+    },
+    {
+      "file": "exercise-3-what-we-measured.html"
+    },
+    {
+      "file": "in-your-app.html"
+    },
+    {
+      "file": "wrap.html"
+    },
+    {
+      "file": "time-for-questions.html"
+    }
+  ]
+}

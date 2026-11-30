@@ -1,0 +1,31 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Groups and arrays</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li>An object in the model is a group</li>
+<li>An array is an array: <code>@for</code> over it</li>
+<li><code>applyEach</code> gives every item the rules</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">form = form(this.model, p =&gt; {
+  applyEach(p.emailAddresses,
+    address =&gt; email(address));
+});
+@for (item of form.emailAddresses; track item) {
+  &lt;input type="text" class="form-control"
+    [formField]="item"&gt;
+}
+</code></pre>
+  </div>
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:513px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p>Add an item: <code>model.update()</code>. <span class="accent">No FormArray.push.</span></p>
+  </div>
+  <aside class="notes">Demo: /signal-forms/form-array. Type "not-an-email", press Enter: a second row appears, ng-invalid. Click Save: the console logs the model.
+
+No FormGroup, no FormArray, no FormRecord. The shape of the model is the shape of the form. A nested object, like zipAndCity in the next demo, is form.zipAndCity.zip. An array is something you @for over, and each item is a field you bind.
+Rules for every item: applyEach. Here every address must be an e-mail.
+Click. Adding an item is updating the signal: model.update with a new array. The form follows. Ask: what did you need in reactive forms? (FormArray.push with a new FormControl, and the validators again.)</aside>
+</section>

@@ -1,0 +1,34 @@
+<section data-template="code-pair">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>ControlValueAccessor vs FormValueControl</h2>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:64px;top:200px;width:580px;height:auto;z-index:11">
+    <pre><code class="language-typescript">writeValue(address: Partial&lt;Address&gt;)
+registerOnChange(fn: any)
+registerOnTouched(fn: any)
+setDisabledState(isDisabled: boolean)
+validate(): ValidationErrors | null
+// + NG_VALUE_ACCESSOR, NG_VALIDATORS,
+//   forwardRef
+</code></pre>
+  </div>
+  <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:666px;top:200px;width:580px;height:auto;z-index:12">
+    <pre><code class="language-typescript">export class AddressControlComponent
+  implements FormValueControl&lt;Address&gt; {
+  value = model.required&lt;Address&gt;();
+  disabled = input(false);
+  touch = output&lt;void&gt;();
+  form = form(this.value, addressSchema);
+}
+</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="caption" style="left:64px;top:480px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p>No providers, no forwardRef. <span class="accent">Angular reads the members by name.</span></p>
+  </div>
+  <aside class="notes">Left: /reactive-forms/custom-controls, address-control.component.ts. Right: /signal-forms/custom-controls, the same control.
+
+On the left, the ControlValueAccessor: five methods and two providers, and every one of them was a slide in the reactive module. Remember "what you write is what you propagate", emitEvent: false in writeValue, the forwardRef dance.
+On the right: value is a model(). The parent writes it, which was writeValue, and the control writes it back, which was registerOnChange. disabled is an input, which was setDisabledState. touch is an output, which was registerOnTouched.
+Validation moves out of the control into a schema. Two slides from now.
+FormValueControl is just an interface to get the types checked. The [formField] directive finds value, disabled, touch by name.</aside>
+</section>

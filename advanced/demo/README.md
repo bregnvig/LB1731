@@ -233,6 +233,83 @@ Use the reload buttons, not the tabs: LCP is measured on a fresh page load only.
 
 ---
 
+## Signal forms
+
+Source: `src/app/signal-forms`
+Base URL: `http://localhost:4201/signal-forms`
+
+The route shell is `SignalFormsComponent` (`signal-forms.component.ts`), a tab bar and a `<router-outlet>`, the same four tabs as `/reactive-forms` so you can show the two side by side. The parent route provides `provideSignalFormsConfig({ classes: NG_STATUS_CLASSES })` (`signal-forms.routes.ts`), so the `ng-*` classes are on the inputs as in reactive forms. Open the console before you start: every page logs its model from an `effect`.
+
+Order to demo: **TOP - 5 → Arrays → Validators → Custom controls**, the order of the slides.
+
+### 1. Field state — `/signal-forms/top-5`
+
+**Files:** `top-five/top-five.component.ts`, `top-five/top-five.component.html`
+
+**What it shows:** a form built from a signal, and its state as signals in the inspector on the right.
+
+**Demo flow:**
+1. Type `Ada` in Name: `touched()` and `dirty()` light up, the console logs the model.
+2. Type `ada` in E-mail and tab out: the e-mail state shows `invalid()` true and `errors()` `email`. Inspect the input: `ng-invalid ng-dirty ng-touched`.
+3. Fill the two "Set from code" inputs (`Grace`, `grace@navy.mil`), click **model.set**: the value changes, `touched()` and `dirty()` stay true.
+4. Click **reset**: same value, `touched()` and `dirty()` go false.
+5. Click **Disable**: the e-mail input disables, and `form().value()` still has the e-mail. (Reactive forms drop a disabled control from `value`.)
+
+**Talking point:** the value is a signal you own; `form()` is the state, `form.email` is a field. There is no `valueChanges` and no `emitEvent`.
+
+### 2. Arrays — `/signal-forms/form-array`
+
+**Files:** `form-array/form-array.component.ts`, `form-array/form-array.component.html`
+
+**What it shows:** an array in the model is an array of fields, with `applyEach` rules.
+
+**Demo flow:**
+1. Type `not-an-email` in Email address, press Enter: row 1 appears with `ng-invalid` (inspect it).
+2. Edit row 0: the console logs the new array.
+3. Click **Save**: the console logs the whole model.
+
+**Talking point:** adding an item is `model.update()`. No FormArray, no `push` of a new control.
+
+### 3. Validators — `/signal-forms/validators`
+
+**Files:** `validators/validators.component.ts` (also holds `ErrorMessageComponent`), `src/assets/signal-forms/zips.json`
+
+**What it shows:** built-in, cross-field and async rules in one schema, and the pending state.
+
+**Demo flow:**
+1. Name `Ada`, zip `123`, tab out: the error under the zip is `[ { "kind": "pattern" } ]`. Network tab: no request.
+2. Zip `2100`: **Status** turns PENDING for half a second (the `debounce: 500`), then a `zips.json` request.
+3. City is still empty: the group error `[ { "kind": "required", "message": "city" } ]`. Type `København Ø`: Status VALID.
+4. Zip `9999`: `[ { "kind": "nonExistingZip" } ]`.
+
+**Talking point:** async rules run only after the sync rules on the same field pass. While pending, `valid()` and `invalid()` are both false.
+
+The lookup is a local file because the public zip API (`api.dataforsyningen.dk/postnumre`) now answers 401. `/reactive-forms/validators` still calls that API, so its zip check fails today.
+
+### 4. Custom controls — `/signal-forms/custom-controls`
+
+**Files:** `custom-controls/custom-controls.component.ts`, `custom-controls/address-control/address-control.component.ts` and `.html`, `custom-controls/address.model.ts`
+
+**What it shows:** a custom control as a `FormValueControl`: `value = model()`, `disabled = input()`, `touch = output()`, no providers. The control exports `addressSchema`, the parent applies it.
+
+**Demo flow:**
+1. Name `Ada`. In the home address, zip `12`, tab out: the home block gets a red frame (`ng-invalid ng-touched` on `loop-address-control`) and the error lists `required` (the parent's `required(p.homeAddress.street)`) and `pattern` (the control's schema).
+2. Type in the work address street: the console logs the whole model with the new street.
+3. Tick **Is company**: all 5 home inputs disable, the frame goes away (a disabled field is valid), and the console still logs `homeAddress`.
+
+**Talking point:** compare `address-control.component.ts` with the one in `src/app/reactive-forms`: five ControlValueAccessor and Validator methods and two providers, against a `model()`, an `input()` and an `output()`.
+
+### Summary slide order
+
+| Path | Concept | Key takeaway |
+| --- | --- | --- |
+| `/top-5` | Field state, set vs reset, disabled | The value is a signal you own |
+| `/form-array` | Arrays, `applyEach` | An array in the model is an array of fields |
+| `/validators` | Schema rules, cross-field, `validateHttp` | Async runs after sync; pending is neither valid nor invalid |
+| `/custom-controls` | `FormValueControl`, `apply()` | A `model()` replaces ControlValueAccessor |
+
+---
+
 ## TODO — other demo areas
 
 The rest of `src/app` will be added in follow-up sections.

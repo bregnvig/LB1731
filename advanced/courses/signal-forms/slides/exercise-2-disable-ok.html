@@ -1,0 +1,25 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 2 - Disable OK</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>Disable <strong>OK</strong> while the form is invalid</li>
+<li>Empty the name: <strong>OK</strong> is disabled</li>
+</ol>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
+    <pre><code class="language-xml">&lt;!-- edit-playground-modal.component.html --&gt;
+&lt;button type="button"
+  [disabled]="form().invalid()"
+  class="btn btn-primary"
+  (click)="save()"&gt;OK&lt;/button&gt;
+</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="callout" style="left:64px;top:480px;width:540px;height:auto;z-index:13;text-align:left">
+    <p><span class="accent">Trap:</span> <code>form().invalid</code> without <code>()</code>: warning NG8109, and <strong>OK</strong> is always disabled.</p>
+  </div>
+  <aside class="notes">Step 2 of 6. form() is the form's state, invalid() reads it.
+
+Trap reproduced: [disabled]="form().invalid" binds the function itself, which is truthy. The build warns NG8109 "invalid is a function and should be invoked", and OK is disabled on a valid form.</aside>
+</section>
