@@ -101,7 +101,10 @@
       "file": "disabled-and-touched.html"
     },
     {
-      "file": "who-controls-the-validity.html"
+      "file": "the-control-checks-the-format.html"
+    },
+    {
+      "file": "the-parent-rules-the-form.html"
     },
     {
       "file": "exercise-3-getting-started.html"

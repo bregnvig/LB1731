@@ -18,8 +18,7 @@ validate(): ValidationErrors | null
   value = model.required&lt;Address&gt;();
   disabled = input(false);
   touch = output&lt;void&gt;();
-  protected form =
-    form(this.value, addressSchema);
+  // …
 }
 </code></pre>
   </div>
@@ -30,6 +29,6 @@ validate(): ValidationErrors | null
 
 On the left, the ControlValueAccessor: five methods and two providers, and every one of them was a slide in the reactive module. Remember "what you write is what you propagate", emitEvent: false in writeValue, the forwardRef dance.
 On the right: value is a model(). The parent writes it, which was writeValue, and the control writes it back, which was registerOnChange. disabled is an input, which was setDisabledState. touch is an output, which was registerOnTouched.
-Validation moves out of the control into a schema. Two slides from now.
+Validation stays in the control, without validate() or NG_VALIDATORS. Three slides from now.
 FormValueControl is just an interface to get the types checked. The [formField] directive finds value, disabled, touch by name.</aside>
 </section>

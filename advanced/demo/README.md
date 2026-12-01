@@ -290,12 +290,12 @@ The lookup is a local file because the public zip API (`api.dataforsyningen.dk/p
 
 **Files:** `custom-controls/custom-controls.component.ts`, `custom-controls/address-control/address-control.component.ts` and `.html`, `custom-controls/address.model.ts`
 
-**What it shows:** a custom control as a `FormValueControl`: `value = model()`, `disabled = input()`, `touch = output()`, no providers. The control exports `addressSchema`, the parent applies it.
+**What it shows:** a custom control as a `FormValueControl`: `value = model()`, `disabled = input()`, `touch = output()`, no providers. The control checks the zip format itself with `transformedValue()`: `parse` reports `{ kind: 'zip' }` on the parent's field. The parent only adds the rules that need the rest of the form.
 
 **Demo flow:**
-1. Name `Ada`. In the home address, zip `12`, tab out: the home block gets a red frame (`ng-invalid ng-touched` on `loop-address-control`) and the error lists `required` (the parent's `required(p.homeAddress.street)`) and `pattern` (the control's schema).
+1. In the home address, zip `12`, tab out: the home block gets a red frame (`ng-invalid ng-touched` on `loop-address-control`) and the error lists `zip` (from the control's `parse`) and `required` (the parent's `required(p.homeAddress.street)`). The console shows `homeAddress.zip` is `"12"`.
 2. Type in the work address street: the console logs the whole model with the new street.
-3. Tick **Is company**: all 5 home inputs disable, the frame goes away (a disabled field is valid), and the console still logs `homeAddress`.
+3. Empty the work street, tab out: still valid. Tick **Is company**: the work block turns red with `required` (`required(p.workAddress.street, { when: … isCompany })`), and all 5 home inputs disable. Untick: valid again.
 
 **Talking point:** compare `address-control.component.ts` with the one in `src/app/reactive-forms`: five ControlValueAccessor and Validator methods and two providers, against a `model()`, an `input()` and an `output()`.
 
@@ -306,7 +306,7 @@ The lookup is a local file because the public zip API (`api.dataforsyningen.dk/p
 | `/top-5` | Field state, set vs reset, disabled | The value is a signal you own |
 | `/form-array` | Arrays, `applyEach` | An array in the model is an array of fields |
 | `/validators` | Schema rules, cross-field, `validateHttp` | Async runs after sync; pending is neither valid nor invalid |
-| `/custom-controls` | `FormValueControl`, `apply()` | A `model()` replaces ControlValueAccessor |
+| `/custom-controls` | `FormValueControl`, `transformedValue()` | A `model()` replaces ControlValueAccessor; the control checks its own format |
 
 ---
 

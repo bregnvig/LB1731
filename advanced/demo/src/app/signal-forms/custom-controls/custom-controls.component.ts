@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, signal } from '@angular/core';
-import { apply, disabled, form, FormField, required } from '@angular/forms/signals';
+import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { ErrorMessageComponent } from '../validators/validators.component';
-import { AddressControlComponent, addressSchema } from './address-control/address-control.component';
+import { AddressControlComponent } from './address-control/address-control.component';
 import { Address, emptyAddress } from './address.model';
 
 interface Owner {
@@ -28,10 +28,9 @@ export class CustomControlsComponent {
 
   form = form(this.model, p => {
     required(p.name);
-    // The control knows what a zip looks like, the parent decides what is required
-    apply(p.homeAddress, addressSchema);
-    apply(p.workAddress, addressSchema);
+    // The parent rules what depends on the rest of the form
     required(p.homeAddress.street);
+    required(p.workAddress.street, { when: ({ valueOf }) => valueOf(p.isCompany) });
     disabled(p.homeAddress, ({ valueOf }) => valueOf(p.isCompany));
   });
 

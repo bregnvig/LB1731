@@ -46,7 +46,9 @@ Re-run: each step with `npm start` (or `npx ng serve --port <port> --no-hmr`) an
 - cross-field | `/signal-forms/validators` | zip 2100, city empty | zipAndCity error `[ { "kind": "required", "message": "city" } ]`
 - unknown zip | `/signal-forms/validators` | zip 9999 | `[ { "kind": "nonExistingZip" } ]`
 - the public zip API | `https://api.dataforsyningen.dk/postnumre/2100` | `curl` | 401 Unauthorized (why the demo uses `src/assets/signal-forms/zips.json`; `/reactive-forms/validators` still calls this URL)
-- custom control | `/signal-forms/custom-controls` | Name Ada, home zip 12, focus home city | home control class `ng-invalid ng-dirty ng-touched`, errors `[ { "kind": "required" }, { "kind": "pattern" } ]`
+- control checks the zip | `/signal-forms/custom-controls` | home zip 12, tab out | home control class `ng-invalid ng-dirty ng-touched`, errors `[ { "kind": "zip" }, { "kind": "required" } ]`; console model `homeAddress.zip` is `"12"` (2026-12-01)
+- zip fixed | `/signal-forms/custom-controls` | home zip 2100, tab out | errors `[ { "kind": "required" } ]`
+- parent rules the work street | `/signal-forms/custom-controls` | empty work street, tab out; tick Is company; untick | work control `ng-valid`; then `ng-invalid` with `[ { "kind": "required" } ]`; then `ng-valid`
 - disabled control | `/signal-forms/custom-controls` | tick Is company | 5 home inputs disabled, home control `ng-untouched ng-pristine ng-valid`; console logs `isCompany: true` with homeAddress still in the model
 
 ## Immutability of the model (speaker notes of "The model is a signal")

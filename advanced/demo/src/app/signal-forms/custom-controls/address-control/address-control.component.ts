@@ -1,12 +1,8 @@
-import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
-import { form, FormField, FormValueControl, pattern, schema } from '@angular/forms/signals';
+import { Component, input, model, output } from '@angular/core';
+import { form, FormField, FormValueControl, transformedValue } from '@angular/forms/signals';
 import { Address } from '../address.model';
 
-// What the control knows: what a valid zip looks like. The parent applies it with apply()
-export const addressSchema =
-  schema<Address>(p => {
-    pattern(p.zip, /^[1-9][0-9]{3}$/);
-  });
+const ZIP = /^[1-9][0-9]{3}$/;
 
 @Component({
   selector: 'loop-address-control',
@@ -20,6 +16,16 @@ export class AddressControlComponent implements FormValueControl<Address> {
   disabled = input(false);             // setDisabledState
   touch = output<void>();              // registerOnTouched
 
-  form = form(this.value, addressSchema);
+  // The control knows what a zip looks like: every parent gets this error, no apply() needed
+  protected address = transformedValue(this.value, {
+    parse: (address: Address) => ({
+      value: address,
+      error: !address.zip || ZIP.test(address.zip)
+        ? undefined : { kind: 'zip' },
+    }),
+    format: (address: Address) => address,
+  });
+
+  protected form = form(this.address);
 
 }

@@ -1,0 +1,31 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>The parent rules the form</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li>Rules that need the rest of the form</li>
+<li>A company needs a work street</li>
+<li>Async checks go here too</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// custom-controls.component.ts
+form = form(this.model, p =&gt; {
+  required(p.name);
+  required(p.homeAddress.street);
+  required(p.workAddress.street,
+    { when: ({ valueOf }) =&gt; valueOf(p.isCompany) });
+  // …
+});
+</code></pre>
+  </div>
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:560px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p>ℹ️Same rules in many parents? Export a schema and <code style="color: rgb(255, 140, 0);">apply()</code> it.</p>
+  </div>
+  <aside class="notes">Demo: /signal-forms/custom-controls. Empty the work street, tab out: valid. Tick Is company: the work block turns red with required. Untick: valid again.
+
+The address control can't know whether the street is required. That depends on the form it sits in: here, on the isCompany checkbox next to it. So the parent rules. The same goes for anything async, like validateHttp asking the server whether a zip exists, and for rules across fields, like "work address differs from home".
+The control checks the format, the parent checks the meaning.
+Click. When several parents need the same rules, put them in a schema and apply() it at the path. That's what you'll do in the exercise.</aside>
+</section>
