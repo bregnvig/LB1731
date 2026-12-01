@@ -285,7 +285,7 @@ Order to demo: **TOP - 5 → Arrays → Validators → Custom controls**, the or
 
 ### 3. Validators — `/signal-forms/validators`
 
-**Files:** `validators/validators.component.ts` (also holds `ErrorMessageComponent`), `src/assets/signal-forms/zips.json`
+**Files:** `validators/validators.component.ts` (also holds `ErrorMessageComponent`), `src/assets/signal-forms/zips.json` (all 1,175 Danish zip codes 1000–9990, from the 2019 list in [jonasbn/bdkpst](https://github.com/jonasbn/bdkpst))
 
 **What it shows:** built-in, cross-field and async rules in one schema, and the pending state.
 
