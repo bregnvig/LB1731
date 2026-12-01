@@ -20,6 +20,9 @@ import { NgbNav, NgbNavItem, NgbNavLink } from '@ng-bootstrap/ng-bootstrap';
       <li ngbNavItem="custom-controls">
         <a ngbNavLink routerLink="custom-controls" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Custom controls</a>
       </li>
+      <li ngbNavItem="interop">
+        <a ngbNavLink routerLink="interop" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Reactive &amp; template</a>
+      </li>
     </ul>
     <router-outlet></router-outlet>
   `

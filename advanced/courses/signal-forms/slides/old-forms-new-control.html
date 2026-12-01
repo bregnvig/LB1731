@@ -1,0 +1,32 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Old forms, new control</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li>New in v22: no ControlValueAccessor</li>
+<li><code>formControlName</code> and <code>ngModel</code> bind a <code>model()</code></li>
+<li>The zip error reaches the <code>FormGroup</code></li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-html">&lt;!-- interop.component.html --&gt;
+&lt;form [formGroup]="reactive"&gt;
+  &lt;loop-address-control formControlName="home" /&gt;
+&lt;/form&gt;
+&lt;form&gt;
+  &lt;loop-address-control name="work"
+    [(ngModel)]="work" /&gt;
+&lt;/form&gt;
+</code></pre>
+  </div>
+  <aside class="notes">Demo: /signal-forms/interop. Reactive zip "12", tab out: red frame. Template-driven zip "12", tab out: red frame. Fix both with 2100: the frames go away.
+
+This is how you start on Monday without migrating anything. Write the next custom control as a signal forms control, and use it in the reactive and template-driven forms you already have.
+Since v22, formControlName, [formControl] and ngModel look for a value model() and a touch output when there is no ControlValueAccessor. In v21 you still needed the ControlValueAccessor for that.
+Left: the same AddressControlComponent as on the Custom controls tab, untouched apart from the trap below. The zip error from its transformedValue parse ends up in the FormControl: reactive.controls.home.errors is { zip: { kind: 'zip' } }.
+Click. Trap: with model.required() the build fails with NG8008 "Required input 'value' must be specified". Only [formField] counts as setting it. Give the model a default instead.
+Second trap, in the notes only: ngModel writes null into the control before the real value. That's why format falls back to emptyAddress.
+Ask the room: which ControlValueAccessor in your app would you rewrite first?
+The other direction, a signal form inside an existing FormGroup, is @angular/forms/signals/compat: SignalFormControl and compatForm.</aside>
+</section>

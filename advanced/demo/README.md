@@ -222,6 +222,19 @@ Use the reload buttons, not the tabs: LCP is measured on a fresh page load only.
 
 **Talking point:** anything you start in a component (interval, listener, subscription, third-party map) gets its cleanup in `DestroyRef.onDestroy` right next to it. The first thing you measure is whether the count of a component in a heap snapshot goes back down after you leave the page.
 
+### 5. Reactive & template — `/signal-forms/interop`
+
+**Files:** `interop/interop.component.ts` and `.html`, plus the address control from section 4.
+
+**What it shows:** since v22 the same signal forms control works with `formControlName` and `[(ngModel)]`, no ControlValueAccessor. The control's zip error ends up in the reactive `FormControl` (`{ zip: { kind: 'zip' } }`). Two traps, both fixed in `address-control.component.ts`: `model.required()` does not compile with `formControlName`/`ngModel` (NG8008), so `value` is `model(emptyAddress)`; `ngModel` writes `null` first, so `format` falls back to `emptyAddress`.
+
+**Demo flow:**
+1. Reactive zip `12`, tab out: red frame (`ng-invalid ng-touched` from `NgControlStatus`). The console logs `formControlName` with the new value.
+2. Template-driven zip `12`, tab out: red frame. The console logs `ngModel` with the new value.
+3. Both zips `2100`, tab out: the frames go away.
+
+**Talking point:** start with the next custom control, not with a migration. It works in the forms you already have.
+
 ### Summary slide order
 
 | Path | Concept | Key takeaway |
@@ -295,9 +308,23 @@ The lookup is a local file because the public zip API (`api.dataforsyningen.dk/p
 **Demo flow:**
 1. In the home address, zip `12`, tab out: the home block gets a red frame (`ng-invalid ng-touched` on `loop-address-control`) and the error lists `zip` (from the control's `parse`) and `required` (the parent's `required(p.homeAddress.street)`). The console shows `homeAddress.zip` is `"12"`.
 2. Type in the work address street: the console logs the whole model with the new street.
-3. Empty the work street, tab out: still valid. Tick **Is company**: the work block turns red with `required` (`required(p.workAddress.street, { when: … isCompany })`), and all 5 home inputs disable. Untick: valid again.
+3. Empty the work street, tab out: still valid, the parent has no rule for it. Type a home street, then empty it and tab out: the home block turns red with `required` (`required(p.homeAddress.street)`).
+4. Tick **Is company**: all 5 home inputs disable. Untick: they enable again.
 
 **Talking point:** compare `address-control.component.ts` with the one in `src/app/reactive-forms`: five ControlValueAccessor and Validator methods and two providers, against a `model()`, an `input()` and an `output()`.
+
+### 5. Reactive & template — `/signal-forms/interop`
+
+**Files:** `interop/interop.component.ts` and `.html`, plus the address control from section 4.
+
+**What it shows:** since v22 the same signal forms control works with `formControlName` and `[(ngModel)]`, no ControlValueAccessor. The control's zip error ends up in the reactive `FormControl` (`{ zip: { kind: 'zip' } }`). Two traps, both fixed in `address-control.component.ts`: `model.required()` does not compile with `formControlName`/`ngModel` (NG8008), so `value` is `model(emptyAddress)`; `ngModel` writes `null` first, so `format` falls back to `emptyAddress`.
+
+**Demo flow:**
+1. Reactive zip `12`, tab out: red frame (`ng-invalid ng-touched` from `NgControlStatus`). The console logs `formControlName` with the new value.
+2. Template-driven zip `12`, tab out: red frame. The console logs `ngModel` with the new value.
+3. Both zips `2100`, tab out: the frames go away.
+
+**Talking point:** start with the next custom control, not with a migration. It works in the forms you already have.
 
 ### Summary slide order
 
@@ -307,6 +334,7 @@ The lookup is a local file because the public zip API (`api.dataforsyningen.dk/p
 | `/form-array` | Arrays, `applyEach` | An array in the model is an array of fields |
 | `/validators` | Schema rules, cross-field, `validateHttp` | Async runs after sync; pending is neither valid nor invalid |
 | `/custom-controls` | `FormValueControl`, `transformedValue()` | A `model()` replaces ControlValueAccessor; the control checks its own format |
+| `/interop` | `formControlName`, `ngModel` on a `FormValueControl` | Since v22 the new control works in old forms |
 
 ---
 

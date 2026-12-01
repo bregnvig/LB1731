@@ -48,8 +48,12 @@ Re-run: each step with `npm start` (or `npx ng serve --port <port> --no-hmr`) an
 - the public zip API | `https://api.dataforsyningen.dk/postnumre/2100` | `curl` | 401 Unauthorized (why the demo uses `src/assets/signal-forms/zips.json`; `/reactive-forms/validators` still calls this URL)
 - control checks the zip | `/signal-forms/custom-controls` | home zip 12, tab out | home control class `ng-invalid ng-dirty ng-touched`, errors `[ { "kind": "zip" }, { "kind": "required" } ]`; console model `homeAddress.zip` is `"12"` (2026-12-01)
 - zip fixed | `/signal-forms/custom-controls` | home zip 2100, tab out | errors `[ { "kind": "required" } ]`
-- parent rules the work street | `/signal-forms/custom-controls` | empty work street, tab out; tick Is company; untick | work control `ng-valid`; then `ng-invalid` with `[ { "kind": "required" } ]`; then `ng-valid`
+- parent rules the home street, not the work street | `/signal-forms/custom-controls` | empty work street, tab out; type home street "Vesterbrogade", tab out; empty it, tab out | work control `ng-valid ng-touched ng-dirty`, no error; home `ng-valid`; home `ng-invalid` with `[ { "kind": "required" } ]` (2026-12-01)
 - disabled control | `/signal-forms/custom-controls` | tick Is company | 5 home inputs disabled, home control `ng-untouched ng-pristine ng-valid`; console logs `isCompany: true` with homeAddress still in the model
+- signal control in reactive form | `/signal-forms/interop` | reactive zip 12, tab out; zip 2100, tab out | control `ng-dirty ng-invalid ng-touched`, `reactive.controls.home.errors` `{ zip: { kind: 'zip' } }`, status INVALID; then `ng-valid`, errors null (2026-12-01)
+- signal control with ngModel | `/signal-forms/interop` | template-driven zip 12, tab out; zip 2100, tab out | control `ng-touched ng-dirty ng-invalid`, `NgForm` INVALID `{ zip: { kind: 'zip' } }`, console `ngModel` zip `12`; then `ng-valid`, NgModel VALID (2026-12-01)
+- trap: model.required() | demo, `value = model.required<Address>()` with `formControlName` | `npx ng build` | NG8008 "Required input 'value' from component AddressControlComponent must be specified" (2026-12-01)
+- trap: ngModel writes null | `/signal-forms/interop`, `format: a => a` | load the page | control `value()` logs `{…}`, then `null`, then `{…}`; `TypeError: this.field(...) is not a function`; gone with `?? emptyAddress` (2026-12-01)
 
 ## Immutability of the model (speaker notes of "The model is a signal")
 

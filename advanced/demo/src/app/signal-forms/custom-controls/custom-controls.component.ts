@@ -28,9 +28,8 @@ export class CustomControlsComponent {
 
   form = form(this.model, p => {
     required(p.name);
-    // The parent rules what depends on the rest of the form
+    // The parent rules what depends on where the control is used
     required(p.homeAddress.street);
-    required(p.workAddress.street, { when: ({ valueOf }) => valueOf(p.isCompany) });
     disabled(p.homeAddress, ({ valueOf }) => valueOf(p.isCompany));
   });
 

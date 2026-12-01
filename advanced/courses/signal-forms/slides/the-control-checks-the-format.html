@@ -16,7 +16,7 @@
     error: !address.zip || ZIP.test(address.zip)
       ? undefined : { kind: 'zip' },
   }),
-  format: (address: Address) =&gt; address,
+  format: (address: Address) =&gt; address ?? emptyAddress,
 });
 </code></pre>
   </div>
@@ -27,6 +27,6 @@
 
 Who knows what a valid zip looks like? The control. So the control checks it, once, and no parent ever has to remember.
 transformedValue sits between the parent's value and the inner form. Every write goes through parse. parse returns the value, so the parent's model still gets "12", and an error. Because the control is bound with [formField], Angular reports that error on the parent's field, homeAddress. The parent's form is invalid without a single line of zip code in it.
-format runs the other way, when the parent changes the value. Here it is just the address itself.
+format runs the other way, when the parent changes the value. Here it passes the address on, or an empty one when a parent writes null: ngModel does that first.
 In reactive forms the control implemented validate() and provided NG_VALIDATORS. Click.</aside>
 </section>

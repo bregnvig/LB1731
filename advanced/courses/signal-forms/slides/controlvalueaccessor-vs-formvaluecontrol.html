@@ -15,7 +15,7 @@ validate(): ValidationErrors | null
   <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:666px;top:200px;width:580px;height:auto;z-index:12">
     <pre><code class="language-typescript">export class AddressControlComponent
   implements FormValueControl&lt;Address&gt; {
-  value = model.required&lt;Address&gt;();
+  value = model&lt;Address&gt;(emptyAddress);
   disabled = input(false);
   touch = output&lt;void&gt;();
   // …

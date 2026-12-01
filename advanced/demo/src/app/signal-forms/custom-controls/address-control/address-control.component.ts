@@ -1,6 +1,6 @@
 import { Component, input, model, output } from '@angular/core';
 import { form, FormField, FormValueControl, transformedValue } from '@angular/forms/signals';
-import { Address } from '../address.model';
+import { Address, emptyAddress } from '../address.model';
 
 const ZIP = /^[1-9][0-9]{3}$/;
 
@@ -12,7 +12,7 @@ const ZIP = /^[1-9][0-9]{3}$/;
 })
 export class AddressControlComponent implements FormValueControl<Address> {
 
-  value = model.required<Address>();   // writeValue + registerOnChange
+  value = model<Address>(emptyAddress); // writeValue + registerOnChange
   disabled = input(false);             // setDisabledState
   touch = output<void>();              // registerOnTouched
 
@@ -23,7 +23,8 @@ export class AddressControlComponent implements FormValueControl<Address> {
       error: !address.zip || ZIP.test(address.zip)
         ? undefined : { kind: 'zip' },
     }),
-    format: (address: Address) => address,
+    // ngModel writes null first
+    format: (address: Address) => address ?? emptyAddress,
   });
 
   protected form = form(this.address);
