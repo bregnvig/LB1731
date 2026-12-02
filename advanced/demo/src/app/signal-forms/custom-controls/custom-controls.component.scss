@@ -41,10 +41,6 @@ loop-address-control {
   box-shadow: inset 0 0 0 1px $gray-300;
   transition: box-shadow .2s, opacity .2s;
 
-  &.ng-invalid.ng-touched {
-    box-shadow: inset 0 0 0 2px $danger;
-  }
-
   &:has(input:disabled) {
     opacity: .45;
   }
