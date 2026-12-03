@@ -1,0 +1,20 @@
+<div>
+  <div class="modal-header">
+    <h5 class="modal-title">{{title}}</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <form class="modal-body">
+    <loop-playground-fields [fields]="form" />
+    <div>
+      <label class="form-label" for="position">Position</label>
+      <loop-position-control [formField]="form.position" />
+    </div>
+  </form>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Luk</button>
+    <button type="button"
+      [disabled]="form().invalid()"
+      class="btn btn-primary"
+      (click)="save()">OK</button>
+  </div>
+</div>

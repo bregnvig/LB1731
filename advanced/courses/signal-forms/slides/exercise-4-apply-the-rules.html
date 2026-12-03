@@ -1,0 +1,28 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 4 - Apply the rules</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li><code style="color: rgb(255, 140, 0);">apply(p, playgroundSchema)</code> in the dialog's form</li>
+<li>Keep <code style="color: rgb(255, 140, 0);">required(p.position)</code> and <code style="color: rgb(255, 140, 0);">validateHttp</code></li>
+</ol>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// edit-playground-modal.component.ts
+protected form = form(this.#model, p =&gt; {
+  apply(p, playgroundSchema);
+  required(p.position);
+  validateHttp(p.name, {
+  // …
+});
+</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="callout" style="left:64px;top:380px;width:540px;height:auto;z-index:13;text-align:left">
+    <p><span style="color: rgb(255, 140, 0);">⚠️</span>&nbsp;Forget <code style="color: rgb(255, 140, 0);">apply()</code> and an empty name stays white, and <strong>OK</strong> stays enabled. No error.</p>
+  </div>
+  <aside class="notes">Step 2 of 4.
+
+apply(p, playgroundSchema) runs the schema's rules in the dialog's own form, at the root, so p in the schema is the dialog's p. On Custom controls the parent applies addressSchema at p.homeAddress. Here the sub-form shows fields of the whole PlaygroundForm, so it's p.
+Reproduced in the lab: with apply() commented out the build is clean. An empty name, tab out: ng-valid, grey border, OK enabled. A taken name still turns red: validateHttp stays in the dialog.</aside>
+</section>

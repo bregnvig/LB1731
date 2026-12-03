@@ -1,0 +1,29 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 4 - Use the sub-form</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>Add the sub-form where the three inputs were</li>
+<li>No group here: pass the whole form, <code style="color: rgb(255, 140, 0);">[fields]="form"</code>, not <code>form()</code></li>
+<li>Add the sub-form to <code style="color: rgb(255, 140, 0);">imports</code>. <code>FormField</code> stays, for the position</li>
+</ol>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
+    <pre><code class="language-html">&lt;!-- edit-playground-modal.component.html --&gt;
+&lt;form class="modal-body"&gt;
+  &lt;loop-playground-fields
+    [fields]="form" /&gt;
+  &lt;!-- … the position, as before --&gt;
+&lt;/form&gt;
+</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="callout" style="left:64px;top:380px;width:540px;height:auto;z-index:13;text-align:left">
+    <p>You should see: the second playground's name on the first, tab out. The name input turns red, and <strong>OK</strong> is disabled.</p>
+  </div>
+  <aside class="notes">Step 4 of 4, the last one: they come back after this. [fields] with an s, like loop-address-form on Custom controls.
+
+You should see: the same dialog as before, focus on Name. The second playground's name, tab out: the name input gets ng-invalid ng-touched and the red border, OK disabled. Clear it: still red, required. Both descriptions empty: OK disabled, nothing red; the requiredOr error is on the root, as in exercise 2.
+form here is the dialog's whole field tree, the root. The sub-form shows three of its four fields, and the position control binds the fourth with [formField]. A control and a sub-form side by side, in one form.
+Why the whole form: on Custom controls the address is a group, form.homeAddress. Here name and the descriptions sit at the root next to the position, so the sub-form gets the root, position included, and shows three of the four. form, not form(): form() is the form's state. [fields]="form()" gives TS2322 "Type 'FieldState<…>' is not assignable to type 'FieldTree<…>'".</aside>
+</section>

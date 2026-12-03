@@ -1,0 +1,14 @@
+<section data-template="exercise-step">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 4 - Getting started</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:1150px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>Not happy with the result of the previous exercise? Open <code style="color: rgb(255, 140, 0);">labs/signal-forms/exercise-4</code>, run <code style="color: rgb(255, 140, 0);">npm install</code>, then <code style="color: rgb(255, 140, 0);">npm start</code></li>
+<li>Generate the sub-form: <code style="color: rgb(255, 140, 0);">npx ng g c playground-fields -t -s --skip-tests</code></li>
+</ol>
+  </div>
+  <aside class="notes">Send the groups out. The dialog's three text inputs become a sub-form, like the address on Custom controls. Same form, same rules, the template is split.
+
+Helping a group: TS2322 "Type 'string' is not assignable to type 'Field&lt;any, string | number&gt;'" means fields.name without the (). NG8008 "Required input 'fields' from component PlaygroundFieldsComponent must be specified" means the dialog binds the sub-form with [formField], or not at all.</aside>
+</section>

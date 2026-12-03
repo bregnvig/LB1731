@@ -37,6 +37,22 @@ Measured 2026-12-03, step-4 served with `npx ng serve --port 4314 --no-hmr`.
 - trap: position left out of initialize() | trap copy of step-4, `this.#model.set({ name, description, addressDescription })` | `npx ng build` | TS2345 `Argument of type '{ name: string; description: string; addressDescription: string; }' is not assignable to parameter of type 'Required<Pick<Playground, "name" | "description" | "position" | "addressDescription">>'`
 - generator output | copy of step-3 | `npx ng g c position-control -t -s --skip-tests` | creates `position-control.component.ts`, no `changeDetection` (OnPush is the default)
 
+## Exercise 4: a sub-form
+
+Measured 2026-12-03, step-5 served with `npx ng serve --port 4391 --no-hmr`, checked in headless Chromium 1280x720 with geolocation.
+
+- 4 -> 2 rules written in the dialog | definition | count | step-4 dialog: `required(p.name)`, `required(p.position)`, `validate` (requiredOr), `validateHttp` = 4; step-5 dialog: `required(p.position)`, `validateHttp` = 2, plus `apply(p, playgroundSchema)`
+- 31 -> 20 lines in the dialog template | step-4 vs step-5 | `wc -l edit-playground-modal.component.html` | 31, 20
+- dialog opens | step-5 `/` | edit the first playground | focus on `#name` (ngbAutoFocus inside the sub-form still works), name `ng-untouched ng-valid`, OK enabled
+- taken name | step-5 `/` | name = the second playground's name, Tab | `#name` `ng-invalid ng-touched`, border-left `5px rgb(169, 68, 66)`, OK disabled
+- empty name | step-5 `/` | name empty, Tab | `#name` `ng-invalid ng-touched`, red border, OK disabled
+- both descriptions empty | step-5 `/` | name `Ny legeplads`, description and address description empty, Tab | OK disabled, `#name` `ng-valid`, nothing red (requiredOr is on the root)
+- warning: apply() forgotten | copy of step-5, `apply(p, playgroundSchema)` commented out | `npx ng build`, then the same clicks | build clean; empty name `ng-valid`, grey border, OK enabled; both descriptions empty, OK enabled; taken name still `ng-invalid`, red, OK disabled
+- fields.name without () | copy of step-5 | `npx ng build` | TS2322 `Type 'string' is not assignable to type 'Field<any, string | number>'`
+- sub-form bound with [formField] | copy of step-5, `[formField]="form"` on `loop-playground-fields` | `npx ng build` | NG8008 `Required input 'fields' from component PlaygroundFieldsComponent must be specified`
+- PlaygroundForm not imported back | copy of step-5, `PlaygroundForm` dropped from the dialog's import | `npx ng build` | TS2552 `Cannot find name 'PlaygroundForm'. Did you mean 'Playground'?`
+- generator output | copy of step-4 | `npx ng g c playground-fields -t -s --skip-tests` | creates `src/app/playground-fields/playground-fields.component.ts`, selector `loop-playground-fields`
+
 ## Demo (`demo/`, `/signal-forms/...`)
 
 - top-5 | `/signal-forms/top-5` | type Name "Ada", E-mail "ada", focus Name | form valid false, touched true, dirty true; e-mail errors() `email`; e-mail class `form-control ng-invalid ng-dirty ng-touched`

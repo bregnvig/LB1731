@@ -132,6 +132,7 @@ Reactive forms rebuilt on signals (`@angular/forms/signals`, stable since v22): 
 1. **Edit a playground** - A `model` signal of `PlaygroundForm` and `form()` in the edit dialog; `[formField]` on the three inputs; set the model from the playground in `ngOnInit` (missing descriptions become `''`); save with `{ ...this.playground, ...this.model() }`
 2. **Add validation** - `required(p.name)`; disable OK on `form().invalid()`; turn on `NG_STATUS_CLASSES` for the red border; `validate()` that description or address description is filled out (`requiredOr`); `validateAsync` with `rxResource` that the name is unique
 3. **Add a custom control** - Add `position` to the dialog's model; generate `position-control`, a `FormValueControl<Coordinate>` with `value = model.required()`, `touch = output()` and `transformedValue()` parsing `lat, lng`; style the input from `:host`; bind it in the dialog with `[formField]`
+4. **Split the dialog into a sub-form** - Generate `playground-fields` with `fields = input.required<FieldTree<PlaygroundForm>>()` and the three text inputs bound to `fields().name` etc.; move `PlaygroundForm` and the name and `requiredOr` rules into an exported `playgroundSchema`; the dialog `apply()`s it, keeps `required(p.position)` and `validateHttp`, and binds `[fields]="form"`
 
 ---
 
@@ -271,7 +272,7 @@ Each module builds on the same playground-finder application. Labs are organized
 | Components | `courses/components` | 3 exercises |
 | Unit Testing | `courses/unit-test` | 4 exercises |
 | Reactive Forms | `courses/reactive-forms` | 3 exercises |
-| Signal Forms | `courses/signal-forms` | 3 exercises |
+| Signal Forms | `courses/signal-forms` | 4 exercises |
 | Routing | `courses/routing` | 3 exercises |
 | Pipes & Directives | `courses/pipes-and-directives` | 4 exercises |
 | Signals | `courses/signals` | 3 exercises |
