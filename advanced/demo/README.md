@@ -222,19 +222,6 @@ Use the reload buttons, not the tabs: LCP is measured on a fresh page load only.
 
 **Talking point:** anything you start in a component (interval, listener, subscription, third-party map) gets its cleanup in `DestroyRef.onDestroy` right next to it. The first thing you measure is whether the count of a component in a heap snapshot goes back down after you leave the page.
 
-### 5. Reactive & template — `/signal-forms/interop`
-
-**Files:** `interop/interop.component.ts` and `.html`, plus the address control from section 4.
-
-**What it shows:** since v22 the same signal forms control works with `formControlName` and `[(ngModel)]`, no ControlValueAccessor. The control's zip error ends up in the reactive `FormControl` (`{ zip: { kind: 'zip' } }`). Two traps, both fixed in `address-control.component.ts`: `model.required()` does not compile with `formControlName`/`ngModel` (NG8008), so `value` is `model(emptyAddress)`; `ngModel` writes `null` first, so `format` falls back to `emptyAddress`.
-
-**Demo flow:**
-1. Reactive zip `12`, tab out: red frame (`ng-invalid ng-touched` from `NgControlStatus`). The console logs `formControlName` with the new value.
-2. Template-driven zip `12`, tab out: red frame. The console logs `ngModel` with the new value.
-3. Both zips `2100`, tab out: the frames go away.
-
-**Talking point:** start with the next custom control, not with a migration. It works in the forms you already have.
-
 ### Summary slide order
 
 | Path | Concept | Key takeaway |
@@ -301,28 +288,29 @@ The lookup is a local file because the public zip API (`api.dataforsyningen.dk/p
 
 ### 4. Custom controls — `/signal-forms/custom-controls`
 
-**Files:** `custom-controls/custom-controls.component.ts`, `custom-controls/address-control/address-control.component.ts` and `.html`, `custom-controls/address.model.ts`
+**Files:** `custom-controls/custom-controls.component.ts` and `.html`, `custom-controls/cpr-control/cpr-control.component.ts`, `custom-controls/address-form/address-form.component.ts` and `.html`, `custom-controls/address.model.ts`
 
-**What it shows:** a custom control as a `FormValueControl`: `value = model()`, `disabled = input()`, `touch = output()`, no providers. The control checks the zip format itself with `transformedValue()`: `parse` reports `{ kind: 'zip' }` on the parent's field. The parent only adds the rules that need the rest of the form.
+**What it shows:** two ways to reuse form UI. The CPR number is a custom control, a `FormValueControl<string>`: one input, `value = model()`, `disabled = input()`, `touch = output()`, no providers, no `form()` inside. It checks the format itself with `transformedValue()`: `parse` turns `010190-1234` into `0101901234` for the model, or reports `{ kind: 'cpr' }` on the parent's field and leaves the model alone. The addresses are a sub-form, not a control: `AddressFormComponent` takes the parent's `FieldTree<Address>` as an input, `[fields]="form.homeAddress"`, so there is one form and the parent's rules reach its inputs. Its zip rule is exported as `addressSchema` and the parent `apply()`s it.
 
 **Demo flow:**
-1. In the home address, zip `12`, tab out: the home block gets a red frame (`ng-invalid ng-touched` on `loop-address-control`) and the error lists `zip` (from the control's `parse`) and `required` (the parent's `required(p.homeAddress.street)`). The console shows `homeAddress.zip` is `"12"`.
-2. Type in the work address street: the console logs the whole model with the new street.
-3. Empty the work street, tab out: still valid, the parent has no rule for it. Type a home street, then empty it and tab out: the home block turns red with `required` (`required(p.homeAddress.street)`).
-4. Tick **Is company**: all 5 home inputs disable. Untick: they enable again.
+1. CPR `310290-1234`, tab out: red marker, errors `[ { "kind": "cpr" }, { "kind": "required" } ]` (31 February, and the model still has `""`).
+2. CPR `010190-1234`, tab out: valid. The console logs `cpr: "0101901234"`.
+3. Home zip `12`, tab out: the zip input itself turns red, the home errors list `required` (street) and `pattern` (zip). Focus the home street and tab out: red too.
+4. Empty the work street, tab out: still valid, the parent has no rule for it. Work zip `99`: red, `pattern`, from the same `addressSchema`.
+5. Tick **Is company**: the CPR input and all 5 home inputs disable. Untick: they enable again.
 
-**Talking point:** compare `address-control.component.ts` with the one in `src/app/reactive-forms`: five ControlValueAccessor and Validator methods and two providers, against a `model()`, an `input()` and an `output()`.
+**Talking point:** a `FormValueControl` holds one value. When you see `form()` inside one, it should be a sub-form that gets the parent's field. Compare `cpr-control.component.ts` with the address control in `src/app/reactive-forms`: five ControlValueAccessor and Validator methods and two providers, against a `model()`, an `input()` and an `output()`.
 
 ### 5. Reactive & template — `/signal-forms/interop`
 
-**Files:** `interop/interop.component.ts` and `.html`, plus the address control from section 4.
+**Files:** `interop/interop.component.ts` and `.html`, plus the CPR control from section 4.
 
-**What it shows:** since v22 the same signal forms control works with `formControlName` and `[(ngModel)]`, no ControlValueAccessor. The control's zip error ends up in the reactive `FormControl` (`{ zip: { kind: 'zip' } }`). Two traps, both fixed in `address-control.component.ts`: `model.required()` does not compile with `formControlName`/`ngModel` (NG8008), so `value` is `model(emptyAddress)`; `ngModel` writes `null` first, so `format` falls back to `emptyAddress`.
+**What it shows:** since v22 the same signal forms control works with `formControlName` and `[(ngModel)]`, no ControlValueAccessor. The control's CPR error ends up in the reactive `FormControl` (`{ cpr: { kind: 'cpr' } }`). Two traps, both fixed in `cpr-control.component.ts`: `model.required()` does not compile with `formControlName`/`ngModel` (NG8008), so `value` is `model('')`; `ngModel` writes `null` first, so `format` checks for it.
 
 **Demo flow:**
-1. Reactive zip `12`, tab out: red frame (`ng-invalid ng-touched` from `NgControlStatus`). The console logs `formControlName` with the new value.
-2. Template-driven zip `12`, tab out: red frame. The console logs `ngModel` with the new value.
-3. Both zips `2100`, tab out: the frames go away.
+1. Reactive CPR `12`, tab out: red marker (`ng-invalid ng-touched` on `loop-cpr-control`). `reactive.value` stays `{ cpr: '' }`.
+2. Template-driven CPR `12`, tab out: red marker.
+3. Both `010190-1234`, tab out: the markers go away. The console logs `formControlName 0101901234` and `ngModel 0101901234`.
 
 **Talking point:** start with the next custom control, not with a migration. It works in the forms you already have.
 
@@ -333,7 +321,7 @@ The lookup is a local file because the public zip API (`api.dataforsyningen.dk/p
 | `/top-5` | Field state, set vs reset, disabled | The value is a signal you own |
 | `/form-array` | Arrays, `applyEach` | An array in the model is an array of fields |
 | `/validators` | Schema rules, cross-field, `validateHttp` | Async runs after sync; pending is neither valid nor invalid |
-| `/custom-controls` | `FormValueControl`, `transformedValue()` | A `model()` replaces ControlValueAccessor; the control checks its own format |
+| `/custom-controls` | `FormValueControl`, `transformedValue()`, a sub-form with a `FieldTree` input | A control is one value and checks its own format; a group of fields is a sub-form |
 | `/interop` | `formControlName`, `ngModel` on a `FormValueControl` | Since v22 the new control works in old forms |
 
 ---

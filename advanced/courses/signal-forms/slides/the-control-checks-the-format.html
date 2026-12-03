@@ -4,28 +4,30 @@
   </div>
   <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
     <ul>
-<li>A zip is four digits, in every form</li>
-<li><code style="color: rgb(255, 140, 0);">parse()</code> reports to the parent's field</li>
+<li><code>parse()</code>: text in, value or error out</li>
+<li>The error lands on the parent's field</li>
+<li>The model never gets a bad value</li>
 </ul>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
-    <pre><code class="language-typescript">protected address = transformedValue(this.value, {
-  parse: (address: Address) =&gt; ({
-    value: address,
-    error: !address.zip || ZIP.test(address.zip)
-      ? undefined : { kind: 'zip' },
-  }),
-  format: (address: Address) =&gt; address ?? emptyAddress,
+    <pre><code class="language-typescript">protected cpr = transformedValue(this.value, {
+  parse: parseCpr,
+  format: (cpr: string | null) =&gt;
+    cpr ? `${cpr.slice(0, 6)}-${cpr.slice(6)}` : '',
 });
+// parseCpr returns one of these
+{ value: '0101901234' }
+{ error: { kind: 'cpr' } }
 </code></pre>
   </div>
   <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:560px;width:1150px;height:auto;z-index:13;text-align:left">
-    <p>This replaces <code style="color: rgb(255, 140, 0);">NG_VALIDATORS</code> and <code style="color: rgb(255, 140, 0);">validate()</code>.</p>
+    <p>This replaces <code>NG_VALIDATORS</code> and <code>validate()</code>.</p>
   </div>
-  <aside class="notes">Demo: /signal-forms/custom-controls. Home zip "12", tab out: the home block gets a red frame and the error lists zip and required. The console shows "12" in homeAddress.zip.
+  <aside class="notes">Demo: /signal-forms/custom-controls. CPR 310290-1234, tab out: red marker, errors cpr and required. Then 010190-1234: valid, the console logs cpr "0101901234".
 
-Who knows what a valid zip looks like? The control. So the control checks it, once, and no parent ever has to remember.
-transformedValue sits between the parent's value and the inner form. Every write goes through parse. parse returns the value, so the parent's model still gets "12", and an error. Because the control is bound with [formField], Angular reports that error on the parent's field, homeAddress. The parent's form is invalid without a single line of zip code in it.
-format runs the other way, when the parent changes the value. Here it passes the address on, or an empty one when a parent writes null: ngModel does that first.
+Who knows what a CPR number looks like? The control. So the control checks it, once, and no parent ever has to remember.
+transformedValue sits between the parent's value and the input. The input is bound to cpr, the text. Every keystroke goes through parse. A good text gives a value: the ten digits go to the parent's model. A bad one gives an error and no value, so the model keeps what it had. 31 February is not a date: error.
+Because the control is bound with [formField], Angular reports that error on the parent's field, form.cpr. The parent's form is invalid without a single line of CPR code in it. Why "required" too? The model still has the empty string from before.
+format runs the other way, when the parent writes the value: the digits get their dash back. The null check is for ngModel, which writes null first.
 In reactive forms the control implemented validate() and provided NG_VALIDATORS. Click.</aside>
 </section>

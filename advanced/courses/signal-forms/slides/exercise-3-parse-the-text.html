@@ -1,0 +1,27 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 3 - Parse the text</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>Above the <code>@Component</code>, write <code>parsePosition</code></li>
+<li>Two numbers and a comma: a value</li>
+<li>Anything else: an error</li>
+</ol>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// position-control.component.ts
+const LAT_LNG =
+  /^(-?\d+\.?\d*), *(-?\d+\.?\d*)$/;
+function parsePosition(text: string) {
+  const m = LAT_LNG.exec(text.trim());
+  return m
+    ? { value: { lat: +m[1], lng: +m[2] } }
+    : { error: { kind: 'position' } };
+}
+</code></pre>
+  </div>
+  <aside class="notes">Step 2 of 6. A plain function, no Angular in it.
+
+The shape is what transformedValue wants back from parse: { value } when the text is good, { error } when it isn't. An error without a value leaves the model as it was.</aside>
+</section>

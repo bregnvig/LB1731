@@ -126,12 +126,12 @@ Reactive forms rebuilt on signals (`@angular/forms/signals`, stable since v22): 
 - Binding with `[formField]` (a typo is a compile error); groups are objects, arrays are arrays (`@for`, `applyEach`)
 - **Validation:** the schema function, built-ins (`required`, `email`, `pattern`, `min`, `max`), `validate()` returning `{ kind }` or `undefined`, cross-field on a parent path, `validateHttp`/`validateAsync` (run after the sync rules, `pending()`, `valid()` is not `!invalid()`)
 - No `ng-invalid` classes by default: `provideSignalFormsConfig({ classes: NG_STATUS_CLASSES })`
-- **Custom controls (FormValueControl):** `value = model()` replaces writeValue + registerOnChange, `disabled = input()` replaces setDisabledState, `touch = output()` replaces registerOnTouched; no providers. Validity: export a `schema()` and `apply()` it in the parent
+- **Custom controls (FormValueControl):** one value, one input, no `form()` inside. `value = model()` replaces writeValue + registerOnChange, `disabled = input()` replaces setDisabledState, `touch = output()` replaces registerOnTouched; no providers. `transformedValue()` parses the text and reports a format error on the parent's field. A group of fields (an address) is a sub-form that takes the parent's `FieldTree` as an input; its rules travel as a `schema()` the parent `apply()`s
 
 **Exercises:**
 1. **Edit a playground** - A `model` signal of `PlaygroundForm` and `form()` in the edit dialog; `[formField]` on the three inputs; set the model from the playground in `ngOnInit` (missing descriptions become `''`); save with `{ ...this.playground, ...this.model() }`
 2. **Add validation** - `required(p.name)`; disable OK on `form().invalid()`; turn on `NG_STATUS_CLASSES` for the red border; `validate()` that description or address description is filled out (`requiredOr`); `validateAsync` with `rxResource` that the name is unique
-3. **Add a custom control** - Generate `edit-playground-control`; export `PlaygroundForm` and `playgroundSchema`; implement `FormValueControl` with `value = model.required()` and `touch = output()`; the dialog applies the schema, keeps the async rule and binds the control with `[formField]`
+3. **Add a custom control** - Add `position` to the dialog's model; generate `position-control`, a `FormValueControl<Coordinate>` with `value = model.required()`, `touch = output()` and `transformedValue()` parsing `lat, lng`; style the input from `:host`; bind it in the dialog with `[formField]`
 
 ---
 

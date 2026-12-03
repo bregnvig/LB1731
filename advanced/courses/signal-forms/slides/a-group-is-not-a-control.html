@@ -1,0 +1,33 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>A group is not a control</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li><code>form()</code> in a control: a second form</li>
+<li>The parent's rules miss its inputs</li>
+<li>For a group, pass the fields</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// address-form.component.ts
+fields = input.required&lt;FieldTree&lt;Address&gt;&gt;();
+&lt;input [formField]="fields().street"&gt;
+// …
+
+&lt;!-- custom-controls.component.html --&gt;
+&lt;loop-address-form [fields]="form.homeAddress" /&gt;
+&lt;loop-address-form [fields]="form.workAddress" /&gt;
+</code></pre>
+  </div>
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:513px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p>One form. <span class="accent">The parent's rules reach every input.</span></p>
+  </div>
+  <aside class="notes">Demo: /signal-forms/custom-controls. Home zip 12, tab out: the zip input itself turns red. Then focus the home street and tab out: red too.
+
+Home and work: five address fields each. You don't want to write them twice. The tempting move is a FormValueControl&lt;Address&gt; with form(this.value) inside, bound with [formField]. Don't.
+The parent's form already has street, zip and city. The control's form() builds a second set over the same value. The inputs are bound to the second set, the parent's rules sit on the first. We measured it: required(p.homeAddress.street) made the control's host invalid, and the street input stayed ng-valid, no red border.
+So a group of fields isn't a control. It's a piece of the parent's form. Pass the fields, the parent's FieldTree&lt;Address&gt;, as a plain input called fields, and bind the inputs to its children. No value, no touch, no FormValueControl.
+Click. One form. The parent's rules land on the inputs, touched and dirty are per input, disabled reaches all five.
+The rule to take home: a FormValueControl is one value. When you see form() inside one, it should be a sub-form.</aside>
+</section>

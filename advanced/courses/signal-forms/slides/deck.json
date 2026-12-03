@@ -89,7 +89,7 @@
       "file": "custom-controls.html"
     },
     {
-      "file": "two-addresses-one-control.html"
+      "file": "a-control-holds-one-value.html"
     },
     {
       "file": "controlvalueaccessor-vs-formvaluecontrol.html"
@@ -101,25 +101,31 @@
       "file": "disabled-and-touched.html"
     },
     {
-      "file": "who-checks-the-address.html"
+      "file": "who-checks-the-cpr-number.html"
     },
     {
       "file": "the-control-checks-the-format.html"
     },
     {
-      "file": "the-parent-rules-the-form.html"
+      "file": "a-group-is-not-a-control.html"
     },
     {
-      "file": "the-control-exports-the-parent-applies.html"
+      "file": "the-parent-rules-the-form.html"
     },
     {
       "file": "exercise-3-getting-started.html"
     },
     {
-      "file": "exercise-3-export-the-rules.html"
+      "file": "exercise-3-add-the-position.html"
+    },
+    {
+      "file": "exercise-3-parse-the-text.html"
     },
     {
       "file": "exercise-3-implement-the-control.html"
+    },
+    {
+      "file": "exercise-3-the-input.html"
     },
     {
       "file": "exercise-3-use-it-in-the-dialog.html"

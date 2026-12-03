@@ -5,11 +5,11 @@
   <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:1150px;height:auto;z-index:11;text-align:left">
     <ol>
 <li>Not happy with the result of the previous exercise? Open <code>labs/signal-forms/exercise-3</code>, run <code>npm install</code>, then <code>npm start</code></li>
-<li>Generate the control: <code>npx ng g c edit-playground-control -t -s --skip-tests</code></li>
-<li>The three inputs of the edit dialog move into it</li>
+<li>Generate the control: <code>npx ng g c position-control -t -s --skip-tests</code></li>
+<li>The dialog gets a fourth input: the position, typed as <code>55.68, 12.57</code></li>
 </ol>
   </div>
-  <aside class="notes">Send the groups out. The dialog keeps the name check; the control gets the other two rules.
+  <aside class="notes">Send the groups out. One value, one input: a Coordinate typed as "lat, lng".
 
-Helping a group: TS2416 on value means input() instead of model(). The async rule goes in the dialog, not the control: it needs the title of the playground being edited.</aside>
+Helping a group: TS2416 on value means input() instead of model(). No red border but OK disables: touch is never emitted on blur, or the :host style is missing.</aside>
 </section>

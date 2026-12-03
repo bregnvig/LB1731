@@ -22,18 +22,20 @@ Re-run: each step with `npm start` (or `npx ng serve --port <port> --no-hmr`) an
 - name of another playground | step-3 `/` | Name = "Legepladsen i Ørstedsparken ved Nørre Farimagsgade / Ahlefeldtsgade" (the second row) | OK disabled, name input `ng-invalid`; back to the original name: OK enabled
 - trap: form().invalid without () | trap copy of step-3 | `npx ng build`; open a valid playground | warning NG8109 `invalid is a function and should be invoked: invalid()`; OK disabled on a valid form (step-3: enabled)
 - trap: validateHttp without the title check | trap copy of step-3, `&& name !== this.title` removed | open the first playground | OK disabled and name `ng-untouched ng-pristine ng-invalid` before typing
-- same results with the custom control | step-4 `/` | the clicks above | empty name: `ng-invalid`, OK disabled; descriptions empty: OK disabled; taken name: OK disabled, name input stays `ng-valid` (error on the dialog's form, not the control's)
 - validateHttp GETs | step-3 `/` | count requests to `assets/copenhagen.json`: load, open the first playground, type 5 characters, empty the name, type 1 | 1 after load (the list), 2 after open, still 2 after 5 keystrokes, 3 after empty + type
 
 ## Exercise 3: FormValueControl
 
-- 87 -> 40 lines | `courses/reactive-forms/step-4` vs `courses/signal-forms/step-4` | `wc -l src/app/edit-playground-control/edit-playground-control.component.ts` | 87 vs 40
-- 7 -> 2 things to wire | same two files | count | reactive: writeValue, registerOnChange, registerOnTouched, setDisabledState, validate + NG_VALUE_ACCESSOR, NG_VALIDATORS providers = 7; signal: `value = model.required()`, `touch = output()` = 2
-- dialog, for reference | `courses/reactive-forms/step-3` vs `courses/signal-forms/step-3` | `wc -l src/app/edit-playground-modal/edit-playground-modal.component.ts` | 66 vs 51 (not on a slide)
-- console log per change | step-4 `/` | open, edit, OK | one `{name, description, addressDescription}` line per change from the effect, then `Saving {id: legeplads.9, …}`
-- trap: input() instead of model() | trap copy of step-4, `value = input.required<PlaygroundForm>()` | `npx ng build` | TS2416 `Property 'value' in type 'EditPlaygroundControlComponent' is not assignable to the same property in base type 'FormValueControl<Required<Pick<Playground, "name" | "description" | "addressDescription">>>'`, TS2345 `InputSignal<…>` not assignable to `WritableSignal<…>`, NG8008
-- trap: no apply() in the dialog | trap copy of step-4, `apply(p, playgroundSchema)` removed | empty Name, focus Description | name input `ng-invalid`, OK enabled (step-4: OK disabled)
-- generator output | copy of step-3 | `npx ng g c edit-playground-control -t -s` | creates `edit-playground-control.component.ts` (+ `.spec.ts` unless `--skip-tests`), no `changeDetection` (OnPush is the default)
+Measured 2026-12-03, step-4 served with `npx ng serve --port 4314 --no-hmr`.
+
+- 6 -> 2 things to wire | definition | count | a ControlValueAccessor with validation: writeValue, registerOnChange, registerOnTouched, validate + NG_VALUE_ACCESSOR, NG_VALIDATORS providers = 6 (setDisabledState is optional, the position control has no disabled); signal: `value = model.required()`, `touch = output()` = 2
+- dialog opens with the position | step-4 `/` | open the first playground | position input `55.68066374201941, 12.564772115608362`, `loop-position-control` class `ng-untouched ng-pristine ng-valid`, OK enabled
+- bad text | step-4 `/` | position `55.68, abc`, focus Name | host `ng-pristine ng-invalid ng-touched`, OK disabled, input border-left `5px solid rgb(169, 68, 66)` (#a94442, from the control's `:host` style); no console line from the effect (the model keeps the old position)
+- good text and save | step-4 `/` | position `55.6800, 12.5700`, focus Name, OK | host `ng-touched ng-dirty ng-valid`, OK enabled; one effect line with `position: {lat: 55.68, lng: 12.57}`; then `Saving {id: legeplads.9, …, position: {lat: 55.68, lng: 12.57}}`
+- trap: input() instead of model() | trap copy of step-4, `value = input.required<Coordinate>()` | `npx ng build` | TS2416 `Property 'value' in type 'PositionControlComponent' is not assignable to the same property in base type 'FormValueControl<Coordinate>'`, TS2345 `InputSignal<Coordinate>` not assignable to `ModelSignal<…>`, NG8008
+- trap: no touch.emit() | trap copy of step-4, `(blur)="touch.emit()"` removed | position `55.68, abc`, focus Name | host `ng-untouched ng-pristine ng-invalid`, OK disabled, border-left `1px` (no red)
+- trap: position left out of initialize() | trap copy of step-4, `this.#model.set({ name, description, addressDescription })` | `npx ng build` | TS2345 `Argument of type '{ name: string; description: string; addressDescription: string; }' is not assignable to parameter of type 'Required<Pick<Playground, "name" | "description" | "position" | "addressDescription">>'`
+- generator output | copy of step-3 | `npx ng g c position-control -t -s --skip-tests` | creates `position-control.component.ts`, no `changeDetection` (OnPush is the default)
 
 ## Demo (`demo/`, `/signal-forms/...`)
 
@@ -46,14 +48,16 @@ Re-run: each step with `npm start` (or `npx ng serve --port <port> --no-hmr`) an
 - cross-field | `/signal-forms/validators` | zip 2100, city empty | zipAndCity error `[ { "kind": "required", "message": "city" } ]`
 - unknown zip | `/signal-forms/validators` | zip 9999 | `[ { "kind": "nonExistingZip" } ]`
 - the public zip API | `https://api.dataforsyningen.dk/postnumre/2100` | `curl` | 401 Unauthorized (why the demo uses `src/assets/signal-forms/zips.json`; `/reactive-forms/validators` still calls this URL)
-- control checks the zip | `/signal-forms/custom-controls` | home zip 12, tab out | home control class `ng-invalid ng-dirty ng-touched`, errors `[ { "kind": "zip" }, { "kind": "required" } ]`; console model `homeAddress.zip` is `"12"` (2026-12-01)
-- zip fixed | `/signal-forms/custom-controls` | home zip 2100, tab out | errors `[ { "kind": "required" } ]`
-- parent rules the home street, not the work street | `/signal-forms/custom-controls` | empty work street, tab out; type home street "Vesterbrogade", tab out; empty it, tab out | work control `ng-valid ng-touched ng-dirty`, no error; home `ng-valid`; home `ng-invalid` with `[ { "kind": "required" } ]` (2026-12-01)
-- disabled control | `/signal-forms/custom-controls` | tick Is company | 5 home inputs disabled, home control `ng-untouched ng-pristine ng-valid`; console logs `isCompany: true` with homeAddress still in the model
-- signal control in reactive form | `/signal-forms/interop` | reactive zip 12, tab out; zip 2100, tab out | control `ng-dirty ng-invalid ng-touched`, `reactive.controls.home.errors` `{ zip: { kind: 'zip' } }`, status INVALID; then `ng-valid`, errors null (2026-12-01)
-- signal control with ngModel | `/signal-forms/interop` | template-driven zip 12, tab out; zip 2100, tab out | control `ng-touched ng-dirty ng-invalid`, `NgForm` INVALID `{ zip: { kind: 'zip' } }`, console `ngModel` zip `12`; then `ng-valid`, NgModel VALID (2026-12-01)
-- trap: model.required() | demo, `value = model.required<Address>()` with `formControlName` | `npx ng build` | NG8008 "Required input 'value' from component AddressControlComponent must be specified" (2026-12-01)
-- trap: ngModel writes null | `/signal-forms/interop`, `format: a => a` | load the page | control `value()` logs `{…}`, then `null`, then `{…}`; `TypeError: this.field(...) is not a function`; gone with `?? emptyAddress` (2026-12-01)
+- CPR format | `/signal-forms/custom-controls` | CPR `310290-1234`, tab out | `loop-cpr-control` class `ng-pristine ng-invalid ng-touched`, input box-shadow `rgb(229, 36, 59) 3px 0px 0px 0px inset`, errors `[ { "kind": "cpr" }, { "kind": "required" } ]`; console model `cpr` still `""` (2026-12-03)
+- CPR fixed | `/signal-forms/custom-controls` | CPR `010190-1234`, tab out | host `ng-touched ng-dirty ng-valid`, no error; console model `cpr: "0101901234"`. `0101901234` without the dash: valid too. Emptied: `[ { "kind": "required" } ]` (2026-12-03)
+- sub-form gets the parent's rules | `/signal-forms/custom-controls` | home zip `12`, tab out; focus the home street, tab out | zip input `form-control ng-dirty ng-invalid ng-touched`, home errors `[ { "kind": "required" }, { "kind": "pattern" } ]`; street input `ng-invalid ng-touched` (2026-12-03)
+- same sub-form, different rules | `/signal-forms/custom-controls` | empty the work street, tab out; work zip `99`, tab out | work street `ng-valid ng-dirty ng-touched`; work zip `ng-invalid`, work errors `[ { "kind": "pattern" } ]` (2026-12-03)
+- disabled | `/signal-forms/custom-controls` | tick Is company | CPR input disabled, 5 home inputs disabled, 0 work inputs; console logs `isCompany: true` with `cpr` and `homeAddress` still in the model (2026-12-03)
+- the old address control: two forms | commit cacbe124 `/signal-forms/custom-controls` (`AddressControlComponent` with `form(this.address)` inside) | type home street "Vesterbrogade", tab out, empty it, tab out | host `ng-dirty ng-touched ng-invalid`, the street input itself `form-control ng-valid ng-dirty ng-touched`, no box-shadow: `required(p.homeAddress.street)` never reached the input (2026-12-03)
+- signal control in reactive form | `/signal-forms/interop` | reactive CPR `12`, tab out | host `ng-pristine ng-invalid ng-touched`; `reactive.controls.cpr.errors` `{ cpr: { kind: 'cpr' } }`, status INVALID, value `{ cpr: '' }` (2026-12-03)
+- signal control with ngModel | `/signal-forms/interop` | template-driven CPR `12`, tab out; then both `010190-1234` | host `ng-pristine ng-invalid ng-touched`; then both `ng-touched ng-dirty ng-valid`, errors null, console `formControlName 0101901234` and `ngModel 0101901234` (2026-12-03)
+- trap: model.required() | demo, `value = model.required<string>()` in `CprControlComponent` | `npx ng build` | NG8008 "Required input 'value' from component CprControlComponent must be specified", twice (formControlName and ngModel) (2026-12-03)
+- trap: ngModel writes null | `/signal-forms/interop`, `format: (cpr: string) => \`${cpr.slice(0, 6)}-${cpr.slice(6)}\`` | load the page | `ERROR TypeError: Cannot read properties of null (reading 'slice')`; both inputs show `-`; gone with `cpr ? … : ''` (2026-12-03)
 
 ## Immutability of the model (speaker notes of "The model is a signal")
 

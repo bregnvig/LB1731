@@ -7,15 +7,20 @@
       <label for="isCompany" class="form-check-label">Is company</label>
     </div>
   </div>
+  <div class="form-group cpr">
+    <label for="cpr">CPR number <code>cpr</code></label>
+    <loop-cpr-control [formField]="form.cpr" />
+    <loop-error-message [field]="form.cpr" />
+  </div>
   <div class="addresses">
     <fieldset>
       <legend>Home address <code>homeAddress</code></legend>
-      <loop-address-control [formField]="form.homeAddress" />
+      <loop-address-form [fields]="form.homeAddress" />
       <loop-error-message [field]="form.homeAddress" summary />
     </fieldset>
     <fieldset>
       <legend>Work address <code>workAddress</code></legend>
-      <loop-address-control [formField]="form.workAddress" />
+      <loop-address-form [fields]="form.workAddress" />
       <loop-error-message [field]="form.workAddress" summary />
     </fieldset>
   </div>

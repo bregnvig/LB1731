@@ -1,6 +1,6 @@
 # Signal forms, step 4
 
-Solution to exercise 3: the three inputs live in `EditPlaygroundControlComponent`, a `FormValueControl` with its own schema.
+Solution to exercise 3: the edit dialog has a fourth input, the position, typed as `lat, lng`. It is `PositionControlComponent`, a `FormValueControl<Coordinate>` with one input and `transformedValue()`: a bad text gives a `position` error on the dialog's field and leaves the model alone.
 
 ## Run it
 

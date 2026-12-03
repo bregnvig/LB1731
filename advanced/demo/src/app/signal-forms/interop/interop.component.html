@@ -1,14 +1,14 @@
 <div class="addresses">
   <form [formGroup]="reactive">
     <fieldset>
-      <legend>Reactive <code>formControlName="home"</code></legend>
-      <loop-address-control formControlName="home" />
+      <legend>Reactive <code>formControlName="cpr"</code></legend>
+      <loop-cpr-control formControlName="cpr" />
     </fieldset>
   </form>
   <form>
     <fieldset>
       <legend>Template-driven <code>[(ngModel)]</code></legend>
-      <loop-address-control name="work" [(ngModel)]="work" />
+      <loop-cpr-control name="cpr" [(ngModel)]="cpr" />
     </fieldset>
   </form>
 </div>
