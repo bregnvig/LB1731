@@ -1,0 +1,27 @@
+<div>
+  <div class="modal-header">
+    <h5 class="modal-title">{{title}}</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <form class="modal-body">
+    <div>
+      <label class="form-label" for="name">Name</label>
+      <input [formField]="form.name" ngbAutoFocus id="name" type="text" class="form-control">
+    </div>    
+    <div>
+      <label class="form-label" for="description">Description</label>
+      <input [formField]="form.description" id="description" type="text" class="form-control">
+    </div>    
+    <div>
+      <label class="form-label" for="addressDescription">Address description</label>
+      <input [formField]="form.addressDescription" id="addressDescription" type="text" class="form-control">
+    </div>    
+  </form>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Luk</button>
+    <button type="button"
+      [disabled]="form().invalid()"
+      class="btn btn-primary"
+      (click)="save()">OK</button>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 3 - Require the position</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>An empty text parses to <code>null</code></li>
+<li>The control holds <code>Coordinate | null</code></li>
+<li>The position is <span style="color: rgb(255, 140, 0);">required</span></li>
+<li>Success: Clear the position, tab out and the field becomes red and&nbsp;<strong>OK</strong>&nbsp;is disabled</li>
+</ol>
+  </div>
+  <aside class="notes">Step 7 of 7, the last one: they come back after this.
+
+required checks for an empty value, and a Coordinate is never empty. So the control has to say "empty" itself: an empty text becomes null. Without the null branch, clearing the field is a parse error, not a required error.
+
+format has to handle null too: the old ({ lat, lng }) gives TS2339.
+
+No new CSS: the required error lands on form.position, the host gets ng-invalid, and the :host rule from step 4 paints the border. The control never knows whether the error came from its own parse or from the dialog.</aside>
+</section>

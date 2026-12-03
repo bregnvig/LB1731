@@ -1,0 +1,29 @@
+<div class="row g-3">
+  <div class="form-group col">
+    <label>Address
+      <input type="text" class="form-control" [formField]="fields().street">
+    </label>
+  </div>
+  <div class="form-group col-auto">
+    <label>Street no.
+      <input type="text" size="6" class="form-control" [formField]="fields().streetNumber">
+    </label>
+  </div>
+  <div class="form-group col-auto">
+    <label>Floor
+      <input type="text" size="5" class="form-control" [formField]="fields().floor">
+    </label>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="form-group col-auto">
+    <label>Zip
+      <input type="text" size="4" class="form-control" [formField]="fields().zip">
+    </label>
+  </div>
+  <div class="form-group col">
+    <label>City
+      <input type="text" class="form-control" [formField]="fields().city">
+    </label>
+  </div>
+</div>

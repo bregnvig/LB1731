@@ -1,0 +1,21 @@
+<form>
+  <div class="form-group adder">
+    <label for="email">Email address</label>
+    <input #email type="email" class="form-control" id="email" placeholder="Type an address and press Enter" (keydown.enter)="addEmail(email.value)">
+  </div>
+
+  <div class="array">
+    <h5>The array in the model <code>emailAddresses</code></h5>
+    <div class="form-group">
+      @for (item of form.emailAddresses; track item) {
+        <div class="input-group">
+          <span class="input-group-text">{{ $index }}</span>
+          <input type="text" class="form-control" [formField]="item">
+        </div>
+      }
+    </div>
+    <div class="d-flex justify-content-end">
+      <button type="button" class="btn btn-primary" (click)="save()">Save</button>
+    </div>
+  </div>
+</form>

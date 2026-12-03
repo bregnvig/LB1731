@@ -1,0 +1,29 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Disabled and touched</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li>Declare <code>disabled</code>: Angular binds it</li>
+<li>Emit <code>touch</code> on blur: the field is touched</li>
+<li>The <code>ng-*</code> classes land on the host</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">disabled = input(false);
+touch = output&lt;void&gt;();
+
+&lt;input [value]="cpr()"
+  (input)="cpr.set($any($event.target).value)"
+  (blur)="touch.emit()" [disabled]="disabled()"&gt;
+
+:host.ng-invalid.ng-touched input { … }
+</code></pre>
+  </div>
+  <aside class="notes">Demo: /signal-forms/custom-controls. Tick Is company: the CPR input disables, and the console still logs cpr in the model.
+
+The parent says when: disabled(p.cpr, ({ valueOf }) =&gt; valueOf(p.isCompany)) in its schema. The directive passes that to our disabled input, and we put it on the input.
+Touched: on blur, emit touch. Without it the field is never touched, and the red border never shows. That's a trap in the exercise.
+The classes: ng-invalid and ng-touched go on the host element, loop-cpr-control, not on the input inside. The global rule is for input.ng-invalid, so the control styles its own input from :host.
+Everything except value is optional: errors, required, invalid, pending, readonly and more. Declare the input and Angular fills it. Same for focus() and reset().</aside>
+</section>

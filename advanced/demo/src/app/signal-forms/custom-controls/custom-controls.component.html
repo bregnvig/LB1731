@@ -1,0 +1,27 @@
+<form>
+  <div class="form-group owner">
+    <label for="name">Name</label>
+    <input type="text" class="form-control" id="name" placeholder="Name" [formField]="form.name">
+    <div class="form-check form-switch">
+      <input type="checkbox" class="form-check-input" id="isCompany" [formField]="form.isCompany">
+      <label for="isCompany" class="form-check-label">Is company</label>
+    </div>
+  </div>
+  <div class="form-group cpr">
+    <label for="cpr">CPR number <code>cpr</code></label>
+    <loop-cpr-control [formField]="form.cpr" />
+    <loop-error-message [field]="form.cpr" />
+  </div>
+  <div class="addresses">
+    <fieldset>
+      <legend>Home address <code>homeAddress</code></legend>
+      <loop-address-form [fields]="form.homeAddress" />
+      <loop-error-message [field]="form.homeAddress" summary />
+    </fieldset>
+    <fieldset>
+      <legend>Work address <code>workAddress</code></legend>
+      <loop-address-form [fields]="form.workAddress" />
+      <loop-error-message [field]="form.workAddress" summary />
+    </fieldset>
+  </div>
+</form>

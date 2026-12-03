@@ -19,6 +19,10 @@ export const routes: Routes = [
     loadChildren: () => import('./reactive-forms/reactive-forms.module').then(m => m.ReactiveFormsModule)
   },
   {
+    path: 'signal-forms',
+    loadChildren: () => import('./signal-forms/signal-forms.routes').then(m => m.SignalFormsRoutes)
+  },
+  {
     path: 'routing',
     loadChildren: () => import('./routing/routing.module').then(m => m.RoutingModule)
   },

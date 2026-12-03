@@ -115,7 +115,27 @@ Building type-safe, model-driven forms with validation and custom controls.
 
 ---
 
-### 6. Routing (slides 256-307)
+### 6. Signal Forms
+
+Reactive forms rebuilt on signals (`@angular/forms/signals`, stable since v22): the same edit-a-playground exercises as Reactive Forms, compared with them where it helps.
+
+**Topics covered:**
+- Reactive forms vs. signal forms: the value is a signal you own, rules in one schema, field state as signals, no `valueChanges`, no ControlValueAccessor
+- **The model:** `signal()` + `form()`; `form.name` is a field, `form.name()` its state, `form()` the whole form; every field needs a value (no optional properties)
+- Field state top 5: `value()`, `valid()`/`invalid()`, `touched()`/`dirty()`, `errors()`, `reset()`; `model.set()` vs `form().reset(value)`
+- Binding with `[formField]` (a typo is a compile error); groups are objects, arrays are arrays (`@for`, `applyEach`)
+- **Validation:** the schema function, built-ins (`required`, `email`, `pattern`, `min`, `max`), `validate()` returning `{ kind }` or `undefined`, cross-field on a parent path, `validateHttp`/`validateAsync` (run after the sync rules, `pending()`, `valid()` is not `!invalid()`)
+- No `ng-invalid` classes by default: `provideSignalFormsConfig({ classes: NG_STATUS_CLASSES })`
+- **Custom controls (FormValueControl):** one value, one input, no `form()` inside. `value = model()` replaces writeValue + registerOnChange, `disabled = input()` replaces setDisabledState, `touch = output()` replaces registerOnTouched; no providers. `transformedValue()` parses the text and reports a format error on the parent's field. A group of fields (an address) is a sub-form that takes the parent's `FieldTree` as an input; its rules travel as a `schema()` the parent `apply()`s
+
+**Exercises:**
+1. **Edit a playground** - A `model` signal of `PlaygroundForm` and `form()` in the edit dialog; `[formField]` on the three inputs; set the model from the playground in `ngOnInit` (missing descriptions become `''`); save with `{ ...this.playground, ...this.model() }`
+2. **Add validation** - `required(p.name)`; disable OK on `form().invalid()`; turn on `NG_STATUS_CLASSES` for the red border; `validate()` that description or address description is filled out (`requiredOr`); `validateAsync` with `rxResource` that the name is unique
+3. **Add a custom control** - Add `position` to the dialog's model; generate `position-control`, a `FormValueControl<Coordinate>` with `value = model.required()`, `touch = output()` and `transformedValue()` parsing `lat, lng`; style the input from `:host`; bind it in the dialog with `[formField]`
+
+---
+
+### 7. Routing (slides 256-307)
 
 Navigation, URL-based state management, and route protection in Angular.
 
@@ -138,7 +158,7 @@ Navigation, URL-based state management, and route protection in Angular.
 
 ---
 
-### 7. Pipes & Directives (slides 308-354)
+### 8. Pipes & Directives (slides 308-354)
 
 Creating custom pipes and directives - one module, two subjects.
 
@@ -158,7 +178,7 @@ Creating custom pipes and directives - one module, two subjects.
 
 ---
 
-### 8. Signals (slides 355-402)
+### 9. Signals (slides 355-402)
 
 Angular's optimized change detection mechanism using reactive primitives.
 
@@ -191,7 +211,7 @@ Angular's optimized change detection mechanism using reactive primitives.
 
 ---
 
-### 9. State Management (slides 403-441)
+### 10. State Management (slides 403-441)
 
 Patterns and libraries for managing application state in Angular.
 
@@ -216,7 +236,7 @@ Patterns and libraries for managing application state in Angular.
 
 ---
 
-### 10. Performance & Change Detection
+### 11. Performance & Change Detection
 
 Finding and fixing what makes the playground app slow, with one rule for every lab: measure, change, measure again.
 
@@ -251,6 +271,7 @@ Each module builds on the same playground-finder application. Labs are organized
 | Components | `courses/components` | 3 exercises |
 | Unit Testing | `courses/unit-test` | 4 exercises |
 | Reactive Forms | `courses/reactive-forms` | 3 exercises |
+| Signal Forms | `courses/signal-forms` | 3 exercises |
 | Routing | `courses/routing` | 3 exercises |
 | Pipes & Directives | `courses/pipes-and-directives` | 4 exercises |
 | Signals | `courses/signals` | 3 exercises |

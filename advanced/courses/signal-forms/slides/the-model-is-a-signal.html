@@ -1,0 +1,30 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>The model is a signal</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li><code>signal()</code> holds the value</li>
+<li><code>form()</code> builds the fields on top of it</li>
+<li>No FormBuilder, no FormGroup</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">#model = signal&lt;PlaygroundForm&gt;({
+  name: '',
+  description: '',
+  addressDescription: ''
+});
+protected form = form(this.#model);
+</code></pre>
+  </div>
+  <div class="block fragment" data-type="text" data-name="punchline" style="left:64px;top:480px;width:1150px;height:auto;z-index:13;text-align:left">
+    <p><code><span style="font-family: Overpass, sans-serif; font-size: 24px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400;">In this example</span><span style="font-family: Overpass, sans-serif; font-size: 24px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400;">&nbsp;</span>this.#model()</code> is <span class="accent">always the current value.</span></p>
+  </div>
+  <aside class="notes">The code is the edit dialog from the exercise. Click for the punchline.
+
+Two lines of real work. A signal with the starting value, and form() on top of it. form() comes from @angular/forms/signals, a new entry point, so nothing in your existing reactive forms imports changes.
+The model is the single source of truth. Type in an input and the signal changes. Set the signal from code and the input changes. There is no copy inside the form that can drift.
+Click. So when you need the value, to save it or send it, you read this.#model(). No getRawValue, no "is the disabled field in there or not".
+If someone asks "is the object mutated?": no. Every keystroke gives a new model object, copied from the root down to the changed field; untouched branches are reused (type in Name and zipAndCity is still the same object). The old object keeps its old values, so what you read from model() is a snapshot. That's also why computed, effect and OnPush see every change. The flip side: never write this.#model().name = 'x' yourself. The reference doesn't change, so nothing is notified. Use #model.set or #model.update.</aside>
+</section>

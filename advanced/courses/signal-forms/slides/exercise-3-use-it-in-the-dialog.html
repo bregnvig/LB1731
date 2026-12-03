@@ -1,0 +1,25 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 3 - Use it in the dialog</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>Add a <strong>Position</strong> label and the control</li>
+<li>Bind it with <code>[formField]</code>, like an input</li>
+<li>Add the control to <code>imports</code></li>
+</ol>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
+    <pre><code class="language-html">&lt;!-- edit-playground-modal.component.html --&gt;
+&lt;div&gt;
+  &lt;label class="form-label" for="position"&gt;
+    Position&lt;/label&gt;
+  &lt;loop-position-control
+    [formField]="form.position" /&gt;
+&lt;/div&gt;
+</code></pre>
+  </div>
+  <aside class="notes">Step 5 of 7, below the Address description input.
+
+No new rules in the dialog: the position error comes from the control's parse. The label's for="position" finds the input inside the control by its id.</aside>
+</section>

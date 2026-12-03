@@ -1,0 +1,28 @@
+<section data-template="claim-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>A control holds one value</h2>
+  </div>
+  <div class="block" data-type="text" data-name="claims" style="left:64px;top:220px;width:480px;height:auto;z-index:11;text-align:left">
+    <ul>
+<li>A CPR number: one input, one value</li>
+<li>You type <code>010190-1234</code>, the model gets <code>0101901234</code></li>
+<li>Bind it like an input</li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:570px;top:220px;width:690px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// custom-controls.component.ts
+interface Owner {
+  // …
+  cpr: string;
+}
+&lt;!-- custom-controls.component.html --&gt;
+&lt;loop-cpr-control [formField]="form.cpr" /&gt;
+</code></pre>
+  </div>
+  <aside class="notes">Demo: /signal-forms/custom-controls. Type 010190-1234 in CPR number and watch the console: the model logs cpr "0101901234".
+
+The same story as in reactive forms: a custom control. This time a Danish CPR number. One input, and the form around it sees one string.
+The user types it with a dash, the way it's printed on the health card. The model stores the ten digits. The control does that translation, so no parent ever has to.
+And the parent binds it exactly like an input, with [formField].
+Ask: what custom controls do you have at work? (Phone number, date, amount with currency, search-a-person.) Keep one in mind for the "Old forms, new control" slide.</aside>
+</section>

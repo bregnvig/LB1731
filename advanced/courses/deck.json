@@ -14,6 +14,7 @@
     "components",
     "unit-test",
     "reactive-forms",
+    "signal-forms",
     "routing",
     "pipes-and-directives",
     "signals",

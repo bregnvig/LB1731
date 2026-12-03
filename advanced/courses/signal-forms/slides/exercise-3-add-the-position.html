@@ -1,0 +1,27 @@
+<section data-template="exercise-step-code">
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:96px;width:1150px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 3 - Add the position</h2>
+  </div>
+  <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
+    <ol>
+<li>Add <code>'position'</code> to <code>PlaygroundForm</code></li>
+<li>Start the model at <code>{ lat: 0, lng: 0 }</code></li>
+<li>Copy <code>position</code> in <code>initialize()</code></li>
+</ol>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
+    <pre><code class="language-typescript">// edit-playground-modal.component.ts
+type PlaygroundForm = Required&lt;Pick&lt;Playground,
+  'name' | 'description' | 'addressDescription'
+  | 'position'&gt;&gt;;
+// …
+initialize({ …, position }: Playground) {
+  // …
+  this.#model.set({ …, position });
+}
+</code></pre>
+  </div>
+  <aside class="notes">Step 1 of 7. Only the dialog changes here.
+
+Every field needs a value, so the start value gets a position too. Forget it in initialize() and the build fails with TS2345: the object has no position. Nothing shows yet: there's no input for the position.</aside>
+</section>
