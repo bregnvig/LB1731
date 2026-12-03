@@ -9,7 +9,7 @@ export class DistancePipe implements PipeTransform {
 
   #locationService = inject(LocationService);
 
-  transform(value: Coordinate, location: Coordinate | null): number | string {
+  transform(value: Coordinate, location: Coordinate | undefined): number | string {
     return location ? this.#locationService.getDistance(location, value) : 'Ukendt';
   }
 

@@ -1,8 +1,8 @@
-<leaflet [center]="center$ | async" [markers]="markers$ | async" />
+<leaflet [center]="center()" [markers]="markers()" />
 <loop-sidebar
-  [playgrounds]="playgrounds$ |async"
+  [playgrounds]="playgrounds()"
   (edit)="edit($event)"
-  (selected)="playground$.next($event)"/>
-@if (playground$ | async; as playground) {
+  (selected)="playground.set($event)"/>
+@if (playground(); as playground) {
 <loop-footer [playground]="playground"/>
 }
