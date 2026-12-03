@@ -80,3 +80,8 @@ Measured 2026-12-03, step-5 served with `npx ng serve --port 4391 --no-hmr`, che
 - new object per change | demo `/signal-forms/validators` | keep `ng.getComponent(...).model()`, type Name "Ada", compare | new root (`!==`), `zipAndCity` same object (`===`), old root's name still `""`
 - nested change | demo `/signal-forms/validators` | same, type City "Valby" | new root and new `zipAndCity`, old `zipAndCity.city` still `""`
 - arrays | demo `/signal-forms/form-array` | keep `model()`, edit row 0 | new root and new `emailAddresses` array, old array's item 0 unchanged
+
+## Location blocked (notes of "Exercise 1 - Getting started")
+
+- before: no fallback | master step-1 `/`, `npx ng serve --port 4481 --no-hmr` | fresh Chromium context with no geolocation permission, wait 6 s | three `ERROR GeolocationPositionError` in the console, map only, no playground list (2026-12-03)
+- fallback | step-1 and step-5 `/`, `npx ng serve --port <port> --no-hmr` | same | console warning `No geolocation, using Blågårds Plads as location`; list loads, first "Legepladsen i Wesselsgade 97 m", "Legepladsen på Blågårds Plads 115 m" (2026-12-03)
