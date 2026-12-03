@@ -40,7 +40,7 @@ House habits sampled from signals:
 
 - Title `h2` at ~left 64 / top 108, or exercise title at ~left 38 / top 86
 - Body text ~0.7em on exercise slides so a screenshot fits
-- APIs, paths, commands: `<span style="color:#FF8C00">` or `<code>` in that orange
+- What the student types or has to remember (APIs, names, values, paths, commands): `<code style="color: rgb(255, 140, 0);">`. Code they only read stays white `<code>`
 - Code blocks: `data-type="code"` `data-theme="dark"` `data-auto-height`, playground names (`Byggepladsen`), `data-line-numbers`
 - Exercise screenshot on the right, `data-keep-ratio`
 - End of module: `time-for-questions.html` with `h1` "Time for questions" (🤓 is in the house)
@@ -60,10 +60,12 @@ House slides (title, `time-for-questions.html`, exercise time) are copied from a
 ## Speaker notes
 
 ```
-short cue (what to click, the number to watch, the trap)
+short cue (what to click, the number to watch, the warning)
 
 Talk script in the instructor's voice. Name the demo route. Ask the room something concrete.
 ```
+
+Notes name a warning the way the slide does: "Click the warning.", "Reproduced in the lab: …". Never "trap".
 
 Thin notes ("Explain the slide") fail Explicit. Corporate notes ("In this lesson we will explore…") fail style.
 

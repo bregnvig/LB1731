@@ -14,7 +14,8 @@ import html, json, re, subprocess, sys
 from pathlib import Path
 
 O = '<span class="accent">{}</span>'
-C = '<code>{}</code>'
+OC = '<code style="color: rgb(255, 140, 0);">{}</code>'  # what the student types
+WARN = '<span style="color: rgb(255, 140, 0);">⚠️</span>&nbsp;'
 
 def b(name, kind, left, top, width, *, fragment=False, required=True, sample='', h1=False, height=None, corner=None):
     """One block of a slide type. top=None: any top. fragment=None: either."""
@@ -50,7 +51,7 @@ TYPES = {
         what='Up to three short claims on the left, the code that shows them on the right.',
         words=35, code_lines=8,
         blocks=[THEORY_TITLE('Running outside the zone'),
-                b('claims', 'text', 64, 220, 480, sample='<ul>\n<li><code>runOutsideAngular</code>: zone.js stops triggering</li>\n<li>Wrap where listeners are added</li>\n</ul>'),
+                b('claims', 'text', 64, 220, 480, sample='<ul>\n<li>' + OC.format('runOutsideAngular') + ': zone.js stops triggering</li>\n<li>Wrap where listeners are added</li>\n</ul>'),
                 b('code-1', 'code', 570, 220, 690, sample='private zone = inject(NgZone);'),
                 b('punchline', 'text', 64, None, 1150, fragment=True, required=False, sample='<p>One short line.</p>')]),
     'claim-image': dict(
@@ -78,7 +79,7 @@ TYPES = {
         what="Last content slide: one line per technique with this app's number, the Monday line, the question.",
         words=50,
         blocks=[THEORY_TITLE('The fixes of the day'),
-                b('line-1', 'text', 64, 200, 1150, sample='<p><code>runOutsideAngular</code>: ~290 → 5 bars in 5 s</p>'),
+                b('line-1', 'text', 64, 200, 1150, sample='<p>' + OC.format('runOutsideAngular') + ': ~290 → 5 bars in 5 s</p>'),
                 b('line-2', 'text', 64, 270, 1150, sample='<p>Technique: before → after</p>'),
                 b('line-3', 'text', 64, 340, 1150, required=False),
                 b('line-4', 'text', 64, 410, 1150, required=False),
@@ -88,30 +89,30 @@ TYPES = {
         what='First slide of exercise 1: path, npm install, npm start, what the exercise is for, the running app on the right.',
         words=55, exercise=True,
         blocks=[b('title', 'text', 64, 96, 1150, sample='<h2>Exercise 1 - Getting started</h2>'),
-                b('steps', 'text', 64, 160, 540, sample=STEPS('Open <code>labs/&lt;course&gt;/exercise-1</code>', 'Run <code>npm install</code>, then <code>npm start</code>')),
+                b('steps', 'text', 64, 160, 540, sample=STEPS(f'Open {OC.format("labs/&lt;course&gt;/exercise-1")}', f'Run {OC.format("npm install")}, then {OC.format("npm start")}')),
                 b('image-2', 'image', 64, None, 380, required=False),
                 b('note', 'text', 64, None, 540, required=False, sample=EX('What this exercise is for, in one line.')),
                 b('image-1', 'image', 630, 160, 630, sample='images/app-step-1.jpg')]),
     'exercise-step': dict(
-        what='One step of an exercise with nothing to show on the right: 1-4 numbered instructions, then an optional callout 48px below: a trap ("Trap: …") or what they should see ("You should see: …").',
+        what='One step of an exercise with nothing to show on the right: 1-4 numbered instructions, then an optional callout 48px below: a warning ("⚠️ …") or what they should see ("You should see: …").',
         words=60, exercise=True,
         blocks=[EX_TITLE('Exercise 2 - Measure before'),
                 b('steps', 'text', 64, 160, 1150, sample=STEPS(f'Open DevTools, <strong>Profiler</strong>, press <strong>Record</strong>', 'Write the number down')),
-                b('callout', 'text', 64, None, 1150, required=False, sample=EX(f'{O.format("Trap:")} what goes wrong and what you see.'))]),
+                b('callout', 'text', 64, None, 1150, required=False, sample=EX(f'{WARN}what goes wrong and what you see.'))]),
     'exercise-step-code': dict(
         what='One step of an exercise: short instructions on the left, the code to write on the right. The code starts with a comment naming the file, so the steps never spell out a path.',
         words=50, exercise=True, code_lines=8, file_comment=True,
         blocks=[EX_TITLE('Exercise 2 - Defer the map'),
-                b('steps', 'text', 64, 160, 540, sample=STEPS('Wrap <code>&lt;leaflet&gt;</code> in <code>@defer (on idle)</code>')),
+                b('steps', 'text', 64, 160, 540, sample=STEPS('Wrap <code>&lt;leaflet&gt;</code> in ' + OC.format('@defer (on idle)'))),
                 b('code-1', 'code', 630, 160, 630, sample='<!-- src/app/home/home.component.ts -->\n@defer (on idle) {\n  <leaflet/>\n}'),
-                b('callout', 'text', 64, None, 540, required=False, sample=EX(f'{O.format("Trap:")} what goes wrong.'))]),
+                b('callout', 'text', 64, None, 540, required=False, sample=EX(f'{WARN}what goes wrong.'))]),
     'exercise-step-image': dict(
         what='One step of an exercise: short instructions on the left, a screenshot of what they should see on the right.',
         words=45, exercise=True,
         blocks=[EX_TITLE('Exercise 2 - Watch the chunks load'),
                 b('steps', 'text', 64, 160, 540, sample=STEPS('DevTools, <strong>Network</strong>, filter <strong>JS</strong>, reload')),
                 b('image-1', 'image', 630, 160, 630, sample='images/devtools-network-chunks.jpg'),
-                b('callout', 'text', 64, None, 540, required=False, sample=EX(f'{O.format("Trap:")} what goes wrong.'))]),
+                b('callout', 'text', 64, None, 540, required=False, sample=EX(f'{WARN}what goes wrong.'))]),
     'exercise-result': dict(
         what='Debrief after an exercise: one or two measured results as big numbers, the before in white, the after in accent, a short label under each. Then one line on why.',
         words=30, exercise=True, stats=True,
@@ -128,10 +129,14 @@ NOTES_RESIDUE = re.compile(r'cut from the slide|not on the slide any ?more|so it
 # Slide text stays on the current step. The house opener is the one allowed reference to another exercise.
 OPENER = 'Not happy with the result of the previous exercise?'
 OTHER_LAB = re.compile(r'\b(labs?|exercises?|øvelse[rn]?)\s+\d+|\b(next|previous|later|earlier|another) (lab|exercise)\b', re.I)
-MIN_CODE_PX, ORANGE_MAX, VISIBLE_MAX = 22, 2, 50
+MIN_CODE_PX, VISIBLE_MAX, CANVAS_W = 22, 50, 1280
+# The editor writes accent as inline orange.
+ORANGE = re.compile(r'(?<![\w-])color\s*:\s*(rgb\(\s*255\s*,\s*140\s*,\s*0\s*\)|#ff8c00(?![0-9a-f]))', re.I)
+TRAP = re.compile(r'\btraps?\b', re.I)
+STEP_OF = re.compile(r'\bStep (\d+) of (\d+)\b', re.I)
 # On a code step the file is named once, in the code's first line. A path in the steps wraps badly in the narrow column.
 FILE_COMMENT = re.compile(r'^\s*(//|<!--)\s*\S+\.(ts|html|json|s?css)\b')
-PATH_IN_TEXT = re.compile(r'<code>([^<]*\.(ts|html|json|s?css)|src/[^<]*)</code>')
+PATH_IN_TEXT = re.compile(r'<code[^>]*>([^<]*\.(ts|html|json|s?css)|src/[^<]*)</code>')
 
 def words_of(fragment_html):
     text = html.unescape(re.sub(r'<[^>]+>', ' ', fragment_html))
@@ -169,15 +174,18 @@ def check(path):
             add(f'block "{name}" is not part of {s["template"]} (allowed: {", ".join(spec)})'); continue
         if blk['kind'] != x['kind']:
             add(f'block "{name}" is {blk["kind"]}, should be {x["kind"]}')
-        for k in ('left', 'top', 'width'):
+        for k in ('left', 'top'):
             if x[k] is not None and abs(blk['geo'].get(k, -1) - x[k]) > 1:
                 add(f'block "{name}" {k} is {blk["geo"].get(k)}, template says {x[k]}')
+        w = blk['geo'].get('width', -1)
+        if x['width'] is not None and (w < x['width'] - 1 or blk['geo'].get('left', 0) + w > CANVAS_W + 1):
+            add(f'block "{name}" width is {w}, template says at least {x["width"]} and right edge at most {CANVAS_W}')
         if x['fragment'] is not None and blk['fragment'] != x['fragment']:
             add(f'block "{name}" must {"" if x["fragment"] else "not "}be a fragment')
         if blk['kind'] == 'text' and name != 'title':
-            inline = sorted(set(re.findall(r'(font-size|line-height|color)\s*:', blk['inner'])))
+            inline = sorted({k for k, v in re.findall(r'(?<![\w-])(font-size|line-height|(?:[\w-]+-)?color)\s*:([^;"]*)', blk['inner']) if not (k == 'color' and ORANGE.search(f'color:{v}'))})
             if inline:
-                add(f'block "{name}" sets {", ".join(inline)} inline; use the type scale: class="stat", class="accent", plain text is body')
+                add(f'block "{name}" sets {", ".join(inline)} inline; use the type scale: class="stat", class="accent" or inline orange, plain text is body')
             unknown = set(c for cl in re.findall(r'class="([^"]*)"', blk['inner']) for c in cl.split()) - {'stat', 'accent', 'fragment'} - {c for c in re.findall(r'class="(language-[\w-]+)"', blk['inner'])}
             if unknown:
                 add(f'block "{name}" uses class {", ".join(sorted(unknown))}; the type scale has stat and accent')
@@ -212,6 +220,8 @@ def check(path):
                     n -= 1  # the file line is free
             if n > t.get('code_lines', 8):
                 add(f'block "{name}" has {n} code lines (max {t.get("code_lines", 8)}); elide with // …')
+            if ORANGE.search(blk['inner']) or 'class="accent"' in blk['inner']:
+                add(f'block "{name}" has orange inside a code block; code blocks get syntax colours only')
             if re.search(r'<pre[^>]*(font-size|line-height)', blk['inner']):
                 add(f'block "{name}" sets the code size inline; the theme sets code to {MIN_CODE_PX}px')
             ln = re.search(r'data-line-numbers(="([^"]*)")?', blk['inner'])
@@ -236,10 +246,8 @@ def check(path):
                 add('every item in "items" appears on a click: <li class="fragment">')
             if len(words_of(li)) > t['item_words']:
                 add(f'item "{" ".join(words_of(li))[:30]}…" has more than {t["item_words"]} words')
-    orange = [m for k, b in s['blocks'].items() if k != 'title' and b['kind'] == 'text'
-              for m in re.findall(r'class="[^"]*\baccent\b[^"]*"[^>]*>([^<]*)', b['inner']) if not m.strip().lower().startswith('trap')]
-    if len(orange) > ORANGE_MAX:
-        add(f'{len(orange)} accents (max {ORANGE_MAX} plus "Trap:"); paths and names go in white <code>, UI labels in <strong>')
+    if (m := TRAP.search(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<pre\b.*?</pre>', ' ', s['body'], flags=re.S))))) or (s['notes'] and (m := TRAP.search(s['notes']))):
+        add(f'says "{m.group(0)}"; warnings use ⚠️ (something breaks) or ℹ️ (a heads-up), never the word trap')
     for k, blk in s['blocks'].items():
         if k == 'title' or blk['kind'] != 'text':
             continue
@@ -276,7 +284,7 @@ def write_templates(out):
                 rows += [f'  <div class="{cls}" data-type="image" data-name="{x["name"]}" data-keep-ratio style="left:{left}px;top:{top}px;width:{width}px;height:{width if x.get('corner') else 338}px;z-index:{10 + z}">',
                          f'    <img src="{x["sample"]}" alt="">', '  </div>']
         if t.get('notes', True):
-            rows.append('  <aside class="notes">Short cue: what to click, the number to watch, the trap.\n\nTalk script in the instructor\'s voice. Name the demo route. Ask the room something concrete.</aside>')
+            rows.append('  <aside class="notes">Short cue: what to click, the number to watch, the warning.\n\nTalk script in the instructor\'s voice. Name the demo route. Ask the room something concrete.</aside>')
         rows.append('</section>')
         (out / f'{name}.html').write_text('\n'.join(rows) + '\n')
     print(f'wrote {len(TYPES)} templates to {out}')
@@ -319,8 +327,12 @@ def main(argv):
             for i in steps:
                 if any(b['fragment'] for b in parsed[i]['blocks'].values()):
                     total += 1; print(f'{course.name}/{shown[i]}: exercise step with a click reveal; nobody presents it, show everything')
-            if not re.search(r'come back', parsed[steps[-1]]['body'], re.I):
-                total += 1; print(f'{course.name}/{shown[steps[-1]]}: last step of exercise {n} must tell the group to come back to the room')
+            if not re.search(r'\bcomes? back\b', parsed[steps[-1]]['notes'] or '', re.I):
+                total += 1; print(f'{course.name}/{shown[steps[-1]]}: notes of the last step of exercise {n} must say the group comes back to the room')
+            counted = [(i, m) for i in steps if (m := STEP_OF.search(parsed[i]['notes'] or ''))]
+            for k, (i, m) in enumerate(counted, 1):
+                if (int(m.group(1)), int(m.group(2))) != (k, len(counted)):
+                    total += 1; print(f'{course.name}/{shown[i]}: notes say "{m.group(0)}", should be Step {k} of {len(counted)}')
             for i in range(steps[0]):
                 if ex[i] == n and parsed[i]['template'] == 'exercise-result':
                     total += 1; print(f'{course.name}/{shown[i]}: result of exercise {n} before its steps; results go in the debrief after the run')
