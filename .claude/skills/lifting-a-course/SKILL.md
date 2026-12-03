@@ -18,7 +18,7 @@ Copy and track:
 - [ ] Review panel run and merged (references/review-panel.md)
 - [ ] Diagnosis posted (spine, fails, cuts, first rewrite)
 - [ ] User said to apply, or they already asked for the lift
-- [ ] Every trap reproduced, every number measured (measured log written)
+- [ ] Every warning reproduced, every number measured (measured log written)
 - [ ] Slides lifted
 - [ ] Labs/solutions lifted
 - [ ] Demos lifted and cued from notes
@@ -38,7 +38,7 @@ Walk the deck in order as a student, then as the instructor with notes only. Sco
 | Bar | Fail when |
 |-----|-----------|
 | **Sense** | "Why now?" has no answer. Orphan topic. Contradicts a sibling module. Lab adds work the slides never asked. |
-| **Explicit** | Missing path, command, click, expected result, or trap. Notes restating the title. Snippet that does not compile or match the lab. A number nobody measured. |
+| **Explicit** | Missing path, command, click, expected result, or warning. Notes restating the title. Snippet that does not compile or match the lab. A number nobody measured. |
 | **Intuitive** | Wall of bullets. Two ideas. No code, screenshot, or demo. A table. Nothing to reveal. |
 | **Monday** | Cannot name the technique they would use in their own app. |
 
@@ -69,10 +69,10 @@ theory (instructor) → exercise N (groups, alone) → debrief (instructor) → 
 A group works through the exercise on one shared screen without the instructor. So:
 
 - Theory before an exercise gives the group everything the exercise needs, including the fix they will write. No theory inside an exercise.
-- The exercise slides are steps only, in the order the group works: getting started or "Not happy…", measure before ("write down your number"), each change, measure after, bonus. No click reveals. The last step says "Done? Come back to the room."
+- The exercise slides are steps only, in the order the group works: getting started or "Not happy…", measure before ("write down your number"), each change, measure after, bonus. No click reveals. The notes of the last step say the group comes back to the room ("they come back after this").
 - The debrief is presented after the exercise: what we measured, why, what it means. Answers live here, so nobody sees them before they measure. "In your app" homework goes here too.
 
-`check-slides.py` enforces the run, the reveals, the "come back" and the order of results.
+`check-slides.py` enforces the run, the reveals, the "come back", the "Step X of Y" count in the notes and the order of results.
 
 
 Three or four labs. Each lab is one Monday technique with one number that shows it worked. A slide stays only if it serves a lab, a live demo of that technique, or a 30-second "don't do this".
@@ -99,7 +99,7 @@ Over the type's word limit: cut to the claim and move the explanation to the not
 
 **Theme changes respect the other courses.** Courses that are not lifted yet have no `data-template` and must render exactly as before. Scope every theme change to `section[data-template]`, and prove it: `bash scripts/compare-theme.sh <advanced> <slides on master> <slides with your change> <scratch dir>` must end with `0 of N slides differ`.
 
-Text sizes and colours come from the type scale in slide-types.md: display, title, stat, body, accent, code. No inline sizes or colours. Accent (orange) on at most two things per slide plus the "Trap:" label. Paths and identifiers are white `<code>`, UI labels `<strong>`.
+Text sizes and colours come from the type scale in slide-types.md: display, title, stat, body, accent, code. No inline sizes or colours, except the editor's inline orange, which is accent. Orange marks what the student types or has to remember from this slide: the API being taught, written the way they type it, and the exact names, values, paths and commands. Code mentioned in passing stays white `<code>`: types they don't write, names that already exist, error messages. UI labels are `<strong>`. There is no limit on how many. Nothing orange in a code block; it gets syntax colours only. Two more oranges: the ⚠️/ℹ️ marker, and the one phrase or number a punchline or result turns on.
 
 **No tables.** No `<table>`, no `table` block, and no columns faked with spaces in a code block. A table makes the room read rows instead of listening. Use one of these instead:
 
@@ -110,7 +110,7 @@ Text sizes and colours come from the type scale in slide-types.md: display, titl
 
 What a table would have added goes in the notes.
 
-**Explicit:** the student-facing text has the path, the command, what they should see, and the trap. Put the trap on the slide, not only in notes.
+**Explicit:** the student-facing text has the path, the command, what they should see, and the warning. Put the warning on the slide, not only in notes: `<p><span style="color: rgb(255, 140, 0);">⚠️</span>&nbsp;what goes wrong and what you see</p>`, with the error code or symptom. A heads-up uses ℹ️ in the same markup. Never the word "trap", on the slide or in the notes.
 
 **Intuitive:** reveal with `fragment` / `data-animate` when the point is a punchline. Cue the demo in notes: `Demo: /path`. Click X. You should see Y.
 
@@ -122,15 +122,15 @@ blank line
 talk script, including the demo click and the question to the room
 ```
 
-**Snippets:** a slide snippet has the same tokens in the same order as the solution file. Allowed differences are line wraps and indentation to fit the block, and `// …` for omitted lines. Nothing renamed, nothing simplified. If the snippet must differ, change the solution.
+**Snippets:** a slide snippet has the same tokens in the same order as the solution file. Allowed differences are line wraps and indentation to fit the block, and `// …` for omitted lines. Exercise code may leave the one expression the group writes as `...`, when a step on the same slide says `Replace the "..." with your own code.` Nothing renamed, nothing simplified. If the snippet must differ, change the solution.
 
-**One step per exercise slide.** An exercise is a run of slides, one step each: getting started, measure before, each change, measure after, bonus. Title them `Exercise N - <step>` and name the files `exercise-N-<step>.html`. When a slide goes over its type's word limit or holds two steps, split it at the step boundary; never shrink the type. A step that still doesn't fit gets a `-2` slide with the same title.
+**One step per exercise slide.** An exercise is a run of slides, one step each: getting started, measure before, each change, measure after, bonus. Title them `Exercise N - <step>` and name the files `exercise-N-<step>.html`. When a slide goes over its type's word limit or holds two steps, split it at the step boundary; never shrink the type. A step that still doesn't fit gets a `-2` slide with the same title. When a step comes or goes, every "Step X of Y" in the notes and the step count on getting started follow.
 
 Check the render, not only the checker: a step on a code slide that wraps to three lines, or leaves one word alone on a line, gets shorter or splits into two steps. The file goes in the code's first-line comment, never in the step.
 
 **Angular Foundation** works the same way with one difference: it is one course, so its app grows through every section. Lecture slides are in `foundation/courses/<section>/slides/`, the exercise slides are their own deck in `foundation/exercise-slides/<section>/slides/` (students get both decks, keep them separate), and lab N is `foundation/steps/step-N`, numbered across the whole course (exercise 4 starts at `step-4`). Render a section with `scripts/render-course.sh foundation/courses <section>` or `foundation/exercise-slides <section>`. What students get never changes: `afn test-zips` must pass, see `foundation/README.md`.
 
-**Exercise slides:** follow `courses/signals/slides/exercise-*.html` and house.md. Commands a student types are on the slide. "Ask for help if you get stuck" is allowed; "see if you can figure it out" needs a trap or a hint next to it.
+**Exercise slides:** follow `courses/signals/slides/exercise-*.html` and house.md. Commands a student types are on the slide. "Ask for help if you get stuck" is allowed; "see if you can figure it out" needs a warning or a hint next to it.
 
 **Credit people.** A slide built on someone's idea, quote, or model names them on the slide (name, role, source). Notes carry the full citation (title, edition, publisher, year).
 
@@ -166,7 +166,8 @@ Every number, count, size, or "you should see" on a slide, in notes, or in a dem
 
 - **Measured log.** `courses/<course>/MEASURED.md`, in the repo, not in the student zips: one line per number on a slide or in notes, with the step or route, the exact command or clicks, and the result. Commit it with the slides. A slide number without a line there is a fail. Never keep it only in a scratchpad: it gets cleaned up.
 - **Run it the way the student runs it.** Same step folder, same command as the slide, a fresh tab. Headless Chromium with Playwright is fine for counts; the screenshot comes from the same run.
-- **Reproduce every trap.** Make the mistake in the lab and watch the symptom the slide describes. If it does not reproduce in this app, cut the trap or find one that does.
+- **Reproduce every warning.** Make the mistake in the lab and watch the symptom the slide describes. If it does not reproduce in this app, cut the warning or find one that does.
+- **Test a pattern the way a real app uses it.** A slide that recommends a pattern is tried with the value set from code or loaded from a server as well as typed, nested two levels, the same piece reused with different rules, and one source of truth.
 - **Rule out the tool before blaming the app.** Known false positives:
   - DevTools retains nodes. `$0`, console-logged elements, and test-script element handles show up under "(Global handles) / DevTools console" in a heap snapshot. Clear the console and snapshot from a fresh tab before calling it a leak.
   - Dev server HMR loads `@defer` chunks eagerly. Serve with `--no-hmr` or a production build to see real lazy loading.
@@ -186,10 +187,13 @@ Each Monday technique has a theory slide, a demo or a measured before/after, a l
 4. Check every slide number against the measured log.
 5. Read the wrap slide out loud. If it does not sound like something they will do at work, the spine is wrong: go back to step 2.
 
+Bigger changes run as chunks. Each chunk agent owns its own files, never another chunk's. A fresh verifier per chunk gets the code and the goal, not the chunk agent's report. A final review covers the whole change.
+
 ## 9. Git
 
 - The lift never commits, pushes, or updates a PR. When it is verified, post a short summary of what changed and wait for the user to say go.
 - Work in a worktree under `.claude/worktrees/<branch>`. The main checkout stays on `master`.
+- A targeted update applies findings to an existing course and changes only the slides that are wrong. Every other slide stays byte-identical: check with `git diff --stat`. Do it on a new branch, so the original branch stays as it is.
 - No AI attribution: no `Co-Authored-By` or session trailers in commits, no "Generated with" line or session link in PR bodies.
 - PR bodies start with `## Why`, then `## What`.
 
@@ -202,7 +206,8 @@ Each Monday technique has a theory slide, a demo or a measured before/after, a l
 | "More topics = stronger course" | Fewer techniques, each one they can take home. |
 | "The lab compiles" | Compilation is not Monday. |
 | "The docs say it's about 60% smaller" | Run it. The slide shows this app's number. |
-| "Everyone knows this trap" | Reproduce it here or cut it. |
+| "Everyone knows this one" | Reproduce it here or cut it. |
+| "It works in the demo" | Set the value from code, nest it, reuse it. |
 | "The heap snapshot shows a leak" | Rule out DevTools retainers first. |
 | "The snippet is close enough" | Same tokens as the solution, or change the solution. |
 | "It's a small extra in the solution" | Not on the slide, not in the diff. |
@@ -213,6 +218,7 @@ Each Monday technique has a theory slide, a demo or a measured before/after, a l
 | "This slide needs its own layout" | Pick a type from slide-types.md, or split it into two slides that each fit one. |
 | "This is clearer as a table" | Rows are read, not heard. One line per item, revealed by click. |
 | "The demo is self-explanatory" | Cue it from the slide or it will not be shown. |
+| "Small demo tweak" | Grep the notes and demo/README.md for what they promise the room. |
 | "I'll commit so it's safe" | The user commits. Summarize and wait. |
 
 **Violating the letter of the house style is violating the spirit of the lift.**
