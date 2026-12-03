@@ -26,6 +26,7 @@ export class EditPlaygroundModalComponent {
   #model = signal<PlaygroundForm>({ name: '', description: '', addressDescription: '', position: { lat: 0, lng: 0 } });
   protected form = form(this.#model, p => {
     required(p.name);
+    required(p.position);
     validate(p, ({ value }) => value().description
       || value().addressDescription
       ? undefined
@@ -41,7 +42,7 @@ export class EditPlaygroundModalComponent {
   });
 
   constructor() {
-    effect(() => console.log(this.#model()));
+    effect(() => console.log(this.form.position().value()));
   }
 
   initialize({ name, description = '', addressDescription = '', position }: Playground) {

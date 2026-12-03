@@ -4,22 +4,12 @@
   </div>
   <div class="block" data-type="text" data-name="steps" style="left:64px;top:160px;width:540px;height:auto;z-index:11;text-align:left">
     <ol>
-<li>Log every change of the model</li>
+<li>Log every change of the <span style="color: rgb(255, 140, 0);">form.position</span> using an <span style="color: rgb(255, 140, 0);">effect</span></li>
 <li>Type <code>55.68, abc</code>, tab out: red, <strong>OK</strong> disabled, no log</li>
 <li>Type <code>55.68, 12.57</code>, <strong>OK</strong>: the console shows the new position</li>
 </ol>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:630px;top:160px;width:630px;height:auto;z-index:12">
-    <pre><code class="language-typescript">// edit-playground-modal.component.ts
-constructor() {
-  effect(() =&gt; console.log(this.#model()));
-}
-</code></pre>
-  </div>
-  <div class="block" data-type="text" data-name="callout" style="left:64px;top:480px;width:540px;height:auto;z-index:13;text-align:left">
-    <p>Done? Come back to the room.</p>
-  </div>
-  <aside class="notes">Step 6 of 6, the last one: they come back after this.
+  <aside class="notes">Step 6 of 7.
 
-You should see: no log line while the text is wrong, the model keeps the old position. With a good text, one log line with position {lat: 55.68, lng: 12.57}, then on OK "Saving {…, position: {…}}".</aside>
+You should see: no log line while the text is wrong, the model keeps the old position. With a good text, one log line {lat: 55.68, lng: 12.57}, then on OK "Saving {…, position: {…}}".</aside>
 </section>

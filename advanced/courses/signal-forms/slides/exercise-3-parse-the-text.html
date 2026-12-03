@@ -13,7 +13,7 @@
     <pre><code class="language-typescript">// position-control.component.ts
 const LAT_LNG =
   /^(-?\d+\.?\d*), *(-?\d+\.?\d*)$/;
-function parsePosition(text: string) {
+const parsePosition = (text: string) =&gt; {
   const m = LAT_LNG.exec(text.trim());
   return m
     ? { value: { lat: +m[1], lng: +m[2] } }
@@ -21,7 +21,7 @@ function parsePosition(text: string) {
 }
 </code></pre>
   </div>
-  <aside class="notes">Step 2 of 6. A plain function, no Angular in it.
+  <aside class="notes">Step 2 of 7. A plain function, no Angular in it.
 
 The shape is what transformedValue wants back from parse: { value } when the text is good, { error } when it isn't. An error without a value leaves the model as it was.</aside>
 </section>

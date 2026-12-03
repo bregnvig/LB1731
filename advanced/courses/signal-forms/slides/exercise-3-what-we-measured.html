@@ -3,7 +3,7 @@
     <h2>Exercise 3 - What we measured</h2>
   </div>
   <div class="block" data-type="text" data-name="result-1" style="left:64px;top:260px;width:560px;height:auto;z-index:11;text-align:left">
-    <p class="stat">6 → <span class="accent">2</span></p>
+    <p class="stat">8 → <span class="accent">3</span></p>
 <p>methods and providers to wire</p>
   </div>
   <div class="block" data-type="text" data-name="why" style="left:64px;top:480px;width:1150px;height:auto;z-index:13;text-align:left">
@@ -13,6 +13,6 @@
 
 Welcome back. Ask a group to show their control and type a bad position.
 Six things to wire, down to two. The disabled state would be a seventh in the old world; we didn't need it, so we didn't declare it. Ask: in the reactive version, which one did your group forget first? (In class it's usually registerOnTouched, or the provider.)
-Something to notice: the dialog has no rule for the position, and still OK disables on "55.68, abc". The error came from the control's parse, through [formField], onto form.position.
+Something to notice: the dialog's only rule for the position is required, and still OK disables on "55.68, abc". That error came from the control's parse, through [formField], onto form.position. Two sources, one field, one red border.
 And the model never saw "abc". The console stayed quiet until the text was a position.</aside>
 </section>
