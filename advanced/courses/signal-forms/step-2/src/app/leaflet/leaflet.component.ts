@@ -1,66 +1,61 @@
-import { AfterViewInit, Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
-import { control, latLng, map as mapContructor, tileLayer } from 'leaflet';
-import { ReplaySubject, Subscription, filter, map, pairwise, startWith } from 'rxjs';
+import { afterNextRender, ChangeDetectionStrategy, Component, effect, input, signal } from '@angular/core';
+import { control, latLng, Map as LeafletMap, map as mapContructor, tileLayer } from 'leaflet';
 import { Center } from './center';
 import { Marker } from './marker';
 import { MarkerFactory } from './marker-factory';
 
-const isMarker = (marker: Marker | undefined): marker is Marker => !!marker;
+const isMarker = (marker: Marker | undefined): marker is NonNullable<Marker> => !!marker;
 
 /* tslint:disable:component-selector-name */
 /* tslint:disable:component-selector-prefix */
 @Component({
     selector: 'leaflet',
-    template: '<div class="vh-100 vw-100 overflow-hidden" [id]="mapId"></div>',
+    template: '<div class="vh-100 vw-100 overflow-hidden" [id]="mapId()"></div>',
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class LeafletComponent implements AfterViewInit, OnDestroy {
+export class LeafletComponent {
 
-  @Input() mapId = 'leafletMap';
+  mapId = input('leafletMap');
+  markers = input<Marker[]>([]);
+  center = input<Center>();
 
-  private subscriptions: Subscription[] = [];
-  private center$ = new ReplaySubject<Center | undefined>(1);
-  private markers$ = new ReplaySubject<Marker[] | undefined>(1);
+  #map = signal<LeafletMap | undefined>(undefined);
 
-  @Input() set markers(value: (Marker | undefined)[] | undefined | null) {
-    this.markers$.next(value ?? undefined);
-  }
-
-  @Input() set center(center: Center | undefined | null) {
-    this.center$.next(center ?? undefined);
-  }
-
-  ngAfterViewInit() {
-    const _map = mapContructor(this.mapId, {
-      zoomControl: false,
-      center: undefined,
-      zoom: 7,
-      minZoom: 4,
-      maxZoom: 19,
-      layers: [tileLayer('///{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      })]
+  constructor() {
+    afterNextRender(() => {
+      const _map = mapContructor(this.mapId(), {
+        zoomControl: false,
+        center: undefined,
+        zoom: 7,
+        minZoom: 4,
+        maxZoom: 19,
+        layers: [tileLayer('///{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        })]
+      });
+      control.zoom({ position: 'topleft' }).addTo(_map);
+      control.scale().addTo(_map);
+      this.#map.set(_map);
     });
-    control.zoom({ position: 'topleft' }).addTo(_map);
-    control.scale().addTo(_map);
-    this.subscriptions.push(
-      this.center$.pipe(map(center => center?.zoom), filter(zoom => !!zoom)).subscribe(zoom => _map.setZoom(zoom!)),
-      this.center$.pipe(filter(center => !!center)).subscribe(center => _map.setView(latLng(center!.lat, center!.lng))),
-      this.markers$.pipe(
-        startWith([]),
-        map(markers => (markers?.filter(isMarker) ?? []) as Marker[]),
-        map(markers => markers?.map(m => m && MarkerFactory.newMarker(latLng(m.lat, m.lng), false, m.message ?? ''))),
-        pairwise(),
-      ).subscribe(([previous, current]) => {
-        previous?.forEach(m => m && _map.removeLayer(m));
-        current?.forEach(m => m && m.addTo(_map));
-      })
-    );
-  }
 
-  ngOnDestroy(): void {
-    this.subscriptions.forEach(s => s.unsubscribe());
+    effect(() => {
+      const _map = this.#map();
+      const center = this.center();
+      if (_map && center) {
+        _map.setView(latLng(center.lat, center.lng), center.zoom);
+      }
+    });
+
+    effect(onCleanup => {
+      const _map = this.#map();
+      if (!_map) {
+        return;
+      }
+      const markers = this.markers().filter(isMarker).map(m => MarkerFactory.newMarker(latLng(m.lat, m.lng), false, m.message ?? ''));
+      markers.forEach(m => m.addTo(_map));
+      onCleanup(() => markers.forEach(m => _map.removeLayer(m)));
+    });
   }
 
 }
