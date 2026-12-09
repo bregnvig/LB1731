@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { noop } from 'rxjs';
 import { EditPlaygroundModalComponent } from './edit-playground-modal/edit-playground-modal.component';
 import { FooterComponent } from './footer/footer.component';
-import { LeafletModule, Marker } from './leaflet';
+import { LeafletComponent, Marker } from './leaflet';
 import { Playground } from './model';
 import { LocationService, PlaygroundService } from './service';
 import { SidebarComponent } from './sidebar/sidebar.component';
@@ -11,7 +11,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 @Component({
   selector: 'loop-root',
   templateUrl: './app.component.html',
-  imports: [SidebarComponent, FooterComponent, LeafletModule]
+  imports: [SidebarComponent, FooterComponent, LeafletComponent]
 })
 export class AppComponent {
 
