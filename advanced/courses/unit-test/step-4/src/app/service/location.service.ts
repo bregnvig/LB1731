@@ -1,11 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { Coordinate } from '../model/coordinate';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class LocationService {
 
   readonly location$: Observable<Coordinate>;
