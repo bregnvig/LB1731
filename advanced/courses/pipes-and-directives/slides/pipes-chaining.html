@@ -8,10 +8,13 @@
 <p style="color:rgb(255, 255, 255);">The output from the first pipe becomes the input value to the next pipe</p>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="monokai" style="left:80px;top:432px;width:890px;height:117px;z-index:12;font-size:130%">
-    <pre><code class="language-xml">&lt;p&gt;{{playground | distance }}&lt;/p&gt;
-&lt;!-- 12344 --&gt;
-&lt;p&gt;{{playground | distance | humanizeDistance }}&lt;/p&gt;
-&lt;!-- Rent a bike --&gt;</code></pre>
+    <pre><code class="language-xml">&lt;p&gt;{{playground.description | defaultDescription}}&lt;/p&gt;
+&lt;!-- No description --&gt;
+&lt;p&gt;{{playground.description | defaultDescription | uppercase}}&lt;/p&gt;
+&lt;!-- NO DESCRIPTION --&gt;</code></pre>
   </div>
-  <aside class="notes">The distance pipe and humanizeDistance pipes are pipes we are using in the playground app</aside>
+  <aside class="notes">A missing description becomes "No description", then "NO DESCRIPTION".
+
+defaultDescription is in the app's pipe folder, uppercase is built in. The output of defaultDescription is the input of uppercase.
+Tårnlegepladsen is one of the seven playgrounds with no description.</aside>
 </section>

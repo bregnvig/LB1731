@@ -10,7 +10,7 @@ export class SelectAllTextDirective {
 
   #elementRef = inject(ElementRef<HTMLInputElement>);
 
-  onFocus() {
+  protected onFocus() {
     this.#elementRef.nativeElement.select();
   }
 

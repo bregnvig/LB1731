@@ -1,24 +1,35 @@
 <article class="row g-4">
   <div class="col-lg-4">
     <div class="demo-surface stage">
-      <div class="d-flex justify-content-center align-items-center" [ngSwitch]="selectedNumber">
-        <span *ngSwitchCase="1">1</span>
-        <span *ngSwitchCase="2">2</span>
-        <span *ngSwitchCase="0">3</span>
-        <span *ngSwitchDefault>?</span>
+      <div class="d-flex justify-content-center align-items-center">
+        @switch (selectedNumber()) {
+          @case (1) {
+            <span>1</span>
+          }
+          @case (2) {
+            <span>2</span>
+          }
+          @case (0) {
+            <span>3</span>
+          }
+          @default {
+            <span>?</span>
+          }
+        }
       </div>
-      <span class="caption">selectedNumber <b>{{ selectedNumber ?? 'undefined' }}</b></span>
+      <span class="caption">selectedNumber() <b>{{ selectedNumber() ?? 'undefined' }}</b></span>
     </div>
   </div>
   <div class="col">
     <code>
       <pre class="fs-5">
-&lt;div class=&quot;d-flex justify-content-center align-items-center&quot;
-  <span class="fw-bold">[ngSwitch]=&quot;selectedNumber&quot;</span>&gt;
-  <span [class.fw-bold]="selectedNumber === 1">&lt;span *ngSwitchCase=&quot;1&quot;&gt;1&lt;/span&gt;</span>
-  <span [class.fw-bold]="selectedNumber === 2">&lt;span *ngSwitchCase=&quot;2&quot;&gt;2&lt;/span&gt;</span>
-  <span [class.fw-bold]="selectedNumber === 0">&lt;span *ngSwitchCase=&quot;0&quot;&gt;3&lt;/span&gt;</span>
-  <span [class.fw-bold]="selectedNumber === undefined">&lt;span *ngSwitchDefault&gt;?&lt;/span&gt;</span>
+&lt;div class=&quot;d-flex justify-content-center align-items-center&quot;&gt;
+  <span class="fw-bold">&commat;switch (selectedNumber()) &#123;</span>
+    <span [class.fw-bold]="selectedNumber() === 1">&commat;case (1) &#123; &lt;span&gt;1&lt;/span&gt; &#125;</span>
+    <span [class.fw-bold]="selectedNumber() === 2">&commat;case (2) &#123; &lt;span&gt;2&lt;/span&gt; &#125;</span>
+    <span [class.fw-bold]="selectedNumber() === 0">&commat;case (0) &#123; &lt;span&gt;3&lt;/span&gt; &#125;</span>
+    <span [class.fw-bold]="selectedNumber() === undefined">&commat;default &#123; &lt;span&gt;?&lt;/span&gt; &#125;</span>
+  <span class="fw-bold">&#125;</span>
 &lt;/div&gt;
       </pre>
     </code>

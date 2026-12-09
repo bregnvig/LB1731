@@ -3,17 +3,22 @@
     <h2>The syntax</h2>
   </div>
   <div class="block" data-type="text" data-name="text-1" style="left:64px;top:203px;width:714px;height:auto;z-index:11;text-align:left">
-    <p><span style="color:rgb(255, 255, 255)">The asterisk </span><strong>*</strong><span style="color:rgb(255, 255, 255)">&nbsp;syntax on a structural directive, such as </span><span style="color:#FF8C00">*</span><a href="https://angular.io/api/common/NgIf" target="_blank"><span style="color:#FF8C00">ngIf</span></a><span style="color:rgb(255, 255, 255)">, is shorthand that Angular interprets into a longer form</span></p>
+    <p><span style="color:rgb(255, 255, 255)">The asterisk </span><strong>*</strong><span style="color:rgb(255, 255, 255)">&nbsp;syntax on a structural directive, such as our </span><span style="color:#FF8C00">*loopIsInRole</span><span style="color:rgb(255, 255, 255)"> or the old </span><code>*ngIf</code><span style="color:rgb(255, 255, 255)">, is shorthand that Angular interprets into a longer form</span></p>
 
 <p><span style="color:rgb(255, 255, 255)">Angular transforms the asterisk in front of a structural directive into an </span><a href="https://angular.io/api/core/ng-template" target="_blank">&lt;ng-template&gt;</a><span style="color:rgb(255, 255, 255)">&nbsp;that surrounds the host element and its descendants.</span></p>
 
 <p><span style="color:rgb(255, 255, 255)">&nbsp;Other modifiers on the host element</span><span style="color:rgb(255, 255, 255)">&nbsp;remain in place as the element moves inside the </span><a href="https://angular.io/api/core/ng-template" target="_blank">&lt;ng-template&gt;</a><span style="color:rgb(255, 255, 255)">.</span></p>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:64px;top:550px;width:864px;height:auto;z-index:12">
-    <pre style="font-size: 22px; line-height: 26px; tab-size: 4;"><code class="language-xml" data-line-numbers="">&lt;ng-template [loopIsInRole]="'anonymous'"&gt;
-  &lt;span [class.some-class]="isAnonymous"&gt;I'm anonymous&lt;/span&gt;
-&lt;/ng-template&gt;
-</code></pre>
+    <pre style="font-size: 22px; line-height: 26px; tab-size: 4;"><code class="language-xml" data-line-numbers="">&lt;ng-template [loopIsInRole]="'admin'"&gt;
+  &lt;div class="d-none d-sm-block"&gt;
+    &lt;!-- … the edit button --&gt;
+  &lt;/div&gt;
+&lt;/ng-template&gt;</code></pre>
   </div>
-  <aside class="notes">Remains when moved inside - [class.some-class] in this instance</aside>
+  <aside class="notes">The * becomes an ng-template around the host element. Other attributes stay on the element.
+
+This is what Angular makes of *loopIsInRole="'admin'" in the sidebar: an ng-template with [loopIsInRole] bound to 'admin', and the div inside it. That ng-template is the TemplateRef the directive injects.
+Remains when moved inside: class="d-none d-sm-block" in this instance.
+@if and the other built-in blocks don't work like this: they're compiled into the template, with no directive and no ng-template of yours. *ngIf did, which is why you still see * and ng-template in older code.</aside>
 </section>

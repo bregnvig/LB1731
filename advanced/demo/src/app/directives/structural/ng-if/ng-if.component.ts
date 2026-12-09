@@ -1,14 +1,12 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { Component, signal } from '@angular/core';
 
 @Component({
-    selector: 'loop-ng-if',
-    templateUrl: './ng-if.component.html',
-    styleUrls: ['./ng-if.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'loop-ng-if',
+  templateUrl: './ng-if.component.html',
+  styleUrl: './ng-if.component.scss'
 })
 export class NgIfComponent {
 
-  blueControl = new FormControl<boolean>(false);
+  protected blue = signal(false);
+
 }

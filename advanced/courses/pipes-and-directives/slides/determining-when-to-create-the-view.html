@@ -3,29 +3,32 @@
     <h2>determining when to create the view</h2>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:64px;top:158px;width:896px;height:auto;z-index:12">
-    <pre style="font-size: 17px; line-height: 20px; tab-size: 4;"><code class="language-typescript" data-line-numbers="9,12-20">@Directive({
-  selector: '[loopIsInRole]'
+    <pre style="font-size: 17px; line-height: 20px; tab-size: 4;"><code class="language-typescript" data-line-numbers="6,11,14-20">@Directive({
+  selector: '[loopIsInRole]',
 })
 export class IsInRoleDirective {
 
-  constructor(
-    private template: TemplateRef&lt;any&gt;,
-    private viewContainer: ViewContainerRef,
-    private authService: AuthService
-  ) { }
+  loopIsInRole = input.required&lt;Role&gt;();
 
-  @Input()
-  set loopIsInRole(role: Role) {
-    const isInRole = this.authService.isInRole(role);
-    if (isInRole &amp;&amp; !this.viewContainer.length) {
-      this.viewContainer.createEmbeddedView(this.template);
-    } else if (!isInRole &amp;&amp; this.viewContainer.length) {
-      this.viewContainer.clear();
-    }
+  #container = inject(ViewContainerRef);
+  #template = inject(TemplateRef&lt;unknown&gt;);
+  #auth = inject(AuthService);
+  #show = computed(() =&gt; this.#auth.isInRole(this.loopIsInRole()));
+
+  constructor() {
+    effect(() =&gt; {
+      if (this.#show()) {
+        this.#container.createEmbeddedView(this.#template);
+      } else {
+        this.#container.clear();
+      }
+    });
   }
 }</code></pre>
   </div>
-  <aside class="notes">We use a provided value to determine whether we should create the view.
+  <aside class="notes">input.required() named like the selector, a computed, an effect.
 
-Mention that the set methods name is the same as the selector</aside>
+We use a provided value to determine whether we should create the view. The input has the same name as the selector, so *loopIsInRole="'admin'" sets it.
+#show is a computed of that input and the role signal in AuthService. It only changes when the answer changes, so the effect never creates a second view.
+The effect pushes #show into the view container: create the view when it's true, clear it when it's false. No subscribe and nothing to unsubscribe; the effect goes away with the directive.</aside>
 </section>

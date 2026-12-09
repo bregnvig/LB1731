@@ -2,20 +2,22 @@
   <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:512px;height:auto;z-index:10;text-align:left">
     <h2>Exercise 4</h2>
   </div>
-  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:159.5px;width:939px;height:auto;z-index:12;text-align:left">
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:159.5px;width:860px;height:auto;z-index:12;text-align:left">
     <ul>
-	<li><span style="font-size:0.9em"><span style="color:rgb(255, 255, 255)">Not happy with the result of the previous exercise? Go to the the </span><span style="color:rgb(255, 140, 0)">labs/pipes-directives/exercise-3</span><span style="color:rgb(255, 255, 255)">&nbsp;directory and run </span><span style="color:rgb(255, 140, 0)">npm i</span><span style="color:rgb(255, 255, 255)">. When complete, start the application using </span><span style="color:rgb(255, 140, 0)">ng serve</span></span></li>
-	<li><span style="font-size:0.9em">Lets create an is-in-role directive without the <span style="color:#FF8C00">else</span>&nbsp;option.</span></li>
-	<li><span style="font-size:0.9em">We should use this directive to determine whether or not the edit button should be visible in the sidebar</span></li>
-	<li><span style="font-size:0.9em">Use the Angular CLI to create the directive in the <span style="color:#FF8C00">directive</span>&nbsp;folder</span></li>
-	<li><span style="font-size:0.9em">There is already a pre-cooked auth service that you can inject into the directive. Remember the other two required dependencies!</span></li>
-	<li><span style="font-size:0.9em">Using the <span style="color:#FF8C00">isInRole$</span>&nbsp;method from the <span style="color:#FF8C00">AuthService</span>&nbsp;to determine whether or not the edit button should be visible. Since a persons role can change we need to react to the changes we get from the "is in role" observable.</span></li>
-	<li><span style="font-size:0.9em">There is a button in the upper left of your browser. Clicking it will switch between <span style="color:#FF8C00">anonymous</span>&nbsp;and <span style="color:#FF8C00">admin</span>. Make sure clicking this button will change your UI</span></li>
-	<li><span style="font-size:0.9em">You should unsubscribe from the observable, when the directive is destroyed</span></li>
+	<li><span style="font-size:0.9em">Not happy with the result of the previous exercise? Go to the <span style="color:rgb(255, 140, 0)">labs/pipes-and-directives/exercise-4</span>&nbsp;directory and run <span style="color:rgb(255, 140, 0)">npm install</span>. When complete, start the application using <span style="color:rgb(255, 140, 0)">npm start</span></span></li>
+	<li><span style="font-size:0.9em">Create an is-in-role directive, without the <span style="color:rgb(255, 140, 0)">else</span>&nbsp;option: <span style="color:rgb(255, 140, 0)">npx ng g d directive/is-in-role</span></span></li>
+	<li><span style="font-size:0.9em">Add <span style="color:rgb(255, 140, 0)"><code>loopIsInRole = input.required&lt;Role&gt;()</code></span>, and inject <span style="color:rgb(255, 140, 0)">ViewContainerRef</span>, <span style="color:rgb(255, 140, 0)">TemplateRef</span>&nbsp;and the pre-cooked <span style="color:rgb(255, 140, 0)">AuthService</span></span></li>
+	<li><span style="font-size:0.9em">A <span style="color:rgb(255, 140, 0)">computed</span>&nbsp;with <span style="color:rgb(255, 140, 0)">isInRole()</span>&nbsp;from <span style="color:rgb(255, 140, 0)">AuthService</span>, and an <span style="color:rgb(255, 140, 0)">effect</span>&nbsp;that calls <span style="color:rgb(255, 140, 0)">createEmbeddedView</span>&nbsp;or <span style="color:rgb(255, 140, 0)">clear</span></span></li>
+	<li><span style="font-size:0.9em">Put <span style="color:rgb(255, 140, 0)"><code>*loopIsInRole="'admin'"</code></span>&nbsp;on the div around the edit button in <span style="color:rgb(255, 140, 0)">sidebar.component.html</span>, and add <span style="color:rgb(255, 140, 0)">IsInRoleDirective</span>&nbsp;to the sidebar's <span style="color:rgb(255, 140, 0)">imports</span></span></li>
+	<li><span style="font-size:0.9em">Switch with the <strong>Anonymous</strong> and <strong>Admin</strong> radios in the upper left: the edit buttons show for Admin only</span></li>
 </ul>
   </div>
-  <div class="block" data-type="image" data-name="image-1" data-keep-ratio style="left:969.842px;top:131.739px;width:281.399px;height:156.261px;z-index:11">
-    <img src="images/exercise-4-1.png" alt="">
+  <div class="block" data-type="image" data-name="image-1" data-keep-ratio style="left:944px;top:131.739px;width:300px;height:213.115px;z-index:11">
+    <img src="images/sidebar-admin-edit.jpg" alt="">
   </div>
-  <aside class="notes">Talk about change detection. Show how it will stop working, by adding OnPush to sidebar. Show what to do!</aside>
+  <aside class="notes">Step 1 of 1. The sidebar is OnPush, and the edit buttons still follow the role.
+
+If asked why it updates under OnPush: the directive reads role as a signal, so Angular knows to re-render.
+Reproduced in step-5: click Admin and all 133 rows show the edit button; click Anonymous and none do.
+They come back to the room after this.</aside>
 </section>

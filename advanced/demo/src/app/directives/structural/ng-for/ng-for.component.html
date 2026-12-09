@@ -1,36 +1,49 @@
 <article>
   <div class="controls mb-4">
     <div class="form-check form-switch">
-      <input class="form-check-input" type="checkbox" role="switch" id="blue" [formControl]="trackByControl">
-      <label class="form-check-label" for="blue">Use track by</label>
+      <input #toggle class="form-check-input" type="checkbox" role="switch" id="track-by-id" [checked]="trackById()" (change)="trackById.set(toggle.checked)">
+      <label class="form-check-label" for="track-by-id">{{ trackById() ? 'track card.orderNo' : 'track card' }}</label>
     </div>
     <button class="btn btn-primary" (click)="simulate()">Lets simulate new backend call...</button>
   </div>
   <ul class="list-group">
-    <ng-container *ngIf="trackByControl.value; else noTrackBy">
-      <loop-collapse-state *ngFor="let cardNo of numberOfCards; trackBy: trackByIndexFn; first as isFirst; last as isLast; index as i; count as count; odd as odd" [index]="cardNo.orderNo">
-        <div class="card my-2">
-          <div class="card-body">
-            <p>{{i + 1}} of {{count}}</p>
-            <p> Updated at: {{ cardNo.timestamp | date: 'HH.mm.ss'  }}</p>
-            <p>{{odd ? 'Odd' : 'Even'}} row</p>
-            <p *ngIf="isFirst">First element</p>
-            <p *ngIf="isLast">Last element</p>
+    @if (trackById()) {
+      @for (card of cards(); track card.orderNo; let i = $index, count = $count, odd = $odd, first = $first, last = $last) {
+        <loop-collapse-state [index]="card.orderNo">
+          <div class="card my-2">
+            <div class="card-body">
+              <p>{{i + 1}} of {{count}}</p>
+              <p>Updated at: {{ card.timestamp | date: 'HH.mm.ss' }}</p>
+              <p>{{odd ? 'Odd' : 'Even'}} row</p>
+              @if (first) {
+                <p>First element</p>
+              }
+              @if (last) {
+                <p>Last element</p>
+              }
+            </div>
           </div>
-        </div>
-      </loop-collapse-state>
-    </ng-container>
-    <ng-template #noTrackBy>
-      <loop-collapse-state *ngFor="let cardNo of numberOfCards; first as isFirst; last as isLast; index as i; count as count; odd as odd" [index]="cardNo.orderNo">
-        <div class="card my-2">
-          <div class="card-body">
-            <p>{{i + 1}} of {{count}}</p>
-            <p>{{odd ? 'Odd' : 'Even'}} row</p>
-            <p *ngIf="isFirst">First element</p>
-            <p *ngIf="isLast">Last element</p>
+        </loop-collapse-state>
+      }
+    } @else {
+      <!-- Every backend call returns new objects, so tracking the object recreates every row -->
+      @for (card of cards(); track card; let i = $index, count = $count, odd = $odd, first = $first, last = $last) {
+        <loop-collapse-state [index]="card.orderNo">
+          <div class="card my-2">
+            <div class="card-body">
+              <p>{{i + 1}} of {{count}}</p>
+              <p>Updated at: {{ card.timestamp | date: 'HH.mm.ss' }}</p>
+              <p>{{odd ? 'Odd' : 'Even'}} row</p>
+              @if (first) {
+                <p>First element</p>
+              }
+              @if (last) {
+                <p>Last element</p>
+              }
+            </div>
           </div>
-        </div>
-      </loop-collapse-state>
-    </ng-template>
+        </loop-collapse-state>
+      }
+    }
   </ul>
 </article>

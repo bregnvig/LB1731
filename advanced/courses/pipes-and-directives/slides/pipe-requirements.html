@@ -7,36 +7,29 @@
 	<li>An exported class</li>
 	<li>A pipe decorator</li>
 	<li>Implement the <span style="color:#ff8c00">PipeTransform</span>&nbsp;interface</li>
-	<li>Use <span style="color:rgb(255, 140, 0)"><code>standalone: false</code></span>, and add class to module declaration<span style="color:rgb(128, 128, 128)"><span style="font-size:0.7em">&nbsp; &gt;= v19</span></span>
-</li>
-	<li>Use <span style="color:rgb(255, 140, 0)"><code>standalone: true</code></span>, or add class to module declaration<span style="color:rgb(128, 128, 128)"><span style="font-size:0.7em">&nbsp; &lt;v19</span></span>
-</li>
-	<li>
-<span style="color:rgb(255, 255, 255)">Any clean up can be performed in the </span><code><span style="color:#FF8C00">ngOnDestroy</span></code><span style="color:rgb(255, 255, 255)">&nbsp;method - there is no </span><span style="color:#FF8C00"><code>ngOnInit</code></span>
-</li>
+	<li>Standalone by default: add it to <span style="color:rgb(255, 140, 0)"><code>imports</code></span></li>
+	<li>No&nbsp;<code>ngOnInit</code>. Clean up with<br><span style="color:rgb(255, 140, 0)"><code>inject(DestroyRef)</code></span></li>
 </ol>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-frame="macos" style="left:576px;top:288px;width:684px;height:158px;z-index:12">
-    <pre style="font-size: 16px; line-height: 19px;"><code class="language-bash" data-line-numbers="4">ng g p MyFirst
+    <pre style="font-size: 16px; line-height: 19px;"><code class="language-bash">npx ng g p pipe/distance
 
-CREATE src/app/my-first.pipe.spec.ts
-CREATE src/app/my-first.pipe.ts
-UPDATE src/app/app.module.ts</code></pre>
+CREATE src/app/pipe/distance.pipe.ts (220 bytes)</code></pre>
   </div>
   <div class="block" data-type="code" data-name="code-2" data-theme="dark" style="left:576px;top:483px;width:684px;height:219px;z-index:13">
     <pre style="font-size: 18px; line-height: 22px;"><code class="language-typescript">@Pipe({
-  name: 'myFirst',
-  standalone: true
+  name: 'distance',
 })
-export class MyFirstPipe implements PipeTransform {
+export class DistancePipe implements PipeTransform {
   transform(value: unknown, ...args: unknown[]): unknown {
     return null;
   }
 }</code></pre>
   </div>
-  <aside class="notes">name is kinda like the selector in a component. I.e. the name you'll be using in the template
-Notice how the module is being updated in the CLI output - if you are not standalone...
-Remember to change the input value to the correct type. Also delete args, if you do not use them. Finally adjust the return type. Readability!!
+  <aside class="notes">name is what you write in the template. No standalone flag, no module in the CLI output.
 
-Since v15 you can create components as standalone</aside>
+name is kinda like the selector in a component: the name you'll be using in the template.
+Since v19 a pipe is standalone by default. No flag, and the CLI output has one CREATE line and no UPDATE of a module: you add the pipe to the imports of the component that uses it. In older code at work you'll see standalone: true, or standalone: false with the pipe in an NgModule's declarations.
+Remember to change the input value to the correct type. Also delete args, if you do not use them. Finally adjust the return type. Readability!
+A pipe has no ngOnInit. If it holds something that needs cleaning up, inject DestroyRef and register it with onDestroy(); a pipe that only reads signals has nothing to clean up.</aside>
 </section>

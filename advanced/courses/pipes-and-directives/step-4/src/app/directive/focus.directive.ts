@@ -1,22 +1,18 @@
-import { Directive, ElementRef, Input, OnInit } from '@angular/core';
+import { Directive, ElementRef, inject, input, OnInit } from '@angular/core';
 
 @Directive({
-    selector: '[loopFocus]',
-    standalone: true
+  selector: '[loopFocus]',
 })
 export class FocusDirective implements OnInit {
 
-  private _shouldFocus = true;
+  loopFocus = input(true);
 
-  @Input() set loopFocus(value: boolean | undefined) {
-    this._shouldFocus = value ?? true;
-  }
-
-  constructor(private elementRef: ElementRef) {
-  }
+  #elementRef = inject(ElementRef<HTMLElement>);
 
   ngOnInit(): void {
-    this._shouldFocus && this.elementRef.nativeElement.focus();
+    if (this.loopFocus()) {
+      this.#elementRef.nativeElement.focus();
+    }
   }
 
 }

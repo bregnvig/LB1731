@@ -1,16 +1,16 @@
 <li class="list-group-item d-flex flex-wrap">
   <div class="col-12 col-md-4 d-flex flex-column">
     <div><button class="btn btn-primary" (click)="collapse.toggle()" >Toggle</button></div>
-    <ng-content></ng-content>
+    <ng-content />
   </div>
   <div class="col-12 col-md-8">
     <div #collapse="ngbCollapse" [ngbCollapse]="true">
       <div class="card">
         <div class="card-body">
-          <h5 class="card-title">{{index}}. card</h5>
+          <h5 class="card-title">{{index()}}. card</h5>
           <textarea class="form-control" rows="3"></textarea>
         </div>
       </div>
-    </div>    
+    </div>
   </div>
 </li>

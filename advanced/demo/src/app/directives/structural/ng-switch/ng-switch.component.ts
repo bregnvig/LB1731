@@ -1,20 +1,14 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { interval, map } from 'rxjs';
 
 @Component({
-    selector: 'loop-ng-switch',
-    templateUrl: './ng-switch.component.html',
-    styleUrls: ['./ng-switch.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'loop-ng-switch',
+  templateUrl: './ng-switch.component.html',
+  styleUrl: './ng-switch.component.scss'
 })
-export class NgSwitchComponent implements OnInit {
+export class NgSwitchComponent {
 
-  selectedNumber: number | undefined;
-
-  constructor() { }
-
-  ngOnInit(): void {
-    setInterval(() => this.selectedNumber = ((this.selectedNumber ?? 0) + 1) % 3, 1000);
-  }
+  protected selectedNumber = toSignal(interval(1000).pipe(map(i => (i + 1) % 3)));
 
 }

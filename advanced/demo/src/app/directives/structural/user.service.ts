@@ -1,30 +1,21 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
-export const Roles = ['anonymous', 'user', 'admin'] as const;
-export type Role = typeof Roles[number];
+export const ROLES = ['anonymous', 'user', 'admin'] as const;
+export type Role = typeof ROLES[number];
 
-
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class UserService {
 
-  role$ = new BehaviorSubject<Role>('anonymous');
+  #role = signal<Role>('anonymous');
 
-  constructor() { }
+  role = this.#role.asReadonly();
 
-  set role(value: Role) {
-    this.role$.next(value);
-  }
-
-  get role() {
-    return this.role$.value;
+  setRole(role: Role) {
+    this.#role.set(role);
   }
 
   isInRole(role: Role): boolean {
-    const currentRoleIndex = Roles.indexOf(this.role);
-    const requiredRoleIndex = Roles.indexOf(role);
-    return currentRoleIndex >= requiredRoleIndex;
+    return ROLES.indexOf(this.#role()) >= ROLES.indexOf(role);
   }
+
 }

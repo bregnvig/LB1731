@@ -174,7 +174,7 @@ Creating custom pipes and directives - one module, two subjects.
 **Exercises:**
 1. **Create a DistancePipe** (p321-323) - Build a pipe that shows distance from current location to each playground
 2. **Make the DistancePipe impure** (p326) - Set `pure: false` so the pipe updates when location changes
-3. **Create a SelectAllTextDirective** (p340) - Build an attribute directive that selects all text in an input on focus
+3. **Create a SelectAllTextDirective** (p340) - Build an attribute directive that selects all text in an input on focus; bonus: a FocusDirective that focuses an empty description
 4. **Create an IsInRoleDirective** (p353) - Build a structural directive that shows/hides the edit button based on user role
 
 ---

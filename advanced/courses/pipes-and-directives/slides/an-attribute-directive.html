@@ -3,17 +3,16 @@
     <h2>An Attribute directive</h2>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-frame="macos" style="left:64px;top:194px;width:792px;height:119px;z-index:11">
-    <pre style="font-size: 16px; line-height: 19px; tab-size: 4;"><code class="language-bash">npx ng g d expand --skip-tests
-CREATE src/app/directives/attribute/expand.directive.ts</code></pre>
+    <pre style="font-size: 16px; line-height: 19px; tab-size: 4;"><code class="language-bash">npx ng g d shared/directive/expand
+CREATE src/app/shared/directive/expand.directive.ts (121 bytes)</code></pre>
   </div>
   <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:80px;top:404px;width:1032px;height:auto;z-index:12">
     <pre style="font-size: 22px; line-height: 26px; tab-size: 4;"><code class="language-typescript" data-line-numbers="">import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[loopExpand]'
+  selector: '[loopExpand]',
 })
 export class ExpandDirective {
-  constructor() { }
 }</code></pre>
   </div>
   <div class="block" data-type="text" data-name="text-1" style="left:80px;top:319px;width:600px;height:auto;z-index:13">
@@ -22,5 +21,8 @@ export class ExpandDirective {
   <div class="block" data-type="code" data-name="code-3" data-theme="dark" data-auto-height style="left:80px;top:666px;width:685px;height:auto;z-index:14">
     <pre style="font-size: 24px; line-height: 29px; tab-size: 4;"><code class="language-xml">&lt;input type="text" name="example" loopExpand/&gt;</code></pre>
   </div>
-  <aside class="notes">They can of course also be part of a module</aside>
+  <aside class="notes">One file, no module. [loopExpand] is an attribute selector.
+
+The CLI writes one file and updates no NgModule: the directive is standalone, so you add ExpandDirective to the imports of the component that uses it, like a pipe.
+[loopExpand] is a CSS attribute selector: the directive attaches to every element that has the loopExpand attribute. The loop prefix comes from angular.json.</aside>
 </section>

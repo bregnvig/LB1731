@@ -1,35 +1,29 @@
-import { AsyncPipe } from '@angular/common';
-import { Component, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { Observable } from 'rxjs';
-import { Coordinate, Playground } from '../model';
-import { DefaultDescriptionPipe } from '../pipe/default-description.pipe';
+import { Playground } from '../model';
+import { DefaultDescriptionPipe } from '../pipe';
 import { LocationService } from '../service';
 
 @Component({
   selector: 'loop-sidebar',
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './sidebar.component.scss',
   imports: [
     FaIconComponent,
-    AsyncPipe,
     DefaultDescriptionPipe,
   ]
 })
 export class SidebarComponent {
 
-  #locationService = inject(LocationService);
-
-  playgrounds = input<Playground[] | null>([]);
+  playgrounds = input<Playground[]>([]);
   selected = output<Playground>();
   edit = output<Playground>();
 
-  selectedPlayground: Playground | undefined;
-  location$: Observable<Coordinate> = this.#locationService.location$;
+  protected selectedPlayground = signal<Playground | undefined>(undefined);
+  protected location = inject(LocationService).location;
 
-  selectPlayground(playground: Playground): void {
-    this.selectedPlayground = playground;
+  protected selectPlayground(playground: Playground): void {
+    this.selectedPlayground.set(playground);
     this.selected.emit(playground);
   }
 

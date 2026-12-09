@@ -4,26 +4,24 @@
   </div>
   <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:939px;height:auto;z-index:12;text-align:left">
     <ul>
-	<li style="color:#ffffff"><span style="font-size:0.9em">Create the pipe using the Angular CLI: <span style="color:#ff8c00">npx ng g p pipe/Distance</span></span></li>
-	<li style="color:#ffffff">
-<span style="font-size:0.9em">Your distance pipe now needs have it's logic implemented:</span>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Create the pipe using the Angular CLI: <span style="color:#ff8c00">npx ng g p pipe/distance</span></span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Export it from <span style="color:#ff8c00">pipe/index.ts</span>, the CLI doesn't:<br><span style="color:#ff8c00"><code>export * from './distance.pipe';</code></span></span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Implement the pipe:</span>
 	<ul>
-		<li><span style="font-size:0.9em">Inject <span style="color:#ff8c00">LocationService </span>so that you can observe your <span style="color:#ff8c00">location$</span>. You will need to subscribe to the <span style="color:#FF8C00"><code>location$</code></span>&nbsp;in the constructor and save a reference to a instance variable called <span style="color:#FF8C00"><code>location</code></span>.</span></li>
-		<li style="color:#ffffff">
-<span style="font-size:0.9em">The transform method:</span>
-		<ul>
-			<li style="color:#ffffff">
-<span style="color:rgb(255, 255, 255); font-size:25.2px">Use </span><span style="color:rgb(255, 140, 0); font-size:25.2px">getDistance</span><span style="color:rgb(255, 255, 255); font-size:25.2px">&nbsp;to calculate the distance between the input value and your current location </span><span style="color:rgb(255, 140, 0); font-size:25.2px">Coordinates</span>
-</li>
-			<li style="color:#ffffff"><span style="font-size:0.9em">Takes an input value parameter of the type <span style="color:#ff8c00">Coordinate</span></span></li>
-			<li style="color:#ffffff"><span style="font-size:0.9em">Returns type <span style="color:#ff8c00">number | 'Unknown location'</span></span></li>
-		</ul>
-		</li>
+		<li><span style="font-size:0.9em">Inject <span style="color:#ff8c00">LocationService</span> and read its <span style="color:#ff8c00"><code>location</code></span> signal in <span style="color:#ff8c00">transform</span></span></li>
+		<li><span style="font-size:0.9em"><span style="color:#ff8c00">transform</span> takes a <span style="color:#ff8c00">Coordinate</span> and uses <span style="color:#ff8c00">getDistance</span> to calculate the distance to your location</span></li>
+		<li><span style="font-size:0.9em">Return type <span style="color:#ff8c00"><code>`${number}m` | 'Unknown location'</code></span></span></li>
 	</ul>
 	</li>
 </ul>
   </div>
-  <div class="block" data-type="image" data-name="image-1" data-keep-ratio style="left:678.797px;top:559.789px;width:594.203px;height:154.478px;z-index:11">
-    <img src="images/exercise-1-create-a-distance-pipe-2-2-1.png" alt="">
+  <div class="block" data-type="image" data-name="image-1" data-keep-ratio style="left:746px;top:530px;width:500px;height:176.678px;z-index:11">
+    <img src="images/sidebar-distance-badges.jpg" alt="">
   </div>
+  <aside class="notes">Step 3 of 3. CLI, export from the barrel, read the location signal, return the distance.
+
+npx ng g p pipe/distance creates pipe/distance.pipe.ts. The CLI doesn't touch pipe/index.ts, so add export * from './distance.pipe'; yourself; the sidebar imports from '../pipe'. There is no spec file: angular.json turns spec files off, tests are their own course.
+In the pipe, inject LocationService and read its location signal in transform. No location yet: return 'Unknown location'. Otherwise getDistance(location, value) with an m after it.
+You should see: distances in the badges, 553m on the top row when you're at Rådhuspladsen. Your numbers depend on where you are.
+They come back to the room after this.</aside>
 </section>

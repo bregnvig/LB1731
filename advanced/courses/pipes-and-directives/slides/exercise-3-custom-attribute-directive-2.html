@@ -1,18 +1,23 @@
 <section>
   <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:947px;height:auto;z-index:10;text-align:left">
-    <h2>Exercise 3 - CUSTOM ATTRIBUTE directive 2/2</h2>
+    <h2>Exercise 3 - Bonus: Focus directive</h2>
   </div>
   <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:939px;height:auto;z-index:11;text-align:left">
     <ul>
-	<li style="color:rgb(255, 255, 255)">Bonus:
-	<ul>
-		<li>We want the playgrounds to have a <span style="color:#FF8C00">description</span>.<br>
-		A way to hint that a description is needed is to focus the <span style="color:rgb(255, 140, 0)">description</span> input element if it is empty when the user submit the form.</li>
-		<li>Create a <span style="color:#FF8C00">FocusDirective</span> that will focus an element and apply it to the <span style="color:rgb(255, 140, 0)">description</span>&nbsp;element.</li>
-		<li>We only want to focus the input element if it's empty. See if you can figure out a way to implement this.</li>
-		<li>You should use the <span style="color:#FF8C00">ngOnInit</span> for your implementation</li>
-	</ul>
-	</li>
+	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em"><strong>Bonus:</strong> we want the playgrounds to have a <span style="color:#FF8C00">description</span>. Hint at it: when the dialog opens and the description is empty, put the cursor in the <span style="color:#FF8C00">description</span>&nbsp;input.</span></li>
+	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">Create a <span style="color:#FF8C00">FocusDirective</span>: <span style="color:#FF8C00">npx ng g d directive/focus</span></span></li>
+	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">Give it an input <span style="color:#FF8C00"><code>loopFocus = input(true)</code></span>, and focus the <span style="color:#FF8C00">nativeElement</span>&nbsp;in <span style="color:#FF8C00">ngOnInit</span>&nbsp;when <span style="color:#FF8C00"><code>loopFocus()</code></span>&nbsp;is true</span></li>
+	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">Apply it on the description input, and add it to the <span style="color:#FF8C00">imports</span>:</span></li>
 </ul>
   </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="monokai" data-auto-height style="left:80px;top:450px;width:1120px;height:auto;z-index:12;font-size:130%">
+    <pre><code class="language-xml">&lt;!-- playground-fields.component.ts --&gt;
+&lt;input [loopFocus]="!fields().description().value()" loopSelectAllText
+       [formField]="fields().description" ...&gt;</code></pre>
+  </div>
+  <aside class="notes">Step 2 of 2. Bonus, for groups that finish early. Try it on Tårnlegepladsen: no description.
+
+FocusDirective has one input, loopFocus, true by default, and focuses its element in ngOnInit. ngOnInit and not the constructor, because by then the input has its value. On the description input it gets [loopFocus]="!fields().description().value()", so it only focuses when the description is empty.
+Seven of the 133 playgrounds have no description, Tårnlegepladsen is one. Click its edit button: the cursor is in Description. A playground with a description opens with no input focused.
+They come back to the room after this.</aside>
 </section>

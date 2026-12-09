@@ -2,32 +2,33 @@
   <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:682px;height:auto;z-index:10;text-align:left">
     <h2>Async pipe</h2>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="monokai" style="left:80px;top:453px;width:890px;height:166px;z-index:11;font-size:130%">
-    <pre><code class="language-xml">&lt;p&gt;
-  {{ date$ | async | date: 'HH:mm:ss' }}
-&lt;/p&gt;
-&lt;!-- 18:12:00 --&gt;
-&lt;!-- 18:12:01 --&gt;
-&lt;!-- 18:12:02 --&gt;</code></pre>
+  <div class="block" data-type="code" data-name="code-1" data-theme="monokai" style="left:80px;top:478px;width:890px;height:166px;z-index:11;font-size:130%">
+    <pre><code class="language-xml">@if (date$ | async; as now) {
+  &lt;p&gt;
+    &lt;small&gt;date$ | async&lt;/small&gt;
+    {{now | date: 'HH:mm:ss'}}
+  &lt;/p&gt;
+}</code></pre>
   </div>
   <div class="block" data-type="text" data-name="text-1" style="left:64px;top:216px;width:787px;height:auto;z-index:12;text-align:left">
     <p>Let Angular handle subscribing and unsubscribing for you.</p>
 
 <p>Also works with <span style="color:#FF8C00">OnPush</span>&nbsp;change detection strategy, as the <span style="color:#FF8C00">async</span>&nbsp;pipe will mark your component for change detection</p>
   </div>
-  <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:80px;top:360px;width:794px;height:auto;z-index:13">
-    <pre style="font-size: 20px; line-height: 24px;"><code class="language-typescript">date$ = interval(1000).pipe(map(() =&gt; new Date()))</code></pre>
+  <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:80px;top:345px;width:794px;height:auto;z-index:13">
+    <pre style="font-size: 20px; line-height: 24px;"><code class="language-typescript">protected date$ = timer(0, 1000).pipe(
+  map(() =&gt; new Date()),
+  // …
+);</code></pre>
   </div>
-  <div class="block" data-type="text" data-name="text-2" data-animate="fade-in" data-animate-duration="0.6" data-animate-delay="0" data-animate-on="code-1" style="left:285.5px;top:648px;width:709px;height:auto;z-index:14">
+  <div class="block" data-type="text" data-name="text-2" data-animate="fade-in" data-animate-duration="0.6" data-animate-delay="0" data-animate-on="code-1" style="left:285.5px;top:664px;width:709px;height:auto;z-index:14">
     <p><span style="font-size:1.2em">So avoid memory leaks and write less code!<span style="color:rgb(204, 204, 204)">🤯</span></span></p>
   </div>
-  <aside class="notes">If you subscribed to this observable, you would need to unsubscribe when destroying the component. Using async you dont have to do anything.
+  <aside class="notes">The built-in impure pipe. Signal alternative: toSignal(date$). Demo: /pipes/async, console open.
 
-Are we all clear about the marking for change detection?
-
-So avoid memory leaks and write less code!
-
-Look at examples
-
-Talk about using the shareReplay when you start using the async pipe. To avoid subscribing twice. Show example to add shareReplay to show fewer log statements</aside>
+The async pipe is the impure pipe you already use: pure: false, so Angular checks it on every change detection, and it marks your component for check when a new value arrives. That's why it works with OnPush. Are we all clear about the marking for change detection?
+If you subscribed to this observable yourself, you would need to unsubscribe when the component is destroyed. Using async you don't have to do anything. So avoid memory leaks and write less code!
+With signals, toSignal(date$) is the alternative: it subscribes once, unsubscribes when the component is destroyed, and the template reads date().
+Demo: /pipes/async. Both clocks tick every second and the console logs twice a second: two subscribers, two timers. Show the constructor: the manual subscribe needs takeUntilDestroyed() and a signal to hold the value; the async pipe needs neither. Click KeyValue: the logging stops.
+Talk about shareReplay when you start using the async pipe more than once on the same observable, to avoid subscribing twice. Optional: uncomment shareReplay in date$, add it to the rxjs/operators import and reload: one log per second.</aside>
 </section>

@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { DirectivesComponent } from './directives/directives.component';
 
 export const routes: Routes = [
   {
@@ -35,26 +34,11 @@ export const routes: Routes = [
     data: {
       preload: false
     },
-    loadChildren: () => import('./pipes/pipes.module').then(m => m.PipesModule)
+    loadChildren: () => import('./pipes/pipes.routes').then(m => m.PipesRoutes)
   },
   {
     path: 'directives',
-    component: DirectivesComponent,
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        redirectTo: 'attribute'
-      },
-      {
-        path: 'attribute',
-        loadChildren: () => import('./directives/attribute/attribute.module').then(m => m.AttributeModule)
-      },
-      {
-        path: 'structural',
-        loadChildren: () => import('./directives/structural/structural.module').then(m => m.StructuralModule)
-      },
-    ]
+    loadChildren: () => import('./directives/directives.routes').then(m => m.DirectivesRoutes)
   },
   {
     path: 'state-management',

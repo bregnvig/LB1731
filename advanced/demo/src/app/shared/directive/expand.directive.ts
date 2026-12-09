@@ -2,7 +2,6 @@ import { booleanAttribute, Directive, ElementRef, inject, input, signal } from '
 
 @Directive({
   selector: '[loopExpand]',
-  standalone: false,
   host: {
     '[style.transition]': '"all .2s"',
     '[style.width.px]': 'width()',
@@ -12,18 +11,22 @@ import { booleanAttribute, Directive, ElementRef, inject, input, signal } from '
 })
 export class ExpandDirective {
 
-  #ref = inject(ElementRef);
-
   loopExpand = input<boolean, boolean | string>(false, { transform: booleanAttribute });
 
-  width = signal<number | undefined>(undefined);
+  #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  onFocus() {
-    this.loopExpand() && (this.width.set(this.#ref.nativeElement.offsetWidth + 160));
+  protected width = signal<number | undefined>(undefined);
+
+  protected onFocus() {
+    if (this.loopExpand()) {
+      this.width.set(this.#element.offsetWidth + 160);
+    }
   }
 
-  onBlur() {
-    this.loopExpand() && (this.width.set(this.#ref.nativeElement.offsetWidth - 160));
+  protected onBlur() {
+    if (this.loopExpand()) {
+      this.width.set(this.#element.offsetWidth - 160);
+    }
   }
 
 }
