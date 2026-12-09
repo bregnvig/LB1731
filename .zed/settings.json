@@ -1,0 +1,13 @@
+{
+  "languages": {
+    "TypeScript": { "language_servers": ["angular", "..."] },
+    "HTML": { "language_servers": ["angular", "..."] }
+  },
+  "lsp": {
+    "angular": {
+      "initialization_options": {
+        "angular_language_server_path": "advanced/node_modules/@angular/language-server"
+      }
+    }
+  }
+}
