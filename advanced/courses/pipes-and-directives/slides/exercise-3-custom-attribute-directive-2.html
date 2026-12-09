@@ -17,7 +17,7 @@
   </div>
   <aside class="notes">Step 2 of 2. Bonus, for groups that finish early. Try it on Tårnlegepladsen: no description.
 
-FocusDirective has one input, loopFocus, true by default, and focuses its element in ngOnInit. ngOnInit and not the constructor, because by then the input has its value. On the description input it gets [loopFocus]="!fields().description().value()", so it only focuses when the description is empty.
+FocusDirective has one input, loopFocus, true by default, and focuses its element in ngOnInit. ngOnInit and not the constructor, because by then the input has its value. On the description input it gets [loopFocus]="!fields().description().value()", so it only focuses when the description is empty. fields().description().value() reads the field's current value: fields() is the form's field tree, description() the field's state, value() its value signal.
 Seven of the 133 playgrounds have no description, Tårnlegepladsen is one. Click its edit button: the cursor is in Description. A playground with a description opens with no input focused.
 They come back to the room after this.</aside>
 </section>

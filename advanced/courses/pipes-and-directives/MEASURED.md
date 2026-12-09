@@ -1,6 +1,6 @@
 # Pipes & directives: measured log
 
-Re-run: each step is a scratch copy with the `node_modules` symlink, built with `npx ng build` and served statically from `dist/pipes-and-directives/browser`. The demo is built the same way and served with a fallback to `index.html`. CLI output comes from a scratch copy of step-1 (`npx ng g …`). Browser runs in Chromium (Playwright, headless, 1280x720). Unless the line says otherwise, geolocation is granted at Rådhuspladsen (55.6761, 12.5683), and "move" means `context.setGeolocation` to Østerbro (55.7215, 12.5786), the same as DevTools > Sensors > Location. Measured 2026-12-09, Angular CLI 22.2.4. Format: claim | step/route | command or clicks | result.
+Re-run: each step is a scratch copy with the `node_modules` symlink, built with `npx ng build` and served statically from `dist/pipes-and-directives/browser`. The demo is built the same way and served with a fallback to `index.html`. CLI output comes from a scratch copy of step-1 (`npx ng g …`). Browser runs in Chromium (Playwright, headless, 1280x720). Unless the line says otherwise, geolocation is granted at Rådhuspladsen (55.6761, 12.5683), and "move" means `context.setGeolocation` to Østerbro (55.7215, 12.5786), the same as DevTools > Sensors > Location. Measured 2026-12-09, Angular CLI 22.2.4; the exercise 2, alternative implementation, exercise 3 and exercise 4 lines measured again 2026-12-10 with the pure pipe in step-3 to step-5. Format: claim | step/route | command or clicks | result.
 
 ## Pipes
 
@@ -27,15 +27,17 @@ Re-run: each step is a scratch copy with the `node_modules` symlink, built with 
 - screenshot `slides/images/sidebar-distance-badges.jpg` | step-2 `/` | clip x 700, y 14, 566x200, JPEG 85 | first rows `553m`, `711m`
 - denied location falls back | step-2 `/` | no geolocation permission | console `No geolocation, using Blågårds Plads as location`; 133 rows, top `Legepladsen i Wesselsgade` `97m` (= distance from Blågårds Plads)
 
-## But what if you change location? / Exercise 2: impure pipe
+## But what if you change location? / Exercise 2: impure pipe, bonus pure pipe
 
 - screenshots `but-what-if-you-change-location-1.png` / `-2.png` | Chrome DevTools, not the app | kept: they show **More tools > Sensors** and the Sensors **Location** dropdown, the clicks the notes ask for; no numbers in them
 - step-2 re-sorts, badges stale | step-2 `/` | move | top row becomes `Legepladsen i Musholmgade`, badge still `3964m`, real distance 1130m; 133 of 133 badges differ from the real distance
-- step-3 badges update | step-3 `/` | move | top row `Legepladsen i Musholmgade` `1130m`; 0 of 133 badges wrong
+- exercise 2, `pure: false` updates the badges | copy of step-2 with only `pure: false,` added to the `@Pipe` decorator | `npx ng build`, then move (the slide's 55.7215, 12.5786) | build OK, no warnings; at Rådhuspladsen top row `Legepladsen i Ørstedsparken ved Nørre Farimagsgade` `553m`, 0 of 133 badges wrong; after the move top row `Legepladsen i Musholmgade` `1130m`, 0 of 133 badges wrong; 0 console errors or warnings
+- exercise 2 bonus, pure pipe with the location as argument | step-3 `/` (`distance.pipe.ts` without `pure: false`, `transform(value: Coordinate, location: Coordinate | undefined)`; sidebar `{{playground.position | distance : location()}}`) | `npx ng build`, then move | build OK, no warnings; at Rådhuspladsen top row `Legepladsen i Ørstedsparken ved Nørre Farimagsgade` `553m`, 0 of 133 badges wrong; after the move top row `Legepladsen i Musholmgade` `1130m`, 0 of 133 badges wrong; 0 console errors or warnings
+- the step diff is the exercise | `diff -r step-2/src step-3/src` | read the output | `pipe/distance.pipe.ts` (no `#location` field, second parameter `location`) and one line in `sidebar/sidebar.component.html` (`| distance : location()`)
 
 ## Alternative implementation
 
-- pure pipe with the location as argument compiles and updates | copy of step-3, `distance.pipe.ts` as on the slide (no `pure: false`, `transform(value: Coordinate, location: Coordinate | undefined)`), sidebar `{{playground.position | distance : location()}}` | `npx ng build`, then move | build OK; at Rådhuspladsen top badge `553m`; after the move `1130m`, 0 of 133 badges wrong
+- pure pipe with the location as argument compiles and updates | step-3 `/` itself: its `distance.pipe.ts` has the slide's tokens and its sidebar has the slide's template line (the exercise 2 bonus line above is the same run) | `npx ng build`, then move | build OK; at Rådhuspladsen top badge `553m`; after the move top row `Legepladsen i Musholmgade` `1130m`, 0 of 133 badges wrong
 
 ## Attribute directives
 
@@ -76,5 +78,6 @@ Same run for step-1, step-4 and step-5 (`/`, Playwright 1.65.2), steps 2 and 3 h
 
 ## Exercise 4: IsInRoleDirective
 
+- every row has an edit button before the exercise | step-4 `/` | count rows with an edit button, no role picked | 133 of 133
 - OnPush sidebar still follows the role | step-5 `/` (sidebar has no `changeDetection`, so OnPush) | count rows with an edit button; click **Admin**; click **Anonymous** | 0 → 133 → 0
 - screenshot `slides/images/sidebar-admin-edit.jpg` | step-5 `/` | **Admin**, clip x 900, y 14, 366x260, JPEG 85 | first three rows with edit buttons

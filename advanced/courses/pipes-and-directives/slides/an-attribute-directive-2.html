@@ -23,6 +23,6 @@ export class ExpandDirective {
   </div>
   <aside class="notes">inject(ElementRef), keep its nativeElement.
 
-The directive gets its host element by injecting ElementRef with inject(), in a field. nativeElement is the DOM element itself, here the input. We only need the element, so the #private field keeps nativeElement and not the ElementRef.
+The directive gets its host element by injecting ElementRef with inject(), in a field. nativeElement is the DOM element itself, here the input. We only need the element, so the #private field keeps nativeElement and not the ElementRef. The type argument is the host's element type: on an input, ElementRef&lt;HTMLInputElement&gt; gives you select(), HTMLElement does not.
 Next: listening to events on the host and setting its properties. Both go in host: {} in the decorator.</aside>
 </section>

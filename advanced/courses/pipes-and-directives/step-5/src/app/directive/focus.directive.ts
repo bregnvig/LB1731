@@ -7,11 +7,11 @@ export class FocusDirective implements OnInit {
 
   loopFocus = input(true);
 
-  #elementRef = inject(ElementRef<HTMLElement>);
+  #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   ngOnInit(): void {
     if (this.loopFocus()) {
-      this.#elementRef.nativeElement.focus();
+      this.#element.focus();
     }
   }
 

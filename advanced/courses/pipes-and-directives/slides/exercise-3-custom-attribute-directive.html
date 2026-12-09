@@ -2,12 +2,13 @@
   <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:947px;height:auto;z-index:10;text-align:left">
     <h2>Exercise 3 - Custom Attribute directive</h2>
   </div>
-  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:939px;height:auto;z-index:11;text-align:left">
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:1136px;height:auto;z-index:11;text-align:left">
     <ul>
-	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">Not happy with the result of the previous exercise? Go to the <span style="color:rgb(255, 140, 0)">labs/pipes-and-directives/exercise-3</span>&nbsp;directory and run <span style="color:rgb(255, 140, 0)">npm install</span>. When complete, start the application using <span style="color:rgb(255, 140, 0)">npm start</span></span></li>
+	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">Not happy with the result of the previous exercise? Go to the <span style="color:rgb(255, 140, 0);white-space:nowrap">labs/pipes-and-directives/exercise-3</span>&nbsp;directory and run <span style="color:rgb(255, 140, 0)">npm install</span>. When complete, start the application using <span style="color:rgb(255, 140, 0)">npm start</span></span></li>
 	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">Create a <span style="color:#FF8C00">SelectAllTextDirective</span>: <span style="color:#FF8C00">npx ng g d directive/selectAllText</span></span></li>
-	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">It selects all text of an input when focused. Listen to <span style="color:#FF8C00">focus</span>&nbsp;in <span style="color:#FF8C00"><code>host: {}</code></span>, and call <span style="color:#FF8C00">select()</span>&nbsp;on the <span style="color:#FF8C00">nativeElement</span>&nbsp;of <span style="color:#FF8C00"><code>inject(ElementRef)</code></span></span></li>
+	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">It selects all text of an input when focused. Listen to <span style="color:#FF8C00">focus</span>&nbsp;in <span style="color:#FF8C00"><code>host: {}</code></span>, and call <span style="color:#FF8C00">select()</span>&nbsp;on the <span style="color:#FF8C00">nativeElement</span>&nbsp;of <span style="color:#FF8C00"><code>inject&lt;ElementRef&lt;HTMLInputElement&gt;&gt;(ElementRef)</code></span></span></li>
 	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em">Apply it on at least the name input in <span style="color:#FF8C00">PlaygroundFieldsComponent</span>, and add it to its <span style="color:#FF8C00">imports</span></span></li>
+	<li style="color:rgb(255, 255, 255)"><span style="font-size:0.9em"><span style="color: rgb(255, 140, 0);">ℹ️</span>&nbsp;The form is a signal form: <code>[formField]</code> binds an input to a field</span></li>
 </ul>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="monokai" data-auto-height style="left:80px;top:542px;width:1120px;height:auto;z-index:12;font-size:130%">
@@ -22,6 +23,6 @@
   <aside class="notes">Step 1 of 2. npx ng g d directive/selectAllText, host: {} listener, select().
 
 Not happy with exercise 2? Go to labs/pipes-and-directives/exercise-3, npm install, npm start.
-The directive listens to focus in host: {} and calls select() on the nativeElement it gets from inject(ElementRef). Put loopSelectAllText on the name input of PlaygroundFieldsComponent and add the directive to its imports.
+The directive listens to focus in host: {} and calls select() on the nativeElement it gets from inject&lt;ElementRef&lt;HTMLInputElement&gt;&gt;(ElementRef). With HTMLElement, select() does not compile (TS2551). Put loopSelectAllText on the name input of PlaygroundFieldsComponent and add the directive to its imports.
 You should see: click an edit button, click in Name: all its text is selected.</aside>
 </section>

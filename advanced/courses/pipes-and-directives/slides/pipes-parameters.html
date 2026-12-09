@@ -9,12 +9,12 @@
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="monokai" style="left:80px;top:432px;width:890px;height:117px;z-index:12;font-size:130%">
     <pre><code class="language-xml">&lt;p&gt;Today is {{ today | date: 'dd-MM-yyyy' }}&lt;/p&gt;
-&lt;!-- Today is 04.01.2022 --&gt;
-&lt;p&gt;Today is {{ today | date: 'dd-MM-yyyy' : 'Europe/Copenhagen' }}&lt;/p&gt;</code></pre>
+&lt;!-- Today is 04-01-2022 --&gt;
+&lt;p&gt;Today is {{ today | date: 'dd-MM-yyyy' : '+0100' }}&lt;/p&gt;</code></pre>
   </div>
   <div class="block" data-type="code" data-name="code-2" data-theme="dark" style="left:80px;top:321px;width:1186px;height:78px;z-index:13">
     <pre style="font-size: 20px; line-height: 24px;"><code class="language-typescript">// From the date pipe
 transform(value: Date, format?: string, timezone?: string, locale?: string): string | null;</code></pre>
   </div>
-  <aside class="notes">Parameters can be constants, as in this example, or they can be bound using data binding</aside>
+  <aside class="notes">Parameters can be constants, as in this example, or they can be bound using data binding. The timezone parameter takes an offset like '+0100'; a name like 'Europe/Copenhagen' is ignored without an error.</aside>
 </section>

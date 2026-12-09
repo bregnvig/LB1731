@@ -12,9 +12,9 @@
   </div>
   <div class="col">
     <div class="demo-surface stage">
-      <h5 class="my-4" *loopIsInRole="'anonymous'; role as r">I have acces to role anonymous. My role is {{r}}</h5>
-      <h5 class="my-4" *loopIsInRole="'user'; role as r">I have acces to role user. My role is {{r}}</h5>
-      <h5 class="my-4" *loopIsInRole="'admin'; role as r; else iWishIWasAdmin">I have acces to role admin. My role is {{r}}</h5>
+      <h5 class="my-4" *loopIsInRole="'anonymous'; role as r">I have access to role anonymous. My role is {{r}}</h5>
+      <h5 class="my-4" *loopIsInRole="'user'; role as r">I have access to role user. My role is {{r}}</h5>
+      <h5 class="my-4" *loopIsInRole="'admin'; role as r; else iWishIWasAdmin">I have access to role admin. My role is {{r}}</h5>
       <ng-template #iWishIWasAdmin>
         <h5 class="denied">I wish I was an admin😭</h5>
       </ng-template>

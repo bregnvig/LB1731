@@ -8,10 +8,10 @@ import { Directive, ElementRef, inject } from '@angular/core';
 })
 export class SelectAllTextDirective {
 
-  #elementRef = inject(ElementRef<HTMLInputElement>);
+  #element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
 
   protected onFocus() {
-    this.#elementRef.nativeElement.select();
+    this.#element.select();
   }
 
 }
