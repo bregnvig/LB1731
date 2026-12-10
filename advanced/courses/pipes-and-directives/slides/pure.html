@@ -3,30 +3,29 @@
     <h2>Pure</h2>
   </div>
   <div class="block" data-type="text" data-name="text-1" style="left:64px;top:216px;width:512px;height:auto;z-index:11;text-align:left">
-    <p>The <span style="color:#FF8C00">transform</span>&nbsp;method is being invoked when the input value <strong>reference</strong>&nbsp;is changed. Just like <span style="color:#FF8C00">OnPush</span>&nbsp;in a component</p>
+    <p>The <span style="color:#FF8C00">transform</span>&nbsp;method is being invoked when the input value <strong>reference</strong>&nbsp;is changed. Just like an <span style="color:#FF8C00">OnPush</span> component, the default since Angular 22</p>
   </div>
   <div class="block" data-type="text" data-name="text-2" style="left:704px;top:108px;width:512px;height:auto;z-index:12;text-align:left">
     <h2>Impure</h2>
   </div>
   <div class="block" data-type="text" data-name="text-3" style="left:704px;top:216px;width:512px;height:auto;z-index:13;text-align:left">
-    <p>The <span style="color:#FF8C00">transform</span>&nbsp;method is being called with every change detection</p>
+    <p>The <span style="color:#FF8C00">transform</span>&nbsp;method is called with every change detection</p>
 
-<p>Consider caching the result, to avoid &nbsp;running expensive operations again and again</p>
+<p>You can cache results to avoid &nbsp;running expensive operations again and again</p>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="dark" style="left:64px;top:576px;width:512px;height:110px;z-index:14">
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" style="left:64px;top:405px;width:512px;height:110px;z-index:14">
     <pre style="font-size: 20px; line-height: 24px;"><code class="language-typescript">@Pipe({
   name: 'myFirst'
 })</code></pre>
   </div>
-  <div class="block" data-type="code" data-name="code-2" data-theme="dark" style="left:704px;top:576px;width:512px;height:110px;z-index:15">
+  <div class="block" data-type="code" data-name="code-2" data-theme="dark" style="left:704px;top:405px;width:512px;height:110px;z-index:15">
     <pre style="font-size: 20px; line-height: 24px;"><code class="language-typescript">@Pipe({
   name: 'myFirstImpure',
   pure: false
 })</code></pre>
   </div>
-  <aside class="notes">Internal changes in an object is not a changed input value.
+  <aside class="notes">Demo: /pipes/my-first-impure. Clear the console, move the mouse over Mouse here🐁.
 
-Show the impure example.
-
-</aside>
+Internal changes in an object is not a changed input value.
+Show the impure example. Demo: /pipes/my-first-impure. Clear the console, then move the mouse over Mouse here🐁: the console fills with Impure pipe and In a method, and no Pure pipe. Type in the field: now Pure logs too. An impure pipe and a method in the template run on every change detection; a pure pipe only when its input changes. Since Angular 22 a component with no changeDetection is OnPush, and ChangeDetectionStrategy.Eager is the old default; an impure pipe runs each time its view is checked.</aside>
 </section>

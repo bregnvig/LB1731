@@ -1,7 +1,16 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+interface Login {
+  email?: string;
+  password?: string;
+  rememberMe?: boolean;
+}
 
 @Component({
   selector: 'loop-json',
+  imports: [FormsModule, JsonPipe],
   template: `
     <article class="row g-4 align-items-start">
       <div class="col-lg-6">
@@ -40,10 +49,10 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       font: 500 .8125rem var(--bs-font-monospace); color: #38e1ff; }
     pre { min-height: 12rem; font-size: 1rem; }
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class JsonComponent {
 
-  login: any = {};
+  protected login: Login = {};
+
 }

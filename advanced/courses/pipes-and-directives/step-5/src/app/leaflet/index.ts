@@ -1,3 +1,3 @@
-export * from './center'
-export * from './marker'
-export * from './leaflet.module';
+export * from './center';
+export * from './leaflet.component';
+export * from './marker';

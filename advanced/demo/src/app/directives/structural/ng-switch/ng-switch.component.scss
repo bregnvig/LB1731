@@ -1,7 +1,7 @@
 @import "src/scss/variables";
 
 // A white tile on the stage; each case's span is created fresh, so it
-// drops in when ngSwitch swaps it.
+// drops in when @switch swaps it.
 
 .stage {
   display: flex;

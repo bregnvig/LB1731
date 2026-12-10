@@ -1,15 +1,17 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ExpandDirective } from '../../../shared/directive/expand.directive';
+import { SelectAllDirective } from '../../../shared/directive/select-all.directive';
 
 @Component({
-    selector: 'loop-select-all',
-    templateUrl: './select-all.component.html',
-    styleUrls: ['./select-all.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'loop-select-all',
+  templateUrl: './select-all.component.html',
+  styleUrl: './select-all.component.scss',
+  imports: [FormsModule, SelectAllDirective, ExpandDirective]
 })
 export class SelectAllComponent {
 
-  text = 'lorem ipsum dolor';
-  hasFocus = false;
+  protected text = signal('lorem ipsum dolor');
+  protected hasFocus = signal(false);
 
 }

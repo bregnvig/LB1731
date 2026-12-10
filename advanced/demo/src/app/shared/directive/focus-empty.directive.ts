@@ -1,20 +1,17 @@
-import { Directive, ElementRef, HostListener } from '@angular/core';
+import { Directive, ElementRef, inject } from '@angular/core';
 
 @Directive({
-    selector: 'form[focusEmpty]',
-    standalone: false
+  selector: 'form[focusEmpty]',
+  host: {
+    '(submit)': 'onFormSubmit()'
+  }
 })
 export class FocusEmptyDirective {
 
-  constructor(private elementRef: ElementRef) {}
+  #form = inject<ElementRef<HTMLFormElement>>(ElementRef).nativeElement;
 
-  @HostListener('submit')
-  onFormSubmit() {
-    const emptyControl = this.elementRef.nativeElement.querySelector('input.ng-invalid:not([value]):not([value=""])');
-
-    if (emptyControl) {
-      emptyControl.focus();
-    }
+  protected onFormSubmit() {
+    this.#form.querySelector<HTMLInputElement>('input.ng-invalid:not([value]):not([value=""])')?.focus();
   }
 
 }

@@ -1,33 +1,40 @@
-import { Injectable } from '@angular/core';
-import { Observable, noop } from 'rxjs';
-import { map, shareReplay } from 'rxjs/operators';
+import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { Coordinate } from '../model';
+
+// Used when the student blocks location (or none is available): Blågårds Plads, Copenhagen
+export const BLAAGAARDS_PLADS: Coordinate = { lat: 55.6866, lng: 12.5586 };
+
+const sameLocation = (a?: Coordinate, b?: Coordinate) => a?.lat === b?.lat && a?.lng === b?.lng;
 
 @Injectable({
   providedIn: 'root'
 })
 export class LocationService {
 
-  readonly location$: Observable<Coordinate>;
+  readonly #location = signal<Coordinate | undefined>(undefined, { equal: sameLocation });
+  readonly location = this.#location.asReadonly();
+  // True when the browser gives no location: the app then shows the location switcher
+  readonly #unavailable = signal(false);
+  readonly unavailable = this.#unavailable.asReadonly();
 
   constructor() {
+    const watchId = window.navigator.geolocation.watchPosition(position => {
+      this.#location.set({
+        lat: position.coords.latitude,
+        lng: position.coords.longitude
+      });
+    }, () => {
+      if (!this.#location()) {
+        console.warn('No geolocation, using Blågårds Plads as location');
+        this.#location.set(BLAAGAARDS_PLADS);
+        this.#unavailable.set(true);
+      }
+    });
+    inject(DestroyRef).onDestroy(() => window.navigator.geolocation.clearWatch(watchId));
+  }
 
-    this.location$ = new Observable<GeolocationPosition>(observer => {
-      const watchId = window.navigator.geolocation.watchPosition(position => {
-        console.log('Looking for geolocation...');
-        observer.next(position);
-        console.log('Got for geolocation...');
-      }, noop);
-      return () => window.navigator.geolocation.clearWatch(watchId);
-    }).pipe(
-      map((position: GeolocationPosition) => {
-        return {
-          lat: position.coords.latitude,
-          lng: position.coords.longitude
-        };
-      }),
-      shareReplay({ bufferSize: 1, refCount: true })
-    );
+  setLocation(location: Coordinate) {
+    this.#location.set(location);
   }
 
   getDistance(p1: Coordinate, p2: Coordinate) {

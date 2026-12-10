@@ -2,19 +2,22 @@
   <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:512px;height:auto;z-index:10;text-align:left">
     <h2>Built-in</h2>
   </div>
-  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:216px;width:512px;height:auto;z-index:11;text-align:left">
-    <p>All structural directives changes the DOM by either inserting or removing elements.</p>
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:216px;width:900px;height:auto;z-index:11;text-align:left">
+    <p>The built-in structural directives were <code>*ngIf</code>, <code>*ngFor</code> and <code>*ngSwitch</code></p>
 
-<pre><span style="color:#FF8C00">*ngIf
-*ngFor
-*ngSwitch</span></pre>
+<p>Today <span style="color:#FF8C00"><code>@if</code></span>, <span style="color:#FF8C00"><code>@for</code></span> and <span style="color:#FF8C00"><code>@switch</code></span> replace them</p>
+
+<p>Migrate old templates:</p>
+
+<p><span style="color:#FF8C00"><code>ng generate @angular/core:control-flow</code></span></p>
   </div>
   <div class="block" data-type="text" data-name="text-2" style="left:340px;top:471px;width:600px;height:auto;z-index:12">
     <p><span style="font-size:1.8em">Let's see the demo🚀</span></p>
   </div>
-  <aside class="notes">ngIf - the three different ways to use it
-ngFor Show the code. trackBy, index, last first count odd and even. Show Angular profiler
-ngSwitch Sometimes easier to read. Show the DOM - easier to to see switch case, compare to if
+  <aside class="notes">Demo: /directives/structural/ng-if, then the @for and @switch tabs. @if/@for/@switch replaced *ngIf/*ngFor/*ngSwitch.
 
-</aside>
+Since Angular 17 the built-in ones are blocks in the template, not directives: @if replaced *ngIf, @for replaced *ngFor, @switch replaced *ngSwitch. No import, no CommonModule. You'll still read the * forms in older code at work; ng generate @angular/core:control-flow migrates a project for you.
+Demo: /directives/structural/ng-if. Click Make it blue: the red box leaves the DOM and the blue one is created. Inspect the stage in DevTools: only one box exists. Point at the grey "Old form" block: the same thing with *ngIf and an else template.
+@for tab: 2500 rows with $index, $count, $odd, $first and $last. Click Toggle on the first row and type in the textarea, then click "Lets simulate new backend call...": the open card and your text stay, because track card.orderNo reuses the row. Switch the toggle to track card, open the first card, type, simulate again: the card closes and the text is gone. New objects, new rows. Track an id, never the object. Optional: record the simulate click in the Angular DevTools profiler for both settings.
+@switch tab: the number changes every second, the first second shows ? from @default. Inspect the tile: only the current span exists. Sometimes easier to read than a chain of @else if.</aside>
 </section>

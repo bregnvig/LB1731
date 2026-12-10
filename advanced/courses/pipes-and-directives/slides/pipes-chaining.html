@@ -8,10 +8,13 @@
 <p style="color:rgb(255, 255, 255);">The output from the first pipe becomes the input value to the next pipe</p>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="monokai" style="left:80px;top:432px;width:890px;height:117px;z-index:12;font-size:130%">
-    <pre><code class="language-xml">&lt;p&gt;{{playground | distance }}&lt;/p&gt;
-&lt;!-- 12344 --&gt;
-&lt;p&gt;{{playground | distance | humanizeDistance }}&lt;/p&gt;
-&lt;!-- Rent a bike --&gt;</code></pre>
+    <pre><code class="language-xml">&lt;p&gt;{{playground.position | distance}}&lt;/p&gt;
+&lt;!-- 553 --&gt;
+&lt;p&gt;{{playground.position | distance | humanizeDistance}}&lt;/p&gt;
+&lt;!-- 553 m --&gt;</code></pre>
   </div>
-  <aside class="notes">The distance pipe and humanizeDistance pipes are pipes we are using in the playground app</aside>
+  <aside class="notes">A position becomes 553, then 553 m.
+
+Both are our own pipes. distance is the one you write in exercise 1: it turns a playground's position into the meters from where you are. humanizeDistance is ready in the app's pipe folder. The output of distance, a number, is the input of humanizeDistance, which adds the unit.
+553 is the nearest playground seen from Rådhuspladsen. Above 2000 meters humanizeDistance says Go get a cab instead.</aside>
 </section>

@@ -1,13 +1,15 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { KeyValuePipe, UpperCasePipe } from '@angular/common';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'loop-key-value',
+  imports: [KeyValuePipe, UpperCasePipe],
   template: `
     <article class="row g-4">
       <section class="col-md-6">
         <h5>My object</h5>
         <dl class="readout mt-3">
-          @for (entry of myObject | keyvalue; track entry) {
+          @for (entry of myObject | keyvalue; track entry.key) {
             <dt>{{entry.key | uppercase}}</dt>
             <dd>{{entry.value}}</dd>
           }
@@ -16,7 +18,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       <section class="col-md-6">
         <h5>My map</h5>
         <dl class="readout mt-3">
-          @for (entry of myMap | keyvalue; track entry) {
+          @for (entry of myMap | keyvalue; track entry.key) {
             <dt>{{entry.key | uppercase}}</dt>
             <dd>{{entry.value}}</dd>
           }
@@ -29,23 +31,21 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
     dt, dd { padding: .625rem 0; }
     dt:not(:first-of-type), dt:not(:first-of-type) + dd { border-top: 1px solid #d3dbe6; }
     dt { font: 600 1rem var(--bs-font-monospace); color: #0b7fc4; }
-  `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  `
 })
 export class KeyValueComponent {
 
-  myObject = {
+  protected myObject = {
     b: 'B is the second',
     a: 'A is the first letter',
   };
 
-  myMap = new Map<string, string>([
-    ['c', 'C is the third'],
-    ['a', 'A is the first letter'],
+  protected myMap = new Map<string, string>([
     ['b', 'B is the second'],
+    ['a', 'A is the first letter'],
   ]);
 
+  // Type `myObject | keyvalue: originalOrder` to keep insertion order
+  protected originalOrder = () => 0;
 
-  originalOrder = () => 0;
 }

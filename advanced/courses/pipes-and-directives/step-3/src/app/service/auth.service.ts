@@ -1,6 +1,4 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Injectable, signal } from '@angular/core';
 
 export type Role = 'anonymous' | 'admin';
 
@@ -9,11 +7,13 @@ export type Role = 'anonymous' | 'admin';
 })
 export class AuthService {
 
-  readonly role$ = new BehaviorSubject<Role>('anonymous');
+  #role = signal<Role>('anonymous');
 
-  isInRole$(role: Role): Observable<boolean> {
-    return this.role$.pipe(
-      map(currentRole => role === 'anonymous' || currentRole === 'admin')
-    );
+  setRole(role: Role) {
+    this.#role.set(role);
+  }
+
+  isInRole(role: Role): boolean {
+    return role === 'anonymous' || this.#role() === 'admin';
   }
 }

@@ -12,5 +12,10 @@
     <img src="images/but-what-if-you-change-location-2.png" alt="">
   </div>
   <div class="block fragment" data-type="line" data-name="arrow-1" data-x1="0" data-y1="0" data-x2="148.05705853418593" data-y2="0" data-color="#ffffff" data-width="8" data-start="none" data-end="arrow" data-fragment-index="0" style="left:595.091px;top:543.561px;width:148.0571px;height:0px;z-index:14"></div>
-  <aside class="notes">We show that it's not really working in solution 155.68658720607631 - The sorting changes but the distance does not!</aside>
+  <aside class="notes">Show it in step-2: change the location in DevTools > Sensors. The list re-sorts, the badges don't.
+
+We show that it's not really working in the solution to exercise 1: the sorting changes but the distance does not!
+Open step-2, then DevTools > Sensors > Location and pick another place. Measured from Rådhuspladsen (55.6761, 12.5683) to Østerbro (55.7215, 12.5786): the list re-sorts, and the top row, Legepladsen i Musholmgade, still says Go get a cab. The real distance is 1130 m. All 133 badges keep their old text.
+No Sensors, or no location shared? Block the location prompt: the app starts at Blågårds Plads and shows a Location switcher top left. Pick Østerbro there: same re-sort, and Legepladsen i Musholmgade still says Go get a cab.
+Ask the room why. The pipe is pure and playground.position didn't change, so Angular never calls transform again.</aside>
 </section>

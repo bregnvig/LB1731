@@ -25,7 +25,7 @@ courses/<course>/slides/images/       screenshots for that course
 courses/<course>/step-N/              lab N; step-(N+1) = solution N
 demo/src/app/<topic>/                 live demo
 demo/README.md                        presenter walkthrough (not in demo.zip)
-slides/deck.json                      intro + course order
+courses/deck.json                     intro + course order
 slides/README.md                      HTML/animation contract (source of truth)
 courses/README.md                     module blurb and exercise list
 ```

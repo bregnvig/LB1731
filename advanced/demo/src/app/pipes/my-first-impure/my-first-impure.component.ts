@@ -1,21 +1,24 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MyFirstPipe } from '../my-first/my-first.pipe';
+import { MyFirstImpurePipe } from './my-first-impure.pipe';
 
 @Component({
-    selector: 'loop-my-first-impure',
-    templateUrl: './my-first-impure.component.html',
-    styleUrls: ['./my-first-impure.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'loop-my-first-impure',
+  templateUrl: './my-first-impure.component.html',
+  styleUrl: './my-first-impure.component.scss',
+  imports: [FormsModule, MyFirstPipe, MyFirstImpurePipe]
 })
 export class MyFirstImpureComponent {
 
-  myFirst = 'pipe';
+  protected myFirst = signal('pipe');
 
-  usingAMethod(value: string) {
+  protected usingAMethod(value: string) {
     console.log('In a method');
     return `Using method ${value}`;
   }
 
-  noop() {
+  // An event bound in the template is enough to run change detection
+  protected noop() {
   }
 }

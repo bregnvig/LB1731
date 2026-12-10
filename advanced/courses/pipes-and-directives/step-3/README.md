@@ -1,24 +1,18 @@
-# Rxjs
+# Pipes & Directives, step 3
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.0.1.
+Start of exercise 3: the distance badges follow your location, but the inputs in the edit dialog do not select their text when they get focus.
 
-## Development server
+## Run it
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+```bash
+npm install
+npm start
+```
 
-## Code scaffolding
+Open `http://localhost:4200/` and allow location access. The edit button on a playground opens the edit dialog.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+No location from the browser? The app uses Blågårds Plads and shows a **Location** switcher top left to pick another place.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+`npx ng build` builds to `dist/pipes-and-directives`.

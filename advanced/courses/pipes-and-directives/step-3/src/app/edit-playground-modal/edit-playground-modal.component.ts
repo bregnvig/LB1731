@@ -1,50 +1,42 @@
-import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { AbstractControl, FormControl, ValidationErrors, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { form, required, validate } from '@angular/forms/signals';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Observable } from 'rxjs';
-import { first, map } from 'rxjs/operators';
 import { Playground } from '../model';
-import { PlaygroundService } from '../service';
-import { EditPlaygroundControlComponent } from '../edit-playground-control/edit-playground-control.component';
+import { PlaygroundFieldsComponent, PlaygroundForm } from '../playground-fields/playground-fields.component';
 
 @Component({
-    selector: 'loop-edit-playground-modal',
-    templateUrl: './edit-playground-modal.component.html',
-    styleUrls: ['./edit-playground-modal.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [EditPlaygroundControlComponent, ReactiveFormsModule]
+  selector: 'loop-edit-playground-modal',
+  templateUrl: './edit-playground-modal.component.html',
+  imports: [PlaygroundFieldsComponent],
 })
-export class EditPlaygroundModalComponent implements OnInit {
+export class EditPlaygroundModalComponent {
 
-  modal = inject(NgbActiveModal);
-  #service = inject(PlaygroundService);
-
-  static open(modal: NgbModal, playground: Playground): Promise<Playground> {
+  static open(modal: NgbModal, playground: Playground): Promise<PlaygroundForm> {
     const ref = modal.open(EditPlaygroundModalComponent);
-    (ref.componentInstance as EditPlaygroundModalComponent).initialize(playground);
+    (ref.componentInstance as EditPlaygroundModalComponent).#initialize(playground);
     return ref.result;
   }
 
-  #validateUniqueName = (control: AbstractControl): Observable<null | ValidationErrors> => this.#service.playgrounds$.pipe(
-    first(),
-    map(playgrounds => playgrounds.some(p => p.name === control.value?.name && p.id !== this.playground.id)),
-    map(nonUnique => nonUnique ? { nonUnique } : null),
-  );
+  protected modal = inject(NgbActiveModal);
+  protected title = signal('');
 
-  editControl = new FormControl<Playground | null>(null, { asyncValidators: this.#validateUniqueName });
-  playground!: Playground;
+  #model = signal<PlaygroundForm>({ name: '', description: '', addressDescription: '' });
+  protected form = form(this.#model, p => {
+    required(p.name);
+    validate(p, ({ value }) => value().description
+      || value().addressDescription
+      ? undefined
+      : { kind: 'requiredOr' });
+  });
 
-  ngOnInit(): void {
-    this.editControl.reset(this.playground);
-    this.editControl.valueChanges.subscribe(_ => console.log(_));
+  #initialize({ name, description, addressDescription }: Playground) {
+    this.title.set(name);
+    // copenhagen.json has null descriptions, and a text input wants ''
+    this.#model.set({ name, description: description ?? '', addressDescription: addressDescription ?? '' });
   }
 
-  initialize(playground: Playground) {
-    this.playground = playground;
-  }
-
-  save() {
-    this.modal.close({ ...this.playground, ...this.editControl.value });
+  protected save() {
+    this.modal.close(this.#model());
   }
 
 }

@@ -1,7 +1,5 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
-import { map, shareReplay } from 'rxjs/operators';
+import { httpResource } from '@angular/common/http';
+import { Injectable, computed, signal } from '@angular/core';
 import { Playground } from '../model';
 
 @Injectable({
@@ -9,25 +7,13 @@ import { Playground } from '../model';
 })
 export class PlaygroundService {
 
-  #http = inject(HttpClient);
-  #altered$ = new BehaviorSubject<Playground[]>([]);
+  #loaded = httpResource<Playground[]>(() => 'assets/copenhagen.json', { defaultValue: [] });
+  #altered = signal<Playground[]>([]);
 
-  playgrounds$: Observable<Playground[]> = combineLatest([
-    this.#http.get<Playground[]>('assets/copenhagen.json'),
-    this.#altered$,
-  ]).pipe(
-    map(([playgrounds, altered]) => playgrounds.map(p => altered.find(({ id }) => id === p.id) ?? p)),
-    shareReplay(1),
-  );
+  readonly playgrounds = computed(() =>
+    this.#loaded.value().map(p => this.#altered().find(({ id }) => id === p.id) ?? p));
 
   update(playground: Playground) {
-    console.log('Saving', playground);
-    this.#altered$.next([...this.#altered$.value.filter(p => p.id !== playground.id), playground]);
-  }
-
-  getById(id: string): Observable<Playground | undefined> {
-    return this.playgrounds$.pipe(
-      map(playgrounds => playgrounds.find(playground => playground.id === id))
-    );
+    this.#altered.update(altered => [...altered.filter(p => p.id !== playground.id), playground]);
   }
 }

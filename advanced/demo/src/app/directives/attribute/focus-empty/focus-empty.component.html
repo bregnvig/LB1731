@@ -27,9 +27,9 @@
         </div>
         <dl class="readout">
           <dt>submitted</dt>
-          <dd>{{ submitted }}</dd>
+          <dd>{{ submitted() }}</dd>
         </dl>
-        @if (submitted) {
+        @if (submitted()) {
           <ngb-alert class="col" type="success">Submitted! 🥳</ngb-alert>
         }
       </div>
@@ -62,16 +62,20 @@
       </code>
       <code>
         <pre class="fs-5">
-&#64;Directive(&#123; selector: '<strong>form[focusEmpty]</strong>' &#125;)
+&#64;Directive(&#123;
+  selector: '<strong>form[focusEmpty]</strong>',
+  host: &#123;
+    <strong>'(submit)': 'onFormSubmit()'</strong>
+  &#125;
+&#125;)
 export class FocusEmptyDirective &#123;
 
-  constructor(<strong>elementRef: ElementRef</strong>) &#123;&#125;
+  <strong>#form = inject&lt;ElementRef&lt;HTMLFormElement&gt;&gt;(ElementRef).nativeElement;</strong>
 
-  <strong>&#64;HostListener('submit')</strong>
-  onFormSubmit() &#123;
-    <span [class.fw-bold]="submitted">const emptyControl = this.elementRef.nativeElement.querySelector('input.ng-invalid:not([value]):not([value=""])');
-    emptyControl && emptyControl.focus();</span>
+  protected onFormSubmit() &#123;
+    <span [class.fw-bold]="submitted()">this.#form.querySelector&lt;HTMLInputElement&gt;('input.ng-invalid:not([value]):not([value=""])')?.focus();</span>
   &#125;
+
 &#125;
         </pre>
       </code>

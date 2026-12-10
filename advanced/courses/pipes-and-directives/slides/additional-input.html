@@ -7,21 +7,23 @@
 
 <p>Let's create an <span style="color:#FF8C00">else</span>&nbsp;option</p>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="dark" style="left:64px;top:276px;width:816px;height:143px;z-index:12">
-    <pre style="font-size: 20px; line-height: 24px;"><code class="language-typescript" data-line-numbers="">@Input()
-set loopIsInRoleElse(value: TemplateRef&lt;any&gt;) {
-  this.elseTemplate = value;
-  this.updateView();
-}
-</code></pre>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" style="left:64px;top:276px;width:1152px;height:172px;z-index:12">
+    <pre style="font-size: 20px; line-height: 24px;"><code class="language-typescript" data-line-numbers="">loopIsInRoleElse = input&lt;TemplateRef&lt;IsInRoleContext&gt;&gt;();
+// …
+#shownTemplate = computed(() =&gt; this.#userService.isInRole(this.loopIsInRole())
+  ? this.#template
+  : this.loopIsInRoleElse());</code></pre>
   </div>
-  <div class="block" data-type="code" data-name="code-2" data-theme="dark" style="left:63.25px;top:471px;width:1153.5px;height:133px;z-index:13;filter:drop-shadow(rgba(0, 0, 0, 0.5) 0px 0px 5px)">
-    <pre style="font-size: 22px; line-height: 26px; tab-size: 4;"><code class="language-xml" data-line-numbers="2,3">&lt;div class="col-4"&gt;
-  &lt;span *loopIsInRole="'anonymous'; else notAnonymous"&gt;I'm anonymous&lt;/span&gt;
-  &lt;ng-template #notAnonymous&gt;I'm someone&lt;/ng-template&gt;
-&lt;/div&gt;</code></pre>
+  <div class="block" data-type="code" data-name="code-2" data-theme="dark" style="left:63.25px;top:471px;width:1153.5px;height:176px;z-index:13;filter:drop-shadow(rgba(0, 0, 0, 0.5) 0px 0px 5px)">
+    <pre style="font-size: 22px; line-height: 26px; tab-size: 4;"><code class="language-xml" data-line-numbers="1,4">&lt;h5 class="my-4" *loopIsInRole="'admin'; role as r; else iWishIWasAdmin"&gt;
+  I have access to role admin. My role is {{r}}
+&lt;/h5&gt;
+&lt;ng-template #iWishIWasAdmin&gt;
+  &lt;h5 class="denied"&gt;I wish I was an admin😭&lt;/h5&gt;
+&lt;/ng-template&gt;</code></pre>
   </div>
-  <aside class="notes">The input property must be prefixed with the selector name
+  <aside class="notes">Demo: /directives/structural/is-in-role. else iWishIWasAdmin sets the input loopIsInRoleElse.
 
-Show the example</aside>
+This is the demo's directive, so it reads #userService where the app's reads #auth. The input property must be prefixed with the selector name: in the * microsyntax, else iWishIWasAdmin becomes the input loopIsInRoleElse, a TemplateRef. The computed picks the directive's own template or the else template, and the effect renders whichever it picked. role as r is the next slide.
+Demo: /directives/structural/is-in-role. Signed in as Anonymous: the anonymous line and the else template "I wish I was an admin😭". Click Admin: all three role lines, the else template is gone.</aside>
 </section>

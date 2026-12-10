@@ -1,57 +1,37 @@
-import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { AbstractSubscribeUnsubscribeDirective } from 'src/app/rxjs/rxjs-utils';
+import { computed, Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { Role, UserService } from './user.service';
 
+interface IsInRoleContext {
+  role: Role;
+}
+
 @Directive({
-  selector: '[loopIsInRole]',
-  standalone: false
+  selector: '[loopIsInRole]'
 })
-export class IsInRoleDirective extends AbstractSubscribeUnsubscribeDirective {
+export class IsInRoleDirective {
 
-  user: any;
+  loopIsInRole = input.required<Role>();
+  loopIsInRoleElse = input<TemplateRef<IsInRoleContext>>();
 
-  private hasView: 'thenCondition' | 'elseCondition' | undefined;
-  private role: Role = 'anonymous';
-  private elseTemplate: TemplateRef<any> | undefined;
+  #template = inject<TemplateRef<IsInRoleContext>>(TemplateRef);
+  #container = inject(ViewContainerRef);
+  #userService = inject(UserService);
 
-  constructor(
-    private template: TemplateRef<any>,
-    private viewContainer: ViewContainerRef,
-    private userService: UserService
-  ) {
-    super();
-    this.userService.role$.pipe(this.takeUntilDestroyed()).subscribe(() => this.updateView());
-  }
+  #shownTemplate = computed(() => this.#userService.isInRole(this.loopIsInRole()) ? this.#template : this.loopIsInRoleElse());
 
-  @Input()
-  set loopIsInRoleElse(value: TemplateRef<any>) {
-    this.elseTemplate = value;
-    this.updateView();
-  }
-
-  @Input()
-  set loopIsInRole(value: Role) {
-    this.role = value;
-    this.updateView();
-  }
-
-  private updateView() {
-
-    const showThenCondition = this.userService.isInRole(this.role);
-    const userService = this.userService;
-    if (showThenCondition && this.hasView !== 'thenCondition') {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(this.template, { get role() { return userService.role; } });
-      this.hasView = 'thenCondition';
-    } else if (!showThenCondition) {
-      if (this.elseTemplate && this.hasView !== 'elseCondition') {
-        this.viewContainer.clear();
-        this.viewContainer.createEmbeddedView(this.elseTemplate, { get role() { return userService.role; } });
-        this.hasView = 'elseCondition';
-      } else if (!this.elseTemplate && this.hasView !== undefined) {
-        this.viewContainer.clear();
-        this.hasView = undefined;
+  constructor() {
+    effect(() => {
+      const template = this.#shownTemplate();
+      const role = this.#userService.role();
+      this.#container.clear();
+      if (template) {
+        this.#container.createEmbeddedView(template, { role });
       }
-    }
+    });
   }
+
+  static ngTemplateContextGuard(_directive: IsInRoleDirective, context: unknown): context is IsInRoleContext {
+    return true;
+  }
+
 }

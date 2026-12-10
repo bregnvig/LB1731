@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'loop-directives',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav class="nav nav-tabs" aria-label="Directives">
       @for (group of groups; track group.path) {
@@ -65,7 +64,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   `
 })
 export class DirectivesComponent {
-  groups = [
+
+  protected groups = [
     {
       label: 'Attribute',
       path: 'attribute',
@@ -80,12 +80,12 @@ export class DirectivesComponent {
       label: 'Structural',
       path: 'structural',
       tabs: [
-        { path: 'ng-if', label: 'ngIf' },
-        { path: 'ng-for', label: 'ngFor' },
-        { path: 'ng-switch', label: 'ngSwitch' },
+        { path: 'ng-if', label: '@if' },
+        { path: 'ng-for', label: '@for' },
+        { path: 'ng-switch', label: '@switch' },
         { path: 'is-in-role', label: 'isInRole' },
-        // { path: 'performance', label: 'Performance' }, (its route is commented out in structural.module.ts)
       ]
     }
   ];
+
 }

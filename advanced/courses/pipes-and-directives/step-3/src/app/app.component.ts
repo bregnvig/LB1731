@@ -1,61 +1,49 @@
-import { AsyncPipe } from '@angular/common';
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Component, computed, inject, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { combineLatest, noop, Observable, Subject } from 'rxjs';
-import { distinctUntilChanged, map, startWith } from 'rxjs/operators';
+import { noop } from 'rxjs';
 import { EditPlaygroundModalComponent } from './edit-playground-modal/edit-playground-modal.component';
 import { FooterComponent } from './footer/footer.component';
-import { Center, LeafletModule, Marker } from './leaflet';
-import { Coordinate, Playground } from './model';
+import { Center, LeafletComponent, Marker } from './leaflet';
+import { LocationSwitcherComponent } from './location-switcher/location-switcher.component';
+import { Playground } from './model';
 import { AuthService, LocationService, PlaygroundService, Role } from './service';
 import { SidebarComponent } from './sidebar/sidebar.component';
-import { withLength } from './utils/rxjs-utils';
+
+const DENMARK: Center = { lat: 56.360029, lng: 10.746635 };
 
 @Component({
   selector: 'loop-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [SidebarComponent, FooterComponent, ReactiveFormsModule, AsyncPipe, LeafletModule]
+  styleUrl: './app.component.scss',
+  imports: [SidebarComponent, FooterComponent, LeafletComponent, LocationSwitcherComponent]
 })
 export class AppComponent {
 
   #service = inject(PlaygroundService);
   #locationService = inject(LocationService);
-  #authService = inject(AuthService);
   #modal = inject(NgbModal);
+  #auth = inject(AuthService);
 
-  playgrounds$: Observable<Playground[]> | undefined;
-  playground$ = new Subject<Playground>();
-  location$: Observable<Coordinate> = this.#locationService.location$;
-  center: Center = { lat: 56.360029, lng: 10.746635 };
-  markers$: Observable<Marker[]> | undefined;
-  roleControl = new FormControl<Role>('anonymous', { nonNullable: true });
+  protected playground = signal<Playground | undefined>(undefined);
+  protected center = computed<Center>(() => {
+    const location = this.#locationService.location();
+    return location ? { ...location, zoom: 12 } : DENMARK;
+  });
+  protected markers = computed<Marker[]>(() => [this.#locationService.location(), this.playground()?.position]);
+  protected playgrounds = computed(() => {
+    const location = this.#locationService.location();
+    return location
+      ? [...this.#service.playgrounds()].sort((a, b) =>
+        this.#locationService.getDistance(a.position, location) - this.#locationService.getDistance(b.position, location))
+      : [];
+  });
 
-  ngOnInit() {
-    this.#locationService.location$.subscribe(location => this.center = { ...location, zoom: 12 });
-    this.markers$ = combineLatest([
-      this.#locationService.location$,
-      this.playground$.pipe(map(p => p.position), startWith(undefined)),
-    ]);
-
-    const getDistance = this.#locationService.getDistance;
-    const compareLocations = (a: Coordinate, b: Coordinate) => a?.lat === b?.lat && a?.lng === b?.lng;
-    this.playgrounds$ = combineLatest([
-      this.#service.playgrounds$.pipe(withLength()),
-      this.#locationService.location$.pipe(distinctUntilChanged(compareLocations)),
-    ]).pipe(
-      map(([playgrounds, location]) =>
-        playgrounds
-          .sort((a: Playground, b: Playground) => getDistance(a.position, location) - getDistance(b.position, location))
-      )
-    );
-    this.roleControl.valueChanges.subscribe(value => this.#authService.role$.next(value));
+  protected setRole(role: Role) {
+    this.#auth.setRole(role);
   }
 
-  edit(playground: Playground) {
-    EditPlaygroundModalComponent.open(this.#modal, playground).then(playground => this.#service.update(playground), noop);
+  protected edit(playground: Playground) {
+    EditPlaygroundModalComponent.open(this.#modal, playground).then(p => this.#service.update({ ...playground, ...p }), noop);
   }
 
 }

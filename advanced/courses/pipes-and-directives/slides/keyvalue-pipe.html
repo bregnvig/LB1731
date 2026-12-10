@@ -7,13 +7,13 @@
 
 <p>Keys are sorted alphabetically by default</p>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="dark" style="left:80px;top:319px;width:503px;height:226px;z-index:12">
-    <pre style="font-size: 20px; line-height: 24px; tab-size: 4;"><code class="language-typescript">  myObject = {
-    a: 'A is the first letter',
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" style="left:80px;top:319px;width:580px;height:226px;z-index:12">
+    <pre style="font-size: 20px; line-height: 24px; tab-size: 4;"><code class="language-typescript">  protected myObject = {
     b: 'B is the second',
+    a: 'A is the first letter',
   };
 
-  myMap = new Map&lt;string, string&gt;([
+  protected myMap = new Map&lt;string, string&gt;([
     ['b', 'B is the second'],
     ['a', 'A is the first letter'],
   ]);</code></pre>
@@ -21,7 +21,8 @@
   <div class="block" data-type="image" data-name="image-1" data-keep-ratio style="left:671.106px;top:319px;width:453.553px;height:226px;z-index:13">
     <img src="images/keyvalue-pipe-1.png" alt="">
   </div>
-  <aside class="notes">Also using the uppercase pipe!
-Look at examples
-Keys are sorted alphabetically</aside>
+  <aside class="notes">Demo: /pipes/keyvalue. Keys come out sorted: A before B.
+
+Also using the uppercase pipe! Keys are sorted alphabetically.
+Demo: /pipes/keyvalue. Point at My object: the code declares b before a, the page shows A first. Point at My map: declared b, a, shown A, B. Pass a compare function to keyvalue when the order you declared matters.</aside>
 </section>

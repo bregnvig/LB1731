@@ -4,12 +4,18 @@
   </div>
   <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:939px;height:auto;z-index:11;text-align:left">
     <ul>
-	<li style="color:#ffffff">Change directory to <span style="color:#ff8c00">labs/pipes-and-directives/exercise-1</span>&nbsp;and run <span style="color:#ff8c00">npm i</span>&nbsp;</li>
-	<li style="color:#ffffff">When complete, start the application using <span style="color:#ff8c00">npm start</span>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Change directory to <span style="color:#ff8c00">labs/pipes-and-directives/exercise-1</span>&nbsp;and run <span style="color:#ff8c00;white-space:nowrap">npm install</span>&nbsp;</span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">When complete, start the application using <span style="color:#ff8c00">npm start</span></span>
 </li>
 </ul>
   </div>
   <div class="block" data-type="image" data-name="image-1" data-keep-ratio style="left:206.422px;top:318.01px;width:867.156px;height:371.981px;z-index:12">
-    <img src="images/exercise-1-getting-started-1.png" alt="">
+    <img src="images/app-step-1.jpg" alt="">
   </div>
+  <aside class="notes">Step 1 of 4. labs/pipes-and-directives/exercise-1, npm install, npm start. Allow location.
+
+Time for exercise 1. Go to labs/pipes-and-directives/exercise-1, npm install, npm start.
+The browser asks for your location: allow it. Blocked it, or your browser has none? The app falls back to Blågårds Plads in Copenhagen and logs "No geolocation, using Blågårds Plads as location" in the console, so the list still shows. It also shows a Location switcher top left, to pick another place.
+You should see the map and 133 playgrounds in the sidebar, each with a badge that says [object Object]: the template prints playground.position as it is. Your job is a DistancePipe. The purpose of the DistancePipe will be to show how far your current location is from a specific playground.
+Take the next three slides as your checklist: create the pipe, use it in the sidebar, chain a second pipe after it.</aside>
 </section>

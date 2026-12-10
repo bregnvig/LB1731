@@ -6,13 +6,13 @@
           <div class="form-group row">
             <div class="col">
               <label class="form-label">Some text</label>
-              <input selectAll required loopExpand class="form-control" type="text" [(ngModel)]="text" (focus)="hasFocus = true" (blur)="hasFocus = false">
+              <input selectAll required loopExpand class="form-control" type="text" [(ngModel)]="text" (focus)="hasFocus.set(true)" (blur)="hasFocus.set(false)">
             </div>
           </div>
         </div>
         <dl class="readout">
           <dt>hasFocus</dt>
-          <dd>{{ hasFocus }}</dd>
+          <dd>{{ hasFocus() }}</dd>
         </dl>
       </div>
     </div>
@@ -22,21 +22,25 @@
 &lt;div class="form-group row"&gt;
   &lt;div class="col"&gt;
     &lt;label class="form-label"&gt;Some text&lt;/label&gt;
-    &lt;input <strong>selectAll</strong> class="form-control" type="text" <strong>required</strong> [(ngModel)]="text"&gt;
+    &lt;input <strong>selectAll</strong> <strong>loopExpand</strong> class="form-control" type="text" <strong>required</strong> [(ngModel)]="text"&gt;
   &lt;/div&gt;
 &lt;/div&gt;
         </pre>
       </code>
       <code>
       <pre class="fs-5">
-&#64;Directive(&#123; selector: '[<strong>selectAll</strong>]' &#125;)
+&#64;Directive(&#123;
+  selector: '[<strong>selectAll</strong>]',
+  host: &#123;
+    <span [class.fw-bold]="hasFocus()">'(focus)': 'onFocus()'</span>
+  &#125;
+&#125;)
 export class SelectAllDirective &#123;
 
-  constructor(<strong>private elementRef: ElementRef</strong>) &#123; &#125;
+  <strong>#input = inject&lt;ElementRef&lt;HTMLInputElement&gt;&gt;(ElementRef).nativeElement;</strong>
 
-  <span [class.fw-bold]="hasFocus">&#64;HostListener('focus')</span>
-  onFocus(value: string) &#123;
-    <span [class.fw-bold]="hasFocus">this.elementRef.nativeElement.select();</span>
+  protected onFocus() &#123;
+    <span [class.fw-bold]="hasFocus()">this.#input.select();</span>
   &#125;
 
 &#125;

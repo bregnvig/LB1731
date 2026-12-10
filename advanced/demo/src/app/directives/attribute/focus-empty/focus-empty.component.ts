@@ -1,28 +1,26 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
+import { FocusEmptyDirective } from '../../../shared/directive/focus-empty.directive';
 
 @Component({
-    selector: 'loop-focus-empty',
-    templateUrl: './focus-empty.component.html',
-    styleUrls: ['./focus-empty.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'loop-focus-empty',
+  templateUrl: './focus-empty.component.html',
+  styleUrl: './focus-empty.component.scss',
+  imports: [ReactiveFormsModule, NgbAlert, FocusEmptyDirective]
 })
 export class FocusEmptyComponent {
 
-  fg = this.fb.group({
+  protected fg = inject(FormBuilder).group({
     first: ['', Validators.required],
     last: ['', Validators.required],
-    age: [],
+    age: [null as number | null],
   });
-  submitted = false;
+  protected submitted = signal(false);
 
-  constructor(private fb: FormBuilder) {
-  }
-
-  submit() {
-    this.submitted = this.fg.valid;
-    setTimeout(() => this.submitted = false, 1000);
+  protected submit() {
+    this.submitted.set(this.fg.valid);
+    setTimeout(() => this.submitted.set(false), 1000);
     this.fg.markAllAsTouched();
   }
 

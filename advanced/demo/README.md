@@ -326,6 +326,218 @@ The lookup is a local file because the public zip API (`api.dataforsyningen.dk/p
 
 ---
 
+## Pipes
+
+Source: `src/app/pipes`
+Base URL: `http://localhost:4201/pipes`
+
+The route shell is `PipesComponent` (`pipes/pipes.component.ts`), a tab bar and a `<router-outlet>`. Open the console before you start: the async, my first and impure pages log to it.
+
+Order to demo: **JSON → KeyValue → My first → My first impure → Async**, the order of the slides. My first impure goes with the "Pure" slide after exercise 1, and Async right after it: the async pipe is the built-in impure pipe.
+
+### 1. JSON — `/pipes/json`
+
+**Files:** `json/json.component.ts`
+
+**What it shows:** `{{ login | json }}` prints the object the form fills in, as you type.
+
+**Demo flow:**
+1. The panel on the right shows `{}`.
+2. Type an email — `"email"` appears in the JSON.
+3. Tick **Remember me** — `"rememberMe": true` appears.
+
+**Talking point:** the `json` pipe is a debugging tool. Drop it in a template when you want to see what an object holds right now.
+
+### 2. KeyValue — `/pipes/keyvalue`
+
+**Files:** `key-value/key-value.component.ts`
+
+**What it shows:** `keyvalue` turns an object and a `Map` into entries `@for` can loop over, chained with `uppercase`.
+
+**Demo flow:**
+1. Point at **My object**: the code declares `b` before `a`, the page shows A first.
+2. Point at **My map**: declared `b, a`, shown `A, B`.
+3. Optional: in `key-value.component.ts` change the first loop to `myObject | keyvalue: originalOrder` — B comes first again.
+
+**Talking point:** `keyvalue` sorts by key. Pass a compare function when the order you declared matters.
+
+### 3. My first pipe — `/pipes/my-first`
+
+**Files:** `my-first/my-first.pipe.ts`, `my-first/my-first.component.ts`
+
+**What it shows:** the pipe from the "My first pipe" slide, running on an input.
+
+**Demo flow:**
+1. Type in the field — the right side reads `My first <your text>`.
+2. The console logs `Pure <your text>` once per change.
+3. Click another tab — the console logs `Pure pipe destroyed`.
+
+**Talking point:** a pipe is a class with a `transform` method. Angular calls it again only when its input changes.
+
+### 4. Pure vs impure — `/pipes/my-first-impure`
+
+**Files:** `my-first-impure/my-first-impure.pipe.ts`, `my-first-impure/my-first-impure.component.html`
+
+**What it shows:** a pure pipe, an impure pipe and a method call side by side, while something unrelated runs change detection.
+
+**Demo flow:**
+1. Clear the console.
+2. Move the mouse over **Mouse here🐁** — the console fills with `Impure pipe` and `In a method`. No `Pure pipe`.
+3. Type in the field — now `Pure …` logs too, once per keystroke.
+
+**Talking point:** an impure pipe and a template method run on every change detection. A pure pipe runs only when its input changes.
+
+### 5. Async — `/pipes/async`
+
+**Files:** `async-pipe/async-pipe.component.ts`
+
+**What it shows:** the same `date$` shown twice: once with `| async`, once with a manual `subscribe` into a signal.
+
+**Demo flow:**
+1. Both clocks tick every second.
+2. Open the console — each second logs twice. Two subscribers, two timers.
+3. Show the constructor: the manual subscribe needs `takeUntilDestroyed()` and a signal to hold the value. The async pipe needs neither.
+4. Click **KeyValue** — the logging stops. Both subscriptions ended with the component.
+5. Optional: uncomment `shareReplay` in `date$`, add it to the `rxjs/operators` import and reload — one log per second.
+
+**Talking point:** the async pipe subscribes, unsubscribes and marks the component for check. Every manual subscribe is cleanup you have to remember.
+
+### Summary slide order
+
+| Path | Concept | Key takeaway |
+| --- | --- | --- |
+| `/json` | `json` pipe | See an object in the template |
+| `/keyvalue` | `keyvalue` pipe, chaining | Sorted by key unless you pass a compare function |
+| `/my-first` | A custom pure pipe | `transform` runs when the input changes |
+| `/my-first-impure` | Pure vs impure vs method | Impure and methods run on every check |
+| `/async` | `async` pipe vs manual `subscribe` | No cleanup to remember |
+
+---
+
+## Directives
+
+Source: `src/app/directives`
+Base URL: `http://localhost:4201/directives`
+
+The route shell is `DirectivesComponent` (`directives/directives.component.ts`), one tab bar with an **Attribute** and a **Structural** group. Routes are in `directives.routes.ts`. The attribute directives themselves live in `src/app/shared/directive/`.
+
+Order to demo: **Built-in → Built-in [class.] → Select all** with the attribute directive slides, **@if → @for → @switch** on the "Built-in" structural slide, **isInRole** on "Additional input" and "Variables are also possible".
+
+### 1. ngClass and ngStyle — `/directives/attribute/built-in`
+
+**Files:** `attribute/builtin-attribute/builtin-attribute.component.html`, `builtin-attribute.component.ts`
+
+**What it shows:** a traffic light switched by `[ngClass]` (string and object form) and `[ngStyle]`, with the template next to it.
+
+**Demo flow:**
+1. Wait five seconds — the light moves on, and the line in the code that is now true turns black.
+2. Point at the two `ngClass` forms and the `ngStyle` line.
+
+**Talking point:** `ngClass` and `ngStyle` take an expression and set classes and styles for you.
+
+### 2. [class.] and [style.] — `/directives/attribute/built-in-class-dot`
+
+**Files:** `attribute/builtin-attribute/builtin-attribute-class-dot.component.html`
+
+**What it shows:** the same traffic light with `[class.active]` and `[style.opacity]`.
+
+**Demo flow:**
+1. Click **Built-in** and **Built-in [class.]** back and forth — same light, shorter template.
+
+**Talking point:** for one class or one style, the binding is shorter than the directive and needs no import.
+
+### 3. Select all and loopExpand — `/directives/attribute/select-all`
+
+**Files:** `shared/directive/select-all.directive.ts`, `shared/directive/expand.directive.ts`, `attribute/select-all/select-all.component.html`
+
+**What it shows:** an input with two attribute directives: `selectAll` selects the text on focus, `loopExpand` widens the field while it has focus.
+
+**Demo flow:**
+1. Click in **Some text** — all text is selected, the field grows, `hasFocus` reads `true` and the host listener line on the right turns bold.
+2. Click outside — the field shrinks back.
+3. Point at the directive code: `host: {}` for the listener, `inject(ElementRef)` for the element.
+
+**Talking point:** this is exercise 3. A `host` listener and the element are all an attribute directive needs.
+
+### 4. Focus empty (optional, no slide) — `/directives/attribute/focus-empty`
+
+**Files:** `shared/directive/focus-empty.directive.ts`, `attribute/focus-empty/focus-empty.component.html`
+
+**What it shows:** a directive on a `<form>` that focuses the first empty required field on submit.
+
+**Demo flow:**
+1. Type a first name, click **Submit** — the cursor jumps to **Last name**.
+2. Fill in the last name, click **Submit** — the alert shows for a second.
+
+**Talking point:** the selector `form[focusEmpty]` limits a directive to one kind of element.
+
+### 5. @if — `/directives/structural/ng-if`
+
+**Files:** `structural/ng-if/ng-if.component.html`
+
+**What it shows:** `@if` / `@else` adding and removing an element, and the old `*ngIf` form below it.
+
+**Demo flow:**
+1. Click **Make it blue** — the red box leaves the DOM, the blue one is created. The branch that renders is lit in the code.
+2. Inspect the stage in DevTools — only one box exists.
+3. Point at the grey **Old form** block: the same thing with `*ngIf` and an `<ng-template>`.
+
+**Talking point:** `@if` replaced `*ngIf`. You will still read `*ngIf` in older code, and `ng generate @angular/core:control-flow` migrates it.
+
+### 6. @for — `/directives/structural/ng-for`
+
+**Files:** `structural/ng-for/ng-for.component.html`, `ng-for/collapse-state/collapse-state.component.ts`
+
+**What it shows:** 2500 rows with `$index`, `$count`, `$odd`, `$first`, `$last`, and what `track` does to component state.
+
+**Demo flow:**
+1. Click **Toggle** on the first row and type in the textarea.
+2. Click **Lets simulate new backend call...** — the timestamps change, the open card and your text stay. `track card.orderNo` reuses the row.
+3. Switch the toggle to **track card**, open a card, type, simulate again — the card closes and the text is gone. New objects, new rows.
+4. Optional: record the simulate click in the Angular DevTools profiler for both settings.
+
+**Talking point:** `track` decides which rows Angular keeps. Track an id, never the object.
+
+### 7. @switch — `/directives/structural/ng-switch`
+
+**Files:** `structural/ng-switch/ng-switch.component.html`
+
+**What it shows:** `@switch` picking one `@case` every second, the matching line bold in the code.
+
+**Demo flow:**
+1. Watch the number change every second; the first second shows `?` from `@default`.
+2. Inspect the tile in DevTools — only the current `<span>` exists.
+
+**Talking point:** reach for `@switch` when one value picks one of several blocks. It reads better than a chain of `@else if`.
+
+### 8. Custom structural directive — `/directives/structural/is-in-role`
+
+**Files:** `structural/is-in-role.directive.ts`, `structural/user.service.ts`, `structural/is-in-role/is-in-role.component.html`
+
+**What it shows:** `*loopIsInRole` with `else` and `role as r`, driven by the role on the left.
+
+**Demo flow:**
+1. Signed in as **Anonymous**: only the anonymous line, and the else template "I wish I was an admin😭".
+2. Click **User** — the user line appears, and "My role is user" updates in the anonymous line.
+3. Click **Admin** — all three lines, the else template is gone.
+4. Show `is-in-role.directive.ts`: two inputs named after the selector, a `computed` picks the template, an `effect` creates the view.
+
+**Talking point:** `*` is sugar for an `<ng-template>` plus inputs prefixed with the selector name. That is how `else` and `role as r` reach your directive.
+
+### Summary slide order
+
+| Path | Concept | Key takeaway |
+| --- | --- | --- |
+| `/attribute/built-in` | `ngClass`, `ngStyle` | Classes and styles from an expression |
+| `/attribute/built-in-class-dot` | `[class.]`, `[style.]` | One class, one binding |
+| `/attribute/select-all` | Custom attribute directives | `host` listener plus the element |
+| `/structural/ng-if` | `@if` vs `*ngIf` | `@if` replaced `*ngIf` |
+| `/structural/ng-for` | `@for`, `track` | Track an id, keep the row's state |
+| `/structural/ng-switch` | `@switch` | One value, one block |
+| `/structural/is-in-role` | Custom structural directive | `*` microsyntax: inputs and a context |
+
+---
+
 ## TODO — other demo areas
 
 The rest of `src/app` will be added in follow-up sections.

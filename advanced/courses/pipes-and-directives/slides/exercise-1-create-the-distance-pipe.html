@@ -1,0 +1,23 @@
+<section>
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:947px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 1 - Create the Distance pipe</h2>
+  </div>
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:939px;height:auto;z-index:12;text-align:left">
+    <ul>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Create the pipe using the Angular CLI: <span style="color:#ff8c00">npx ng g p pipe/distance</span></span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Export it from <span style="color:#ff8c00">pipe/index.ts</span>, the CLI doesn't:<br><span style="color:#ff8c00"><code>export * from './distance.pipe';</code></span></span></li>
+	<li style=""><span style="color: rgb(255, 255, 255); font-size: 0.9em;">Implement the pipe:</span>
+	<ul style="">
+		<li style="color: rgb(255, 255, 255);"><span style="font-size:0.9em">Inject <span style="color:#ff8c00">LocationService</span> and read its <span style="color:#ff8c00"><code>location</code></span> signal in <span style="color:#ff8c00">transform</span></span></li>
+		<li style=""><span style="color: rgb(255, 140, 0); font-size: 0.9em;">transform</span><span style="font-size: 0.9em;"> takes a </span><span style="color: rgb(255, 140, 0); font-size: 0.9em;">Coordinate</span><span style="font-size: 0.9em;"> and uses </span><span style="color: rgb(255, 140, 0); font-size: 0.9em;">getDistance</span><span style="font-size: 0.9em;">&nbsp;from </span><span style="font-size: 25.2px; color: rgb(255, 140, 0);">LocationService</span><span style="font-size: 0.9em;">&nbsp;to calculate the distance to your location</span></li>
+		<li style="color: rgb(255, 255, 255);"><span style="font-size:0.9em">Return type <span style="color:#ff8c00"><code>number | 'Unknown location'</code></span></span></li>
+	</ul>
+	</li>
+</ul>
+  </div>
+  <aside class="notes">Step 2 of 4. CLI, export from the barrel, read the location signal, return the meters as a number.
+
+npx ng g p pipe/distance creates pipe/distance.pipe.ts. The CLI doesn't touch pipe/index.ts, so add export * from './distance.pipe'; yourself; the sidebar imports from '../pipe'. There is no spec file: angular.json turns spec files off, tests are their own course.
+In the pipe, inject LocationService and read its location signal in transform. No location yet: return 'Unknown location'. Otherwise return what getDistance(location, value) gives: the meters, as a number. No unit, no text.
+Nothing changes in the browser yet: the badges still say [object Object] until the sidebar uses the pipe. That is the next slide.</aside>
+</section>

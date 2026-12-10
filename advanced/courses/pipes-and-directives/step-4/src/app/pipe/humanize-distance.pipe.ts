@@ -1,15 +1,15 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'humanizeDistance',
-    standalone: true
+  name: 'humanizeDistance'
 })
 export class HumanizeDistancePipe implements PipeTransform {
 
-  transform(value: string | number): string {
-    if (typeof value !== 'number') {
+  transform(value: number | 'Unknown location'): string {
+    if (value === 'Unknown location') {
       return value;
     }
-    return `${value} m`;
+    return value > 2000 ? 'Go get a cab' : `${value} m`;
   }
+
 }

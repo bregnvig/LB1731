@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-    selector: 'loop-collapse-state',
-    templateUrl: './collapse-state.component.html',
-    styleUrls: ['./collapse-state.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'loop-collapse-state',
+  templateUrl: './collapse-state.component.html',
+  styleUrl: './collapse-state.component.scss',
+  imports: [NgbCollapse]
 })
 export class CollapseStateComponent {
 
-  @Input() index: number | undefined;
+  index = input.required<number>();
 
 }

@@ -3,8 +3,13 @@
     <h2>Using the directive</h2>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:32px;top:272px;width:1216px;height:auto;z-index:11;filter:drop-shadow(rgba(0, 0, 0, 0.5) 0px 0px 5px)">
-    <pre style="font-size: 22px; line-height: 26px; tab-size: 4;"><code class="language-xml" data-line-numbers="2">&lt;div class="col-4"&gt;
-  &lt;span *loopIsInRole="'anonymous'" [class.some-class]="isAnonymous"&gt;I'm anonymous&lt;/span&gt;
+    <pre style="font-size: 22px; line-height: 26px; tab-size: 4;"><code class="language-xml" data-line-numbers="2">&lt;!-- sidebar.component.html --&gt;
+&lt;div class="d-none d-sm-block" *loopIsInRole="'admin'"&gt;
+  &lt;!-- … the edit button --&gt;
 &lt;/div&gt;</code></pre>
   </div>
+  <aside class="notes">*loopIsInRole="'admin'" on the div around the edit button.
+
+In the sidebar, the div around the edit button gets *loopIsInRole="'admin'": only an admin sees it. The value is an expression, so the role is a string in quotes inside the quotes. Add IsInRoleDirective to the sidebar's imports, like a pipe.
+Next slide: what the * turns into.</aside>
 </section>

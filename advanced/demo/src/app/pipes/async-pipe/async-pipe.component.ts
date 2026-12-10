@@ -1,10 +1,12 @@
-import { formatDate } from '@angular/common';
-import { Component, inject, LOCALE_ID, ChangeDetectionStrategy } from '@angular/core';
+import { AsyncPipe, DatePipe, formatDate } from '@angular/common';
+import { Component, inject, LOCALE_ID, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timer } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'loop-async-pipe',
+  imports: [AsyncPipe, DatePipe],
   template: `
     <div class="demo-surface">
       @if (date$ | async; as now) {
@@ -13,7 +15,7 @@ import { map, tap } from 'rxjs/operators';
           {{now | date: 'HH:mm:ss'}}
         </p>
       }
-      @if (date) {
+      @if (date(); as date) {
         <p>
           <small>date (subscribe)</small>
           {{date | date: 'HH:mm:ss'}}
@@ -26,22 +28,21 @@ import { map, tap } from 'rxjs/operators';
     p { display: grid; gap: .25rem; margin: 0; padding: 1.5rem; border-radius: 1rem; background: rgba(255, 255, 255, .14);
       font: 600 3rem var(--bs-font-monospace); font-variant-numeric: tabular-nums; }
     small { font-size: .8125rem; font-weight: 500; opacity: .8; }
-  `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  `
 })
 export class AsyncPipeComponent {
 
   #localeId = inject(LOCALE_ID);
-  date$ = timer(0, 1000).pipe(
+
+  protected date$ = timer(0, 1000).pipe(
     map(() => new Date()),
     tap(_ => console.log(formatDate(_, 'HH:mm:ss', this.#localeId))),
     // shareReplay({ bufferSize: 1, refCount: true })
   );
-  date: Date | undefined;
+  protected date = signal<Date | undefined>(undefined);
 
   constructor() {
-    this.date$.subscribe(date => this.date = date);
+    this.date$.pipe(takeUntilDestroyed()).subscribe(date => this.date.set(date));
   }
 
 }

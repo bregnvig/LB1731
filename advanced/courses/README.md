@@ -167,14 +167,14 @@ Creating custom pipes and directives - one module, two subjects.
 - **Pipes:** purpose (data transformation in templates), parameters, chaining
 - Built-in pipes: LOCALE_ID dependent (CurrencyPipe, DatePipe, DecimalPipe, PercentPipe), JsonPipe, KeyValuePipe, AsyncPipe
 - Building custom pipes: @Pipe decorator, PipeTransform interface, standalone
-- Pure vs. impure pipes (pure: false)
+- Pure vs. impure pipes (pure: false), and a pure pipe that takes the changing value as an argument
 - **Attribute directives:** adding behavior to existing elements
 - **Structural directives:** conditionally adding/removing DOM elements
 
 **Exercises:**
-1. **Create a DistancePipe** (p321-323) - Build a pipe that shows distance from current location to each playground
-2. **Make the DistancePipe impure** (p326) - Set `pure: false` so the pipe updates when location changes
-3. **Create a SelectAllTextDirective** (p340) - Build an attribute directive that selects all text in an input on focus
+1. **Create a DistancePipe** (p321-323) - Build a pipe that returns the meters from the current location to each playground, then chain the ready-made `humanizeDistance` pipe after it (`553 m`, `Go get a cab`)
+2. **Impure, then pure again** (p326) - See the badges go stale when the location changes; set `pure: false` and count the `transform` calls for one click; make the pipe pure again by passing the location as a second argument, and count again
+3. **Create a SelectAllTextDirective** (p340) - Build an attribute directive that selects all text in an input on focus; bonus: a FocusDirective that focuses an empty description
 4. **Create an IsInRoleDirective** (p353) - Build a structural directive that shows/hides the edit button based on user role
 
 ---

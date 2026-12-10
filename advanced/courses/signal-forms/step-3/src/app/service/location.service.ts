@@ -21,8 +21,10 @@ export class LocationService {
         lng: position.coords.longitude
       });
     }, () => {
-      console.warn('No geolocation, using Blågårds Plads as location');
-      this.#location.set(FALLBACK);
+      if (!this.#location()) {
+        console.warn('No geolocation, using Blågårds Plads as location');
+        this.#location.set(FALLBACK);
+      }
     });
     inject(DestroyRef).onDestroy(() => window.navigator.geolocation.clearWatch(watchId));
   }

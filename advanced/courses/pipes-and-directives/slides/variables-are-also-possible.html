@@ -9,23 +9,19 @@
     <p><span style="font-size:1.6em">😲</span></p>
   </div>
   <div class="block" data-type="code" data-name="code-1" data-theme="dark" style="left:64px;top:324px;width:861px;height:108px;z-index:13">
-    <pre style="font-size: 22px; line-height: 26px;"><code class="language-typescript" data-line-numbers="">this.viewContainer.createEmbeddedView(this.template, { 
-  get role() { return authService.role; } 
-});</code></pre>
+    <pre style="font-size: 22px; line-height: 26px;"><code class="language-typescript" data-line-numbers="">const role = this.#userService.role();
+// …
+this.#container.createEmbeddedView(template, { role });</code></pre>
   </div>
   <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:64px;top:475px;width:1084px;height:auto;z-index:14">
-    <pre style="font-size: 22px; line-height: 26px;"><code class="language-xml" data-line-numbers="">&lt;div class="col-4"&gt;
-  &lt;p class="m-2" *loopIsInRole="'anonymous'; role as r; else iWishIWasAdmin"&gt;
-    I have acces to role anonymous. My role is {{r}}
-  &lt;/p&gt;
-&lt;/div&gt;  
-&lt;ng-template #iWishIWasAdmin&gt;I wish I was an admin😭&lt;/ng-template&gt;
-</code></pre>
+    <pre style="font-size: 22px; line-height: 26px;"><code class="language-xml" data-line-numbers="">&lt;h5 class="my-4" *loopIsInRole="'anonymous'; role as r"&gt;
+  I have access to role anonymous. My role is {{r}}
+&lt;/h5&gt;</code></pre>
   </div>
-  <aside class="notes">Maybe the shock emoji is more me being surprised, than it is surprising.
-There is the specielt $implicit variable. Being used by ngFor as an example (The let xx of xxs)
+  <aside class="notes">Demo: /directives/structural/is-in-role. Click User: "My role is user" in the anonymous line.
 
-Show else
-
-There are no types in the ng-template</aside>
+Maybe the shock emoji is more me being surprised, than it is surprising.
+The second argument of createEmbeddedView is the context. role as r picks the role key out of it. There is the special $implicit key too: that's what a bare let x binds to, as in the old *ngFor="let x of xs".
+The context is typed: the directive has a static ngTemplateContextGuard that tells the compiler the context is an IsInRoleContext, so r is a Role in the template.
+Demo: /directives/structural/is-in-role. Signed in as Anonymous: "My role is anonymous". Click User: the same line now says "My role is user", and the user line appears. The effect reads the role, so a new role renders the view again with the new context.</aside>
 </section>

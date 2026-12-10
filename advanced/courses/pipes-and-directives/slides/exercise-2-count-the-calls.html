@@ -1,0 +1,28 @@
+<section>
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:947px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 2 - Count the calls</h2>
+  </div>
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:1136px;height:auto;z-index:11;text-align:left">
+    <ul>
+	<li style="color:#ffffff"><span style="font-size:0.9em">It works. What does it cost? Log every call, in the first line of <span style="color:#ff8c00">transform</span>:</span></li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="monokai" data-auto-height style="left:80px;top:290px;width:1120px;height:auto;z-index:12;font-size:130%">
+    <pre><code class="language-typescript">// distance.pipe.ts
+transform(value: Coordinate): number | 'Unknown location' {
+  console.log('DistancePipe');
+  // …
+}</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="text-2" style="left:64px;top:490px;width:1136px;height:auto;z-index:13;text-align:left">
+    <ul>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Clear the console, then click <strong>one</strong> playground in the list.</span></li>
+	<li style=""><span style="color: rgb(255, 255, 255); font-size: 0.9em;">The console shows one <span style="color:#ff8c00">DistancePipe</span> line with a repeat count next to it: how many times <span style="color:#ff8c00">transform</span> ran.&nbsp;</span><span style="font-size: 25.2px;">🤯</span></li>
+</ul>
+  </div>
+  <aside class="notes">Step 3 of 4. console.log in transform, clear the console, click one playground: 133.
+
+They add console.log('DistancePipe') as the first line of transform, clear the console and click one playground in the list. The console groups the identical lines into one DistancePipe line with a repeat count next to it. Many separate lines instead? Then Group similar messages in console is off: Console settings (the gear) &gt; Group similar messages in console.
+Measured: 133. One call per row, for a click that changed no distance. Every click on a playground gives 133 more. A click on Anonymous or Admin gives 0: the sidebar is OnPush and that click does not touch it.
+Don't give the number away, they write their own down and bring it back.</aside>
+</section>

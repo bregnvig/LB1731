@@ -1,14 +1,15 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MyFirstPipe } from './my-first.pipe';
 
 @Component({
   selector: 'loop-my-first',
+  imports: [FormsModule, MyFirstPipe],
   templateUrl: './my-first.component.html',
-  styleUrl: './my-first.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  styleUrl: './my-first.component.scss'
 })
 export class MyFirstComponent {
 
-  myInput = 'pipe';
+  protected myInput = signal('pipe');
 
 }

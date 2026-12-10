@@ -1,30 +1,25 @@
-import { Directive, inject, Input, OnDestroy, TemplateRef, ViewContainerRef } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { computed, Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { AuthService, Role } from '../service';
 
 @Directive({
   selector: '[loopIsInRole]',
-  standalone: true
 })
-export class IsInRoleDirective implements OnDestroy {
+export class IsInRoleDirective {
+
+  loopIsInRole = input.required<Role>();
 
   #container = inject(ViewContainerRef);
+  #template = inject(TemplateRef<unknown>);
   #auth = inject(AuthService);
-  #template = inject(TemplateRef<any>);
-  #subscription: Subscription | undefined;
+  #show = computed(() => this.#auth.isInRole(this.loopIsInRole()));
 
-  @Input() set loopIsInRole(value: Role | undefined) {
-    this.#subscription?.unsubscribe();
-    this.#subscription = this.#auth.isInRole$(value ?? 'anonymous').subscribe(isInRole => {
-      if (isInRole && !this.#container.length) {
+  constructor() {
+    effect(() => {
+      if (this.#show()) {
         this.#container.createEmbeddedView(this.#template);
-      } else if (!isInRole && this.#container.length) {
+      } else {
         this.#container.clear();
       }
     });
-  }
-
-  ngOnDestroy(): void {
-    this.#subscription?.unsubscribe();
   }
 }

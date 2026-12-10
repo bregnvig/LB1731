@@ -9,6 +9,8 @@ A lift makes every beat followable without the instructor filling gaps, and send
 
 Read [references/house.md](references/house.md) before editing files. Sample three sibling courses; those samples are the style contract. Where this skill and a sibling disagree, this skill wins.
 
+Read [references/code.md](references/code.md) before touching lab, solution, demo or snippet code. Sibling courses lifted before it may not follow it; code.md wins.
+
 ## Checklist
 
 Copy and track:
@@ -20,7 +22,7 @@ Copy and track:
 - [ ] User said to apply, or they already asked for the lift
 - [ ] Every warning reproduced, every number measured (measured log written)
 - [ ] Slides lifted
-- [ ] Labs/solutions lifted
+- [ ] Labs/solutions lifted, code conventions applied (references/code.md)
 - [ ] Demos lifted and cued from notes
 - [ ] Stitched (slide ↔ lab ↔ demo ↔ measured log)
 - [ ] Verified in player, lab, and demo
@@ -138,6 +140,8 @@ HTML contract: `slides/README.md`. Do not invent a new slide format.
 
 ## 4. Lift labs
 
+Lab, solution and demo code follows [references/code.md](references/code.md), except what the course teaches the old way on purpose. Name that exception in the diagnosis.
+
 `step-N` is exercise N. `step-(N+1)` is the solution and the start of exercise N+1 (`cli/stage-course.sh`). The diff between those two folders **is** the exercise: what the exercise slides ask, plus the bonus if the slides have one, and nothing else.
 
 A bonus is allowed when its exercise slide labels it **Bonus**, exercise N+1 works without it, and its code is in the solution step.
@@ -146,7 +150,7 @@ The solution does exactly what the slides asked. Keep the playground-finder app.
 
 **Seeded problems:** each lab seeds the problem its technique fixes. Before writing the slide, run step-N and see the problem with the tool the slide names (profiler, build output, heap snapshot, console). Then run step-(N+1) and see it gone. Both numbers go in the measured log.
 
-**Specs in labs:** test names quote literal values, e.g. ``it(`shows 'Ingen beskrivelse' when …`)``. Each test has `// Arrange`, `// Act`, `// Assert` comments. Slide snippets keep both.
+**Specs in labs:** test names quote literal values, e.g. ``it(`shows 'No description' when …`)``. Each test has `// Arrange`, `// Act`, `// Assert` comments. Slide snippets keep both.
 
 After a step change, run `adv verify` for that course from the main checkout. In a worktree, build the step with `npx ng build` instead: `adv verify` runs `npm install`, which replaces the worktree's `node_modules` symlink. Run `adv test-zips --bless` only when asked to ship zips.
 
@@ -219,6 +223,11 @@ Bigger changes run as chunks. Each chunk agent owns its own files, never another
 | "This is clearer as a table" | Rows are read, not heard. One line per item, revealed by click. |
 | "The demo is self-explanatory" | Cue it from the slide or it will not be shown. |
 | "Small demo tweak" | Grep the notes and demo/README.md for what they promise the room. |
+| "The slide shows constructor injection, so the lab keeps it" | Change the slide. Code follows references/code.md; the snippet follows the code. |
+| "I'll drop `Eager` while I'm at it" | Without it the component is OnPush. Convert its state to signals first, then drop it, then click through. |
+| "`subscribe` in the constructor is fine here" | Signal, `toSignal`, or `takeUntilDestroyed()`. Unless RxJS is the topic, and then the diagnosis says so. |
+| "The sibling course does it this way" | Lifted before references/code.md existed. code.md wins. |
+| "I'll tidy the formatting in the solution" | Apply it to every step, or the step diff stops being the exercise. |
 | "I'll commit so it's safe" | The user commits. Summarize and wait. |
 
 **Violating the letter of the house style is violating the spirit of the lift.**
