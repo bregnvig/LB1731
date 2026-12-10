@@ -22,10 +22,10 @@ Re-run: each step is a scratch copy with the `node_modules` symlink, built with 
 ## Exercise 1: DistancePipe
 
 - screenshot `slides/images/app-step-1.jpg` (getting started) | step-1 `/` | wait for the list and the map tiles, clip x 0, y 0, 1280x549, JPEG 85 | 133 rows, every badge reads `[object Object]` (step-1 prints `{{playground.position}}` until the pipe exists), Anonymous/Admin radios top left
-- exercise-1 2/2 CLI command | copy of step-1 | `npx ng g p pipe/distance` | as above, no `.spec.ts`; the CLI does not touch `pipe/index.ts`
+- exercise-1 "Create the Distance pipe" CLI command | copy of step-1 | `npx ng g p pipe/distance` | as above, no `.spec.ts`; the CLI does not touch `pipe/index.ts`
 - NG8004 without the import | copy of step-2 with `DistancePipe,` removed from the sidebar's `imports` | `npx ng build` | `NG8004: No pipe found with name 'distance'.`
 - 133 rows | step-2 `/` | count `aside .list-group-item-action` | 133
-- 2/2 bare numbers, screenshot `slides/images/sidebar-distance-numbers.jpg` | copy of step-2 with `| humanizeDistance` and its import removed (the state after slide 2/2) | clip x 700, y 14, 566x200, JPEG 85 | first rows `553`, `711`; third row `729`
+- "Use the Distance pipe" bare numbers, screenshot `slides/images/sidebar-distance-numbers.jpg` | copy of step-2 with `| humanizeDistance` and its import removed (the state after slide "Use the Distance pipe") | clip x 700, y 14, 566x200, JPEG 85 | first rows `553`, `711`; third row `729`
 - chain step, screenshot `slides/images/sidebar-distance-badges.jpg` | step-2 `/` | clip x 700, y 14, 566x200, JPEG 85 | first rows `553 m`, `711 m`; third row `729 m`; 103 of 133 badges `Go get a cab`
 - NG8004 without the HumanizeDistancePipe import | copy of step-2 with `HumanizeDistancePipe,` removed from the sidebar's `imports` | `npx ng build` | `NG8004: No pipe found with name 'humanizeDistance'.`
 - every badge `Go get a cab` far away | step-2 `/` | geolocation Aarhus (56.1572, 10.2107) | 133 of 133 badges `Go get a cab`

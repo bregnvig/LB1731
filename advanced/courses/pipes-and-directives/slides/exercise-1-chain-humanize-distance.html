@@ -2,13 +2,13 @@
   <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:947px;height:auto;z-index:10;text-align:left">
     <h2>Exercise 1 - Chain humanizeDistance</h2>
   </div>
-  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:939px;height:auto;z-index:11;text-align:left">
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:1150px;height:auto;z-index:11;text-align:left">
     <ul>
-	<li style="color:#ffffff"><span style="font-size:0.9em">The badge shows a bare number. <span style="color:#ff8c00">HumanizeDistancePipe</span> is ready in the <span style="color:#ff8c00">pipe</span> folder: it adds the unit.</span></li>
-	<li style="color:#ffffff"><span style="font-size:0.9em">Chain it after <span style="color:#ff8c00">distance</span>, and add <span style="color:#ff8c00">HumanizeDistancePipe</span> to the <span style="color:#ff8c00">imports</span> of <span style="color:#ff8c00">SidebarComponent</span></span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">The badge only shows a number.</span></li>
+	<li style=""><span style="font-size: 0.9em;">Chain&nbsp;</span><span style="color: rgb(255, 140, 0); font-size: 25.2px;">humanizeDistance</span><span style="font-size: 25.2px;"> </span><span style="font-size: 0.9em;">after </span><span style="color: rgb(255, 140, 0); font-size: 0.9em;">distance</span></li>
 </ul>
   </div>
-  <div class="block" data-type="code" data-name="code-1" data-theme="monokai" data-auto-height style="left:80px;top:370px;width:1120px;height:auto;z-index:12;font-size:130%">
+  <div class="block" data-type="code" data-name="code-1" data-theme="monokai" data-auto-height style="left:80px;top:320px;width:1120px;height:auto;z-index:12;font-size:130%">
     <pre><code class="language-xml">&lt;!-- sidebar.component.html --&gt;
 {{playground.position | distance | humanizeDistance}}</code></pre>
   </div>
@@ -22,7 +22,7 @@
   </div>
   <aside class="notes">Step 4 of 4. Chain humanizeDistance after distance, import HumanizeDistancePipe.
 
-A badge that says 553 doesn't say 553 what. HumanizeDistancePipe is ready-made in pipe/humanize-distance.pipe.ts and exported from '../pipe': a number becomes 553 m, above 2000 it becomes Go get a cab, and 'Unknown location' passes through. The output of distance is the input of humanizeDistance. That is why DistancePipe returns the number and not a text.
+A badge that says 553 doesn't say 553 what. HumanizeDistancePipe adds the unit. It is ready-made in pipe/humanize-distance.pipe.ts and exported from '../pipe': a number becomes 553 m, above 2000 it becomes Go get a cab, and 'Unknown location' passes through. The output of distance is the input of humanizeDistance. That is why DistancePipe returns the number and not a text.
 Add HumanizeDistancePipe to the imports of SidebarComponent. Forget it and the build fails with NG8004: No pipe found with name 'humanizeDistance'.
 You should see: 553 m on the top row when you're at Rådhuspladsen, and Go get a cab on the playgrounds more than 2000 meters away, 103 of the 133 from there. If you are more than 2000 meters from all of them, every badge says Go get a cab.
 They come back to the room after this.</aside>
