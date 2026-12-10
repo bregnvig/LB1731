@@ -16,5 +16,6 @@
 
 We show that it's not really working in the solution to exercise 1: the sorting changes but the distance does not!
 Open step-2, then DevTools > Sensors > Location and pick another place. Measured from Rådhuspladsen (55.6761, 12.5683) to Østerbro (55.7215, 12.5786): the list re-sorts, and the top row, Legepladsen i Musholmgade, still says Go get a cab. The real distance is 1130 m. All 133 badges keep their old text.
+No Sensors, or no location shared? Block the location prompt: the app starts at Blågårds Plads and shows a Location switcher top left. Pick Østerbro there: same re-sort, and Legepladsen i Musholmgade still says Go get a cab.
 Ask the room why. The pipe is pure and playground.position didn't change, so Angular never calls transform again.</aside>
 </section>

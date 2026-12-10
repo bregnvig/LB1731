@@ -4,6 +4,7 @@ import { noop } from 'rxjs';
 import { EditPlaygroundModalComponent } from './edit-playground-modal/edit-playground-modal.component';
 import { FooterComponent } from './footer/footer.component';
 import { Center, LeafletComponent, Marker } from './leaflet';
+import { LocationSwitcherComponent } from './location-switcher/location-switcher.component';
 import { Playground } from './model';
 import { AuthService, LocationService, PlaygroundService, Role } from './service';
 import { SidebarComponent } from './sidebar/sidebar.component';
@@ -14,7 +15,7 @@ const DENMARK: Center = { lat: 56.360029, lng: 10.746635 };
   selector: 'loop-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  imports: [SidebarComponent, FooterComponent, LeafletComponent]
+  imports: [SidebarComponent, FooterComponent, LeafletComponent, LocationSwitcherComponent]
 })
 export class AppComponent {
 

@@ -17,12 +17,13 @@
   <div class="block" data-type="text" data-name="text-2" style="left:64px;top:520px;width:1136px;height:auto;z-index:13;text-align:left">
     <ul>
 	<li style="color:#ffffff"><span style="font-size:0.9em">You should see the top row, Legepladsen i Musholmgade, with <span style="color:#ff8c00">1130 m</span>.</span></li>
-	<li style="color:#ffffff"><span style="font-size:0.9em">In <strong>Sensors</strong>, change the <strong>Location</strong> to something else and back to <strong>Other…</strong> with <span style="color:#ff8c00">55.7215</span>, <span style="color:#ff8c00">12.5786</span>: the badges follow each time.</span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">In <strong>Sensors</strong> or the switcher, change the <strong>Location</strong> to something else and back to <strong>Other…</strong> with <span style="color:#ff8c00">55.7215</span>, <span style="color:#ff8c00">12.5786</span>: the badges follow each time.</span></li>
 </ul>
   </div>
   <aside class="notes">Step 2 of 4. pure: false in the @Pipe decorator: the top row reads 1130 m.
 
 It's one line: pure: false in the @Pipe decorator of DistancePipe. Now Angular calls transform every time it checks the sidebar, so the pipe reads the location signal again.
 Measured with the move from Rådhuspladsen to 55.7215, 12.5786: the top row, Legepladsen i Musholmgade, goes from Go get a cab to 1130 m, the next two read 1176 m and 1355 m, and none of the 133 badges is stale. Moving back gives 553 m on the top row again.
+With the switcher: the reload after the save puts them back at Blågårds Plads, so they pick Østerbro again. That gives the same 1130 m, and back at Blågårds Plads the top row is Legepladsen i Wesselsgade with 97 m.
 There is no bug to hunt: if the badge says 1130 m and follows the location, this step is done.</aside>
 </section>
