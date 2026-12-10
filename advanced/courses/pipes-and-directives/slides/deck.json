@@ -47,6 +47,9 @@
       "file": "exercise-1-create-a-distance-pipe-2-2.html"
     },
     {
+      "file": "exercise-1-chain-humanize-distance.html"
+    },
+    {
       "file": "but-what-if-you-change-location.html"
     },
     {
@@ -56,16 +59,22 @@
       "file": "async-pipe.html"
     },
     {
-      "file": "exercise-2-impure-distance-pipe.html"
+      "file": "exercise-2-see-it-stale.html"
     },
     {
-      "file": "exercise-2-bonus-pure-distance-pipe.html"
+      "file": "exercise-2-pure-false.html"
     },
     {
-      "file": "before-moving-on.html"
+      "file": "exercise-2-count-the-calls.html"
     },
     {
-      "file": "alternative-implementation.html"
+      "file": "exercise-2-pure-again.html"
+    },
+    {
+      "file": "what-we-measured.html"
+    },
+    {
+      "file": "pass-it-as-an-argument.html"
     },
     {
       "file": "directives.html"

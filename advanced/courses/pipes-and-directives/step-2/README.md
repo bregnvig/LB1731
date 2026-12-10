@@ -1,6 +1,6 @@
 # Pipes & Directives, step 2
 
-Start of exercise 2: the sidebar shows the distance to each playground, but when your location changes the list re-sorts and the distance badges keep their old numbers.
+Start of exercise 2: the sidebar shows the distance to each playground, but when your location changes the list re-sorts and the distance badges keep their old text.
 
 ## Run it
 

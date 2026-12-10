@@ -1,0 +1,36 @@
+<section>
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:669px;height:auto;z-index:10;text-align:left">
+    <h2>Pass it as an argument</h2>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="dark" data-auto-height style="left:64px;top:170px;width:964px;height:auto;z-index:11">
+    <pre style="font-size: 19px; line-height: 23px; tab-size: 4;"><code class="language-typescript" data-line-numbers="">// distance.pipe.ts
+// …
+@Pipe({
+  name: 'distance',
+})
+export class DistancePipe implements PipeTransform {
+
+  #locationService = inject(LocationService);
+
+  transform(value: Coordinate, location: Coordinate | undefined):
+    number | 'Unknown location' {
+    return location
+      ? this.#locationService.getDistance(location, value)
+      : 'Unknown location';
+  }
+
+}</code></pre>
+  </div>
+  <div class="block" data-type="code" data-name="code-2" data-theme="dark" data-auto-height style="left:64px;top:592px;width:964px;height:auto;z-index:12">
+    <pre style="font-size: 19px; line-height: 23px; tab-size: 4;"><code class="language-xml">&lt;!-- sidebar.component.html --&gt;
+{{playground.position | distance : location() | humanizeDistance}}</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:668px;width:1100px;height:auto;z-index:13;text-align:left">
+    <p><span style="color:#FF8C00"><code>pure: false</code></span> is for input you can't pass in, like <code>AsyncPipe</code></p>
+  </div>
+  <aside class="notes">Pure: the location is an argument. pure: false is for input that can't be one, like AsyncPipe.
+
+This is what you ended with, and what exercise 3 starts from. The pipe no longer reads the location itself: the sidebar passes location() in, the signal it already has. A new location is a new argument, so transform runs; a click that changes neither argument costs nothing. It's reusable too: the distance between any two coordinates, not only from where I am.
+So when is pure: false right? When the input cannot be passed in as an argument. AsyncPipe is the one you already use: the next value arrives inside the pipe, from the Observable it subscribed to, and no argument changes when it does.
+Ask the room: which impure pipe, or method call in a template, in your own app could take its changing value as an argument instead?</aside>
+</section>

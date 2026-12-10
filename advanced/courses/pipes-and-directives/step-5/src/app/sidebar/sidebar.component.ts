@@ -2,7 +2,7 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { IsInRoleDirective } from '../directive/is-in-role.directive';
 import { Playground } from '../model';
-import { DefaultDescriptionPipe, DistancePipe } from '../pipe';
+import { DefaultDescriptionPipe, DistancePipe, HumanizeDistancePipe } from '../pipe';
 import { LocationService } from '../service';
 
 @Component({
@@ -13,6 +13,7 @@ import { LocationService } from '../service';
     FaIconComponent,
     DefaultDescriptionPipe,
     DistancePipe,
+    HumanizeDistancePipe,
     IsInRoleDirective,
   ]
 })

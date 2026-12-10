@@ -10,10 +10,10 @@ export class DistancePipe implements PipeTransform {
   #locationService = inject(LocationService);
   #location = this.#locationService.location;
 
-  transform(value: Coordinate): `${number}m` | 'Unknown location' {
+  transform(value: Coordinate): number | 'Unknown location' {
     const location = this.#location();
     return location
-      ? `${this.#locationService.getDistance(location, value)}m`
+      ? this.#locationService.getDistance(location, value)
       : 'Unknown location';
   }
 

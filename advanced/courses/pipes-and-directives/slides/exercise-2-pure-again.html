@@ -1,0 +1,28 @@
+<section>
+  <div class="block" data-type="text" data-name="title" style="left:64px;top:108px;width:947px;height:auto;z-index:10;text-align:left">
+    <h2>Exercise 2 - Pure again</h2>
+  </div>
+  <div class="block" data-type="text" data-name="text-1" style="left:64px;top:201px;width:1136px;height:auto;z-index:11;text-align:left">
+    <ul>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Remove <span style="color:#ff8c00">pure: false</span> and the pipe's own read of the location signal. Give <span style="color:#ff8c00">transform</span> a second parameter: <span style="color:#ff8c00"><code>location: Coordinate | undefined</code></span></span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Pass the location from the sidebar, it already has the signal:</span></li>
+</ul>
+  </div>
+  <div class="block" data-type="code" data-name="code-1" data-theme="monokai" data-auto-height style="left:80px;top:365px;width:1120px;height:auto;z-index:12;font-size:130%">
+    <pre><code class="language-xml">&lt;!-- sidebar.component.html --&gt;
+{{playground.position | distance : location() | humanizeDistance}}</code></pre>
+  </div>
+  <div class="block" data-type="text" data-name="text-2" style="left:64px;top:465px;width:1136px;height:auto;z-index:13;text-align:left">
+    <ul>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Clear the console and click the same playground. How many <span style="color:#ff8c00">DistancePipe</span> lines now? Write it next to the first one.</span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">In <strong>Sensors</strong>, change the <strong>Location</strong> and set it back: the badges still follow.</span></li>
+	<li style="color:#ffffff"><span style="font-size:0.9em">Remove the <span style="color:#ff8c00">console.log</span> from <span style="color:#ff8c00">transform</span>.</span></li>
+</ul>
+  </div>
+  <aside class="notes">Step 4 of 4. No pure: false, transform(value, location), the sidebar passes location(). Same click: 0 calls.
+
+The pipe no longer reads the location signal itself: the #location field and the read in transform go, transform gets the location as a second parameter, and the sidebar passes location(), the signal it already has. LocationService stays injected, getDistance is still its method. The argument belongs to distance, and the result goes on to humanizeDistance.
+Then the same action as before: clear the console, click one playground. Measured: 0, the console stays empty. Nothing the pipe gets as an argument changed, so Angular does not call transform.
+The move in Sensors still works: the top row at 55.7215, 12.5786 is Legepladsen i Musholmgade with 1130 m, none of the 133 badges is stale, and the console shows 133 calls for the move, one per row. Last, the console.log comes out again.
+They come back to the room after this.</aside>
+</section>

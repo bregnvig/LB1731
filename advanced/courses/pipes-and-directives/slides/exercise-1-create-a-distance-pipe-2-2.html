@@ -10,18 +10,17 @@
 	<ul>
 		<li><span style="font-size:0.9em">Inject <span style="color:#ff8c00">LocationService</span> and read its <span style="color:#ff8c00"><code>location</code></span> signal in <span style="color:#ff8c00">transform</span></span></li>
 		<li><span style="font-size:0.9em"><span style="color:#ff8c00">transform</span> takes a <span style="color:#ff8c00">Coordinate</span> and uses <span style="color:#ff8c00">getDistance</span> to calculate the distance to your location</span></li>
-		<li><span style="font-size:0.9em">Return type <span style="color:#ff8c00"><code>`${number}m` | 'Unknown location'</code></span></span></li>
+		<li><span style="font-size:0.9em">Return type <span style="color:#ff8c00"><code>number | 'Unknown location'</code></span></span></li>
 	</ul>
 	</li>
 </ul>
   </div>
   <div class="block" data-type="image" data-name="image-1" data-keep-ratio style="left:746px;top:530px;width:500px;height:176.678px;z-index:11">
-    <img src="images/sidebar-distance-badges.jpg" alt="">
+    <img src="images/sidebar-distance-numbers.jpg" alt="">
   </div>
-  <aside class="notes">Step 3 of 3. CLI, export from the barrel, read the location signal, return the distance.
+  <aside class="notes">Step 3 of 4. CLI, export from the barrel, read the location signal, return the meters as a number.
 
 npx ng g p pipe/distance creates pipe/distance.pipe.ts. The CLI doesn't touch pipe/index.ts, so add export * from './distance.pipe'; yourself; the sidebar imports from '../pipe'. There is no spec file: angular.json turns spec files off, tests are their own course.
-In the pipe, inject LocationService and read its location signal in transform. No location yet: return 'Unknown location'. Otherwise getDistance(location, value) with an m after it.
-You should see: distances in the badges, 553m on the top row when you're at Rådhuspladsen. Your numbers depend on where you are.
-They come back to the room after this.</aside>
+In the pipe, inject LocationService and read its location signal in transform. No location yet: return 'Unknown location'. Otherwise return what getDistance(location, value) gives: the meters, as a number. No unit, no text; that comes on the next slide.
+You should see: bare numbers in the badges, 553 on the top row when you're at Rådhuspladsen. Your numbers depend on where you are.</aside>
 </section>
